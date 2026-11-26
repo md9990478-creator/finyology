@@ -10,7 +10,10 @@ Terms for slides and for talking to bankers. The Arabic is the usual banking ter
 | Financial Regulatory Authority (FRA) | الهيئة العامة للرقابة المالية | Supervises non-bank finance |
 | Egyptian Credit Bureau (I-Score) | الشركة المصرية للاستعلام الائتماني (آي سكور) | |
 | Personal Data Protection Center | مركز حماية البيانات الشخصية | PDPL supervisor |
-| Official Gazette | الجريدة الرسمية | Where laws and decrees are published |
+| Official Gazette | الجريدة الرسمية (laws) / الوقائع المصرية (decrees and decisions) | Where laws and decrees are published |
+| Bank customer protection instructions | تعليمات حماية حقوق عملاء البنوك | CBE, 2019 |
+| Instant Payment Network (InstaPay) | شبكة المدفوعات اللحظية | |
+| CBE circular | كتاب دوري | |
 | Personal Data Protection Law | قانون حماية البيانات الشخصية | Law 151 of 2020 |
 | Consumer Finance Law | قانون تنظيم نشاط التمويل الاستهلاكي | Law 18 of 2020 |
 | Non-banking financial institutions | المؤسسات المالية غير المصرفية | |
@@ -26,7 +29,11 @@ Terms for slides and for talking to bankers. The Arabic is the usual banking ter
 | Credit score | الدرجة الائتمانية (درجة آي سكور) |
 | Credit-invisible / thin-file customers | عملاء ليس لهم تاريخ ائتماني |
 | Alternative data | البيانات البديلة |
-| Behavioural scoring | التقييم السلوكي (درجة التحليل السلوكي) |
+| Behavioural scoring based on alternative data | التقييم القائم على التحليل السلوكي باستخدام البيانات البديلة |
+| Digital verification | التحقق الرقمي |
+| Digital scoring models | نماذج التقييم الرقمي |
+| Bureau "no-hit" (no file found) | عدم وجود سجل ائتماني لدى شركة الاستعلام |
+| Credit-registered citizens | المواطنون المسجلون ائتمانيًا |
 | Default | التعثر في السداد |
 | Probability of default (PD) | احتمالية التعثر |
 | Expected loss | الخسارة المتوقعة |

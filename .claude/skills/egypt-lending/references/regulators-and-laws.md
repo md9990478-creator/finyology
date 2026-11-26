@@ -1,32 +1,37 @@
-# Regulators and laws
+# Regulators, laws, and infrastructure
 
-Snapshot 2026-11-26. Source keys refer to `sources.md`. "Search summary" means the fact came from search-result summaries of the listed pages, not from reading the page in full.
+Snapshot 2026-11-26. Source keys refer to `sources.md`. Labels are defined in `SKILL.md`.
 
 ## Who regulates what
 
-| Area | Regulator | Main law | Notes | Source |
+| Area | Regulator | Main law (official Arabic title) | Notes | Label / source |
 |---|---|---|---|---|
-| Banks: deposits, bank loans, cards, bank-run mobile wallets and mobile lending | Central Bank of Egypt (CBE) | Law No. 194 of 2020 (Central Bank and Banking System) | Replaced Law No. 88 of 2003. Published in the Official Gazette 15 Sep 2020, effective 16 Sep 2020 (one source says ratified 24 Sep). Covers the CBE, banks, exchange offices, **credit bureaus**, payment system operators and payment service providers. Minimum bank capital EGP 5 billion (Art. 64). | S1, S2 (search summary) |
-| Consumer finance by non-bank companies (instalment sales, BNPL, etc.) | Financial Regulatory Authority (FRA) | Law No. 18 of 2020 (Consumer Finance) | Issued March 2020. Consumer finance **by banks** is outside this law. FRA implementing rules: Decision 56 of 2020. Every consumer finance company or provider needs an FRA licence. | S3 (search summary) |
-| Microfinance and MSME finance (companies, associations, NGOs) | FRA | Law No. 141 of 2014, amended by Law No. 201 of 2020 | Issued 13 Nov 2014. Only entities listed in Art. 3 may practise microfinance. | S4 (search summary) |
-| FinTech in non-banking financial activities | FRA | Law No. 5 of 2022 | Signed 14 Feb 2022. Provides a regulatory sandbox, temporary licences, consumer protection, complaints, penalties (reported EGP 20,000 to 2 million, or imprisonment). FRA implementing decrees 139, 140, 141 of 2023. First fully digital non-bank fintech licence: Dec 2024. | S5 (search summary) |
-| Personal data outside the CBE perimeter | Personal Data Protection Center | Law No. 151 of 2020 + executive regulations (Ministerial Decision 816/2025) | Banks are exempt (see `data-protection.md`). | S10, S11 |
+| Banks: deposits, loans, cards, bank-issued mobile wallets | Central Bank of Egypt (CBE) | Law No. 194 of 2020, قانون البنك المركزي والجهاز المصرفي | Replaced Law No. 88 of 2003. Published 15 Sep 2020. Also covers **credit bureaus**, payment system operators, and payment service providers. Min. bank capital EGP 5bn (Art. 64). | Search summary (S1, S2); ChatGPT-cited (C1) |
+| Consumer finance by non-banks (instalment sales, BNPL) | Financial Regulatory Authority (FRA) | Law No. 18 of 2020, قانون تنظيم نشاط التمويل الاستهلاكي | Consumer finance by banks is outside this law. Every provider needs an FRA licence. | Search summary (S3); title recited in the Gazette text of Decision 2863 (Read: official, S25) |
+| Microfinance and MSME finance (companies, associations, NGOs) | FRA | Law No. 141 of 2014, قانون تنظيم نشاط التمويل متناهي الصغر, expanded by Law No. 201 of 2020 to MSME finance | Only entities listed in Art. 3 may practise microfinance. | Search summary (S4); ChatGPT-cited |
+| Non-bank fintech | FRA | Law No. 5 of 2022, قانون تنظيم وتنمية استخدام التكنولوجيا المالية في الأنشطة المالية غير المصرفية | Signed 14 Feb 2022. Sandbox, temporary licences, consumer protection. FRA decrees 139-141 of 2023. | Search summary (S5); title recited in Decision 2863 (Read: official, S25) |
+| FRA itself | FRA | Law No. 10 of 2009 on supervising non-bank financial markets and instruments | Cited as the legal basis of FRA decisions. | Read: official (S25) |
+| Personal data outside the CBE perimeter | Personal Data Protection Center (PDPC) | Law No. 151 of 2020 + Ministerial Decision 816 of 2025 | Banks are exempt; see `data-protection.md`. | See that file |
 
-**Rule of thumb:** a bank (our competition partner) answers to the CBE. A consumer finance or microfinance company answers to the FRA. Chambers (2026) also notes that CBE approval is needed for digital finance bundled with payment and collection services, whatever the provider's legal form (Art. 205 of Law 194/2020). (S7, read)
+**Rule of thumb:** a bank answers to the CBE, and consumer finance or microfinance answers to the FRA. When a bank and a fintech co-brand a product, identify the actual lending entity. Under Law 194/2020 Art. 205, CBE approval is needed for digital finance bundled with payment and collection services, whatever the provider's legal form. (Read: secondary, S7)
 
 ## Regulatory sandboxes
 
-| Sandbox | Run by | Scope | What we know | Source |
-|---|---|---|---|---|
-| FinTech Egypt regulatory sandbox | CBE | Banking and payments fintech | Launched 2019 (May or June; sources differ). Cohort 1 (2019) focused on eKYC; a 2023 cohort on lending-based crowdfunding; digital savings circles (ROSCAs) also tested. | S8 (search summary) |
-| FRA-Sandbox | FRA | Non-bank financial services | Launch date disputed (March 2023 vs July 2025). First live testing of two projects announced 8 Aug 2026. | S9 (search summary) |
+| Sandbox | Scope | What we know | Label / source |
+|---|---|---|---|
+| **CBE regulatory sandbox** | Banking and payments fintech | Cohort-based. Cohort 1: eKYC for mobile-wallet onboarding (Jul 2019). Cohort 2: open theme (Nov 2020). Cohort 3: lending-based crowdfunding (Jul 2023). Registered fintechs and licensed institutions, **including banks**, can apply, with priority to fintechs backed by a financial institution. No admitted no-file alternative-scoring project and no open Nov 2026 intake found. | ChatGPT-cited, CBE pages (C2) |
+| **FRA-Sandbox** (portal frasandbox.com) | Non-bank financial services | On 5 Nov 2026 the FRA gave preliminary approval to **WeLend with Tamweely**: AI credit assessment from SME financial and operating data, with human oversight. 11 preliminary approvals and 2 projects in live testing in total. First live testing announced 8 Aug 2026. | ChatGPT-cited, FRA (C3); Search summary (S9) |
 
-For FinYology, a bank pilot of alternative-data scoring would most naturally go through the **CBE** sandbox. *Verify* that the sandbox currently accepts credit-scoring use cases before saying so.
+For FinYology: a bank-led pilot would go to the **CBE** sandbox, with the bank as applicant or sponsor. Admission, a live test, and general rollout are separate milestones.
 
 ## eKYC and digital onboarding
 
-- **Digital Financial Identity platform (CBE):** rules approved around 23 Aug 2026. Each retail customer gets one unique digital identity for eKYC and electronic authentication. Banks must align onboarding, cybersecurity, and data protection, and get CBE approval to join. Customers can open accounts and get products without visiting a branch. (S12, search summary)
-- **FRA:** requires eKYC for fintech companies; identity and data verification rules in FRA Board Decisions 140 of 2023 and 186 of 2024. (S7 read; S13 read)
-- **Digital banks:** CBE issued licensing rules for digital banks in July 2023; some restrictions on lending apply. (S14, search summary)
+- **CBE circular, 23 Aug 2026**: كتاب دوري بشأن القواعد المنظمة لخدمات منظومة الهوية المالية الرقمية للتعرف على عملاء البنوك والتحقق من هوياتهم إلكترونياً (Digital Financial Identity). It gives one digital identity per retail customer and supports remote identification and account opening. It is an onboarding framework, not a right to share underwriting data. (ChatGPT-cited, CBE (C4); Search summary S12)
+- **FRA:** digital identity and data verification under FRA Board Decisions 140 of 2023 and 186 of 2024 (amended by 133 of 2026). (Read: official, S25)
+- **Digital banks:** CBE licensing rules issued July 2023. (Search summary, S14)
 
-Relevance: digital onboarding is what makes PLAN.md rollout stage 2 (new customers with no bank history) practical.
+## Payments and open-banking infrastructure
+
+- **Mobile wallets are issued by banks.** Telecoms brand and distribute them. CBE directory examples: Vodafone Cash with ALEXBANK, WE Pay with Banque Misr, Orange Cash with NBE. When requesting wallet data, distinguish the issuing bank, the telecom, and the payment service provider. (ChatGPT-cited, CBE (C5))
+- **Instant Payment Network (IPN/InstaPay):** governed by a CBE circular of 26 Oct 2021. (ChatGPT-cited, CBE (C5))
+- **PSO/PSP licensing rules (CBE, 19 Jun 2025)** cover **payment initiation and account information services**. No universal open-finance API for credit underwriting was found, and no right to pull external payment histories just because the applicant consented. (ChatGPT-cited, CBE (C5))

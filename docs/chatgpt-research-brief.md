@@ -1,5 +1,7 @@
 # Research brief: credit for people with no credit history in Egypt
 
+> **Status:** answered on 26 Nov 2026. The answer is in [`docs/research/2026-11-26-chatgpt-egypt-bank-credit.md`](research/2026-11-26-chatgpt-egypt-bank-credit.md), and the verified parts are in the `egypt-lending` skill. Reuse this brief for a later round of research.
+>
 > **How to use this file:** copy everything below the line into ChatGPT (Pro, with web search or deep research turned on) and send it as one message. When it answers, bring the answer back to Claude Code so the verified facts can be added to the project knowledge base (`.claude/skills/egypt-lending/`).
 
 ---
