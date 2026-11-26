@@ -32,8 +32,9 @@ A **risk assessment platform** for applicants whose I-Score enquiry succeeds but
 1. estimates the **probability of default (PD)** from application data, the bank's own account data, and alternative data (only with the customer's consent),
 2. turns the PD into a **score and a risk band (A–E)**,
 3. **recommends** a decision (approve / review / decline) that a **loan officer confirms or overrides**, and a **credit limit** that respects the CBE instalment cap (50% of monthly income),
-4. explains **why**, in plain language (top reasons behind the score),
-5. records every decision in an **audit log**, and monitors **fairness** and **model performance** the way CBE rules for scoring models expect (section 6).
+4. explains **why**, in plain language (top reasons behind the score), and what would improve the result,
+5. proposes **how to make the loan safer**: loan options within the cap, and conditions such as a smaller first loan, salary deduction, or a guarantor (section 7),
+6. records every decision in an **audit log**, monitors **fairness** and **model performance** the way CBE rules for scoring models expect (section 6), and flags **early-warning signs** after the loan is paid out.
 
 The problem statement asks for a *platform*, so the working web app is a core part of the solution, not an extra.
 
@@ -45,10 +46,11 @@ The final product is a **web app built with Streamlit**: a loan officer opens it
 
 | Page | What the loan officer sees |
 |---|---|
-| **Applicant assessment** | Pick a sample applicant or enter data. See the I-Score result, score, risk band, PD, recommendation, suggested limit, affordability check (instalment vs. the 50% cap), and the top reasons. The officer confirms or overrides with a comment. |
+| **Applicant assessment** | Pick a demo persona or enter data. See the I-Score result, score, risk band, PD, recommendation, suggested limit, affordability check (instalment vs. the 50% cap), loan options within the cap, risk-mitigation conditions, the top reasons, and "what would improve this result". The officer confirms or overrides with a comment. |
 | **Portfolio & cut-off simulator** | A slider for the approval cut-off. Shows approval rate, expected default rate, and expected loss as the cut-off moves. |
 | **Fairness, monitoring & model governance** | Approval and default rates by gender, age band, and region, with disparity flags. Model version, validation status, and model performance against portfolio quality, with a quarterly summary export. |
-| **Audit log** | Every decision: time, I-Score result, model version, inputs used, score, reasons, and the officer's final decision or override. |
+| **Audit log** | Every decision: time, I-Score result, model version, inputs used, score, reasons, conditions, and the officer's final decision or override. |
+| **Early warning** (stretch goal) | Simulated loans after disbursement, with alerts when wallet inflows drop or a bill or instalment is late. |
 
 Illustrative sketch of the main page (all numbers are made up):
 
@@ -63,7 +65,7 @@ Illustrative sketch of the main page (all numbers are made up):
 | family, documents ...     |  Recommendation: APPROVE (officer review)|
 |                           |  Suggested limit:    EGP 40,000          |
 | [x] Customer consents to  |  Affordability: 31% of income (cap 50%)  |
-|     alternative data use  |                                          |
+|     alternative data use  |  Condition: salary deduction or guarantor|
 |                           |  Why this result                         |
 | [ Assess ]                |   + Pays bills on time (12 of 12 months) |
 |                           |   + 4 years with current employer        |
@@ -90,13 +92,14 @@ flowchart LR
     B["Alternative data<br/>(synthetic, needs consent)"] --> F
     F --> M["Risk model<br/>scorecard + LightGBM"]
     M --> P["PD, score, risk band"]
-    P --> D["Policy rules<br/>decision + credit limit"]
+    P --> D["Policy rules<br/>decision, limit, loan options,<br/>risk-mitigation conditions"]
     M --> X["Explanations<br/>SHAP reason codes"]
     D --> UI["Loan officer web app"]
     X --> UI
     UI --> O["Officer decision<br/>confirm or override"]
     O --> L[("Audit log")]
     L --> FM["Fairness, monitoring &<br/>model governance page"]
+    L --> EW["Early warning<br/>after disbursement (stretch)"]
 ```
 
 ## 5. Data
@@ -197,9 +200,80 @@ The platform gives **recommendations, not automatic decisions**: a loan officer 
 
 ---
 
-## 7. Phases
+## 7. Managing the risk: before and after the loan
 
-Each phase lists its goal, tasks, and output. Owners are assigned by the team (see section 9).
+Bills and wallet activity show that someone is **regular**. They do not prove the person can **afford** the instalment, and they do not protect the bank if payments stop. So the platform does three things: it learns more about the applicant, designs a safer loan, and watches for trouble after the money is paid out.
+
+### 7.1 More signals about the applicant (before the loan)
+
+| Signal group | Examples | Why it matters | Source in a real bank | In our demo |
+|---|---|---|---|---|
+| **Income and job verification** (the biggest unknown for cash-paid workers) | Social insurance record (برنت تأمينات), salary certificate, employer's commercial registration, size, and sector | Proves capacity to pay, not just regularity | Documents from the applicant; government data (I-Score is developing tools on government-obligation data) | Synthetic: `SYN_income_verified`, `SYN_employer_size`. Real Home Credit fields: `ORGANIZATION_TYPE`, `DAYS_EMPLOYED`, `FLAG_DOCUMENT_*` |
+| **Informal repayment history** | Paid receipts from shop instalments, regular ROSCA (جمعية) payments, rent paid on time | Shows payment discipline that I-Score cannot see | Documents uploaded by the applicant; patterns in wallet data | Synthetic: `SYN_informal_instalments_paid`, `SYN_rosca_regular` |
+| **Deeper wallet behaviour** | Salary-like inflows on a fixed date, balance left at month end, spending vs. income | Capacity and buffer, not just activity | The bank that issues the wallet, with consent | Synthetic `SYN_wallet_*` features |
+| **Stability** | Years at the same address, home owned or rented, dependents, phone number stability, other declared obligations | Stable lives repay more reliably | Application form, telecom data with consent | Real Home Credit fields: `NAME_HOUSING_TYPE`, `CNT_FAM_MEMBERS`, `DAYS_REGISTRATION`, `DAYS_LAST_PHONE_CHANGE` |
+
+**Data we will not use, even if available:** phone contacts, social media, photos, and location history. They intrude on privacy, and in other markets lenders have used them to shame late payers in front of their families. Gender and religion are never model inputs.
+
+### 7.2 Making the loan safer (risk-mitigation plan)
+
+The platform recommends **how** to lend, not just whether to lend. These are the tools:
+
+- **Start small, then grow (graduated lending):** a smaller first loan, with a larger limit unlocked after 6 on-time instalments. This is the strongest tool for applicants with no history, and the same logic as the CBE's EGP 5,000 cap on wallet loans.
+- **Deduction at source:** salary transfer to the bank, or the employer deducts the instalment from the salary.
+- **Guarantor** with a good I-Score record.
+- **Cash collateral** (deposit or certificates) where the applicant has it.
+- **Credit life insurance** in the bank's favour, common for personal loans.
+- **Risk-based pricing:** a higher-risk band pays a higher rate, so expected loss is covered.
+
+Default plan per risk band (a policy table the bank can edit):
+
+| Band | Recommendation |
+|---|---|
+| A | Approve, no extra conditions |
+| B | Approve with salary transfer or deduction at source |
+| C | Smaller first loan (graduated), or a guarantor |
+| D | Full manual review |
+| E | Decline, with reasons and "what would improve this result" |
+
+Legal instruments (such as promissory notes or cheques) and payroll-deduction arrangements have their own rules. Check them against the bank's policy before they go into slides *(verify)*.
+
+The graduated path also **builds a credit history**: the bank reports the loan to I-Score, so the customer leaves the "no file" group. That is an inclusion result we can measure.
+
+### 7.3 After the loan: early warning and collections
+
+- **Early-warning signals:** wallet inflows drop sharply, a bill is paid late, an instalment is close to its due date with no funds. The platform alerts the officer **before** a payment is missed. Reminders go to the customer before each due date.
+- **Response ladder:**
+  1. reminder;
+  2. contact and restructure (better for the bank than a default);
+  3. late payments reported to I-Score, which now hurts the customer's new credit file (a strong incentive);
+  4. legal steps under the bank's policy, as a last resort.
+- **Demo scope:** a simulated early-warning view is a stretch goal (idea 10 in section 8).
+
+## 8. Ideas to strengthen the project (proposals for the team)
+
+The team picks which ideas to build. "Must" means we propose it for the demo; "Should" if time allows; "Could" and "Future" are for the pitch or later.
+
+| # | Idea | What it adds | Effort | Priority |
+|---|---|---|---|---|
+| 1 | **Loan options within the cap:** an automatic table of amount and tenor combinations that keep the instalment under the 50% cap | Turns "too big" into an offer instead of a rejection | Low | Must |
+| 2 | **"What would improve your result":** the smallest change that turns a decline into an approval (smaller amount, longer tenor, salary transfer, verified income) | Actionable, fair, and supports the customer's right to know why | Medium | Must |
+| 3 | **Risk-mitigation plan per band** (section 7.2) | From "how risky" to "how we manage it" | Low | Must |
+| 4 | **Demo personas:** 5-6 fictional applicants covering approve, conditional, graduated, decline, no consent, and bureau error | A reliable, story-driven live demo | Low | Must |
+| 5 | **Income estimation from wallet inflows**, cross-checked against declared income | Catches over-declared income; the same idea Banque Misr uses with account data | Medium | Should |
+| 6 | **Profit view per band:** interest income − expected loss − cost of funds (CBE policy rate) − operating cost | Speaks the bank's language: risk-adjusted return, not just accuracy | Low | Should |
+| 7 | **Stress test:** sliders for PD × 1.5 and interest rate +2 points, showing affordability and expected loss | Shows prudence, a favourite of risk committees | Low | Should |
+| 8 | **Drift monitoring (PSI)** on the governance page | A concrete version of the CBE's "periodic review" control | Low | Should |
+| 9 | **Arabic customer-facing text:** a decision letter or SMS with reasons, plus Arabic labels in the app | Fits an Egyptian bank and its customers | Medium | Should |
+| 10 | **Early-warning view** (section 7.3), simulated | Shows risk management after disbursement | Medium | Could |
+| 11 | **Inclusion metric:** how many no-hit customers end up with a positive I-Score file after the graduated path | The social-impact story, in numbers | Low | Should |
+| 12 | **Learn-from-pilot design:** in a real pilot, a small, capped number of approvals just below the cut-off, to learn about people the model would reject | Reduces reject-inference bias over time | - | Future (pilot design) |
+
+---
+
+## 9. Phases
+
+Each phase lists its goal, tasks, and output. Owners are assigned by the team (see section 11).
 
 ### Phase 0 – Setup ✅
 
@@ -211,13 +285,14 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 
 ### Phase 1 – Data understanding (EDA)
 
-**Goal:** understand the data and the thin-file segment well enough to make the open decisions (section 8).
+**Goal:** understand the data and the thin-file segment well enough to make the open decisions (section 10).
 
 - [ ] Target balance and data-quality issues (missing values, placeholder values such as `DAYS_EMPLOYED`, `CODE_GENDER = XNA`, income outliers)
 - [ ] Thin-file vs. applicants with history: size, default rate, profile (age, income, employment, income type, education)
 - [ ] Default rate by key attributes (age band, income type, education, employment length, region rating, contract type)
 - [ ] `EXT_SOURCE_1/2/3`: missing rates per segment and predictive power (input for decision 2)
 - [ ] Preview of sensitive attributes (gender, age band) for the fairness work
+- [ ] Real Home Credit fields usable as stability and job signals (section 7.1): `DAYS_LAST_PHONE_CHANGE`, `NAME_HOUSING_TYPE`, `CNT_FAM_MEMBERS`, `DAYS_REGISTRATION`, `ORGANIZATION_TYPE`, `FLAG_DOCUMENT_*`
 
 **Output:** `notebooks/01_eda.ipynb`, figures in `reports/figures/`, a short findings summary.
 
@@ -228,6 +303,8 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 - [ ] Clean the application data (placeholders, categories, missing values)
 - [ ] Applicant features: ratios such as credit/income, annuity/income, employment length/age
 - [ ] Synthetic data generator (`src/data/synthetic.py`), in two groups that match the rollout stages (section 6): **bank account data** (salary transfers, balance stability) and **consented alternative data** (mobile-wallet activity, bill-payment regularity, telecom tenure). Generation logic documented, fixed seed, `SYN_` prefix
+- [ ] Extra synthetic signals from section 7.1: income verified via social insurance, employer size, paid informal instalments, regular ROSCA payments, deeper wallet behaviour (salary-like inflows, month-end balance)
+- [ ] Income estimate from wallet inflows and its gap vs. declared income (idea 5)
 - [ ] WoE/IV binning for the scorecard
 - [ ] Train / validation / test split, stratified, fixed seed
 
@@ -252,6 +329,7 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 
 - [ ] SHAP global importance (what drives the model overall)
 - [ ] Per-applicant reason codes in plain language, worded for the officer and for telling a rejected customer why
+- [ ] "What would improve your result" (idea 2): the smallest change in amount, tenor, salary transfer, or verified income that changes the recommendation
 - [ ] Fairness: approval and default rates by gender, age band, region; disparity ratios. Gender is never a model input
 - [ ] Validation report and model card, following the CBE controls in section 6
 - [ ] Known limitations written down: reject inference (we only see approved loans), proxy dataset, synthetic features
@@ -267,6 +345,9 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 - [ ] Headline: share of thin-file applicants that can be approved at a given default rate, vs. rejecting everyone without history
 - [ ] Credit-limit rule based on income and risk band (a policy rule, not ML). It respects the CBE instalment cap of 50% of monthly income, kept as a configurable parameter
 - [ ] Egyptian context numbers from the skill (`references/market-and-business.md`), such as the CBE policy rate and one bank's loan pricing. NPL ratios are context only, never a PD
+- [ ] Loan options within the cap (idea 1) and the risk-mitigation plan per band (section 7.2), including the graduated path: first-loan size and the rule that unlocks a larger limit
+- [ ] Profit view per band (idea 6) and stress test (idea 7)
+- [ ] Inclusion metric (idea 11): no-hit customers approved, and how many would leave the "no file" group after on-time repayment
 
 **Output:** business case report and figures in `reports/`.
 
@@ -274,7 +355,11 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 
 **Goal:** the platform from section 3, running reliably on a laptop.
 
-- [ ] Applicant assessment page, with the I-Score result, affordability check, and officer confirm / override
+- [ ] Applicant assessment page, with the I-Score result, affordability check, loan options, risk-mitigation conditions, "what would improve this result", and officer confirm / override
+- [ ] Demo personas (idea 4): 5-6 fictional applicants covering approve, conditional, graduated, decline, no consent, and bureau error
+- [ ] Arabic customer-facing decision text and Arabic labels (idea 9)
+- [ ] Drift monitoring (PSI) on the governance page (idea 8)
+- [ ] Early-warning page, simulated (idea 10, stretch goal)
 - [ ] Portfolio & cut-off simulator page
 - [ ] Fairness, monitoring & model governance page (model version, validation status, performance against portfolio quality, quarterly summary export)
 - [ ] Audit log (local SQLite file) with the officer's final decision
@@ -288,6 +373,8 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 - [ ] Architecture diagram and model card
 - [ ] "How this works in Egypt" slides from section 6: I-Score positioning, regulatory precedents, rollout stages, consent, model governance mapping
 - [ ] Market slide: competitors and our difference, plus the I-Score coverage figure with attribution
+- [ ] Risk-management slide from section 7: more signals, the mitigation plan per band, early warning
+- [ ] Demo script built on the personas: one story per outcome
 - [ ] Verify every regulatory claim before it goes into slides. Anything the skill labels "ChatGPT-cited" or "Search summary" must be opened in a browser first
 - [ ] Prepared answers for expected questions: where the data comes from in Egypt, "is this allowed?", "who else does this?", reject inference, synthetic data, `EXT_SOURCE`, fairness, digital exclusion
 - [ ] Demo script and rehearsal
@@ -295,7 +382,7 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 
 ---
 
-## 8. Open decisions (need team approval)
+## 10. Open decisions (need team approval)
 
 | # | Decision | Proposal | Evidence so far |
 |---|---|---|---|
@@ -304,8 +391,9 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 | 3 | LightGBM or XGBoost | LightGBM: faster on a laptop, similar quality | – |
 | 4 | Role of synthetic data | Shown as a proof of concept of how alternative data plugs in; headline numbers come from real Home Credit data only | We design the link between synthetic features and default ourselves, so their "gain" is not a finding |
 | 5 | First customer segment for a real pilot | The bank's own account holders who never had a loan and return a verified no-hit (section 6, stage 1) | The bank already holds their data, banks such as Banque Misr already estimate income from account data, and banks can apply to the CBE sandbox |
+| 6 | Which ideas from section 8 to build | Build the "Must" ideas (1-4) by M3; the "Should" ideas only if time allows | The "Must" ideas are low or medium effort and change how the demo feels to a banker |
 
-## 9. Team and roles
+## 11. Team and roles
 
 | Track | Covers | Owner |
 |---|---|---|
@@ -316,18 +404,18 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 
 Team: Mohamed Soliman (leader), Loay Ayman, Ahmed Mamdouh, Abdelrahman Hossam.
 
-## 10. Timeline
+## 12. Timeline
 
 Deadlines are **[TODO]**: internal presentation ____ ; bank committee ____.
 
 Milestones, in order:
 
 1. **M1 – End-to-end skeleton:** baseline model plus a bare app page that scores one applicant. Proves the whole pipeline works early.
-2. **M2 – Main model:** LightGBM with reason codes shown in the app.
-3. **M3 – Complete platform:** fairness page, business case, audit log, polish.
+2. **M2 – Main model:** LightGBM with reason codes, loan options, and the risk-mitigation plan shown in the app.
+3. **M3 – Complete platform:** fairness and governance page, business case, audit log, demo personas, "what would improve this result", polish.
 4. **M4 – Ready to present:** deck, demo script, rehearsal.
 
-## 11. How we work
+## 13. How we work
 
 - Work on a branch per task (for example `eda-thin-file`), then open a pull request into `main` and have one teammate review it.
 - Never commit data, model files, or tokens; `.gitignore` already excludes them.
