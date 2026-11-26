@@ -140,9 +140,21 @@ flowchart LR
 
 ### Consent and data protection
 
+Which rules apply depends on **who holds the data**. Everything in this table is *(verify)* before it goes into slides. The details and sources are in `.claude/skills/egypt-lending/references/data-protection.md`.
+
+| Data | Held by | Rules that apply |
+|---|---|---|
+| Application form and the bank's own account data (stage 1) | The bank | CBE rules on customer data, and banking confidentiality under Law No. 194 of 2020. The Personal Data Protection Law (Law No. 151 of 2020) reportedly **does not apply** to personal data held by the CBE and entities it supervises (Art. 3). |
+| Telecom and utility bill payments (stage 2) | Non-bank companies | The Personal Data Protection Law applies to the data source: explicit consent, and financial data counts as sensitive. Its executive regulations (reported as Ministerial Decision No. 816 of 2025) are in force since about November 2026. |
+
+What our design does, whichever rule applies:
+
 - Alternative data is used only with explicit, recorded consent (consent checkbox + audit log in the web app).
+- Refusing consent never blocks an application: the model still works on application and bank data alone.
 - Collect only what the model needs; the customer can be told the reasons behind a decision.
-- Relevant law: Personal Data Protection Law No. 151 of 2020 *(verify the exact obligations and the executive regulations)*.
+- The demo runs locally, so no personal data is sent outside Egypt. Transfers abroad would need a licence from the Personal Data Protection Center.
+
+Safe wording for slides: "Alternative data is used only with the customer's explicit, recorded consent, in line with CBE data rules for banks and the Personal Data Protection Law for third-party data providers."
 
 ### Risks we state upfront
 
