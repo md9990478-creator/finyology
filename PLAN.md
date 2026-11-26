@@ -23,17 +23,17 @@ Problem statement #1 of the competition, word for word:
 
 > A financial institutions trying to provide loan to clients with no credit history but unable to do so because he cannot get proper risk assessment. So how can we help banks have a proper risk assessment platform to extend loans to clients with no credit history?
 
-In short: banks rely on credit-bureau history (I-Score in Egypt). Applicants without that history get rejected or priced badly, even though most of them would repay.
+In short: banks rely on credit-bureau history (I-Score in Egypt). Applicants without that history get rejected or priced badly, even though most of them would repay. I-Score's database covers about **14.5 million citizens**, out of roughly 70 million adults (I-Score's CEO, Nov 2026; an attributed estimate, not an official count).
 
 ## 2. Our answer
 
-A **risk assessment platform** for applicants with no credit history. For each applicant it:
+A **risk assessment platform** for applicants whose I-Score enquiry succeeds but **returns no file** (a verified no-hit). For each applicant it:
 
-1. estimates the **probability of default (PD)** from application data and alternative data (only with the customer's consent),
+1. estimates the **probability of default (PD)** from application data, the bank's own account data, and alternative data (only with the customer's consent),
 2. turns the PD into a **score and a risk band (A–E)**,
-3. suggests a **decision** (approve / review / decline) and a **credit limit**,
+3. **recommends** a decision (approve / review / decline) that a **loan officer confirms or overrides**, and a **credit limit** that respects the CBE instalment cap (50% of monthly income),
 4. explains **why**, in plain language (top reasons behind the score),
-5. records every decision in an **audit log** and monitors **fairness** across customer groups.
+5. records every decision in an **audit log**, and monitors **fairness** and **model performance** the way CBE rules for scoring models expect (section 6).
 
 The problem statement asks for a *platform*, so the working web app is a core part of the solution, not an extra.
 
@@ -45,10 +45,10 @@ The final product is a **web app built with Streamlit**: a loan officer opens it
 
 | Page | What the loan officer sees |
 |---|---|
-| **Applicant assessment** | Pick a sample applicant or enter data. Get score, risk band, PD, suggested decision and limit, and the top reasons. Can override the decision with a comment. |
+| **Applicant assessment** | Pick a sample applicant or enter data. See the I-Score result, score, risk band, PD, recommendation, suggested limit, affordability check (instalment vs. the 50% cap), and the top reasons. The officer confirms or overrides with a comment. |
 | **Portfolio & cut-off simulator** | A slider for the approval cut-off. Shows approval rate, expected default rate, and expected loss as the cut-off moves. |
-| **Fairness & monitoring** | Approval and default rates by gender, age band, and region, with disparity flags. |
-| **Audit log** | Every decision: time, model version, inputs used, score, reasons, and any officer override. |
+| **Fairness, monitoring & model governance** | Approval and default rates by gender, age band, and region, with disparity flags. Model version, validation status, and model performance against portfolio quality, with a quarterly summary export. |
+| **Audit log** | Every decision: time, I-Score result, model version, inputs used, score, reasons, and the officer's final decision or override. |
 
 Illustrative sketch of the main page (all numbers are made up):
 
@@ -56,16 +56,18 @@ Illustrative sketch of the main page (all numbers are made up):
 +----------------------------------------------------------------------+
 | FinYology - Applicant assessment                                     |
 +---------------------------+------------------------------------------+
-| Applicant                 |  Risk band: B (low-medium)               |
-| [ select or enter data ]  |  Score: 642        PD: 6.1%              |
-|                           |                                          |
-| Income, employment,       |  Suggested decision: APPROVE             |
-| family, documents ...     |  Suggested limit:    EGP 40,000          |
-|                           |                                          |
-| [x] Customer consents to  |  Why this result                         |
-|     alternative data use  |   + Pays bills on time (12 of 12 months) |
+| Applicant                 |  I-Score: no file found (verified)       |
+| [ select or enter data ]  |  Risk band: B (low-medium)               |
+|                           |  Score: 642        PD: 6.1%              |
+| Income, employment,       |                                          |
+| family, documents ...     |  Recommendation: APPROVE (officer review)|
+|                           |  Suggested limit:    EGP 40,000          |
+| [x] Customer consents to  |  Affordability: 31% of income (cap 50%)  |
+|     alternative data use  |                                          |
+|                           |  Why this result                         |
+| [ Assess ]                |   + Pays bills on time (12 of 12 months) |
 |                           |   + 4 years with current employer        |
-| [ Assess ]                |   - Short mobile-wallet history          |
+|                           |   - Short mobile-wallet history          |
 |                           |                                          |
 |                           |  [ Override ]   [ Log decision ]         |
 +---------------------------+------------------------------------------+
@@ -92,8 +94,9 @@ flowchart LR
     M --> X["Explanations<br/>SHAP reason codes"]
     D --> UI["Loan officer web app"]
     X --> UI
-    UI --> L[("Audit log")]
-    L --> FM["Fairness & monitoring page"]
+    UI --> O["Officer decision<br/>confirm or override"]
+    O --> L[("Audit log")]
+    L --> FM["Fairness, monitoring &<br/>model governance page"]
 ```
 
 ## 5. Data
@@ -104,6 +107,8 @@ flowchart LR
 | Egyptian alternative-data features (mobile wallet, bill payments, income stability) | **Synthetic**, generated by our code | No. Regenerated from a fixed seed. Every synthetic column is prefixed `SYN_`. |
 
 **Our definition of "no credit history" (thin-file):** an applicant with no record at all in `bureau.csv`. Code: `thin_file_mask()` in `src/data/load.py`.
+
+In a real Egyptian bank, the equivalent is a **verified no-hit**: the I-Score enquiry succeeds and returns no file. An identity mismatch, a failed enquiry, or a thin existing file are different cases and stay out of this workflow.
 
 First numbers (from the Phase 0 check of `application_train.csv`):
 
@@ -118,34 +123,45 @@ About 90% of thin-file applicants repaid. A lender that rejects all of them lose
 
 ## 6. How this would work in Egypt
 
-The model is the easy part. The first question a bank will ask is **where the data comes from, legally, for applicants with no credit history**. Our answer is a staged rollout. Anything marked *(verify)* must be checked against official sources before it goes into slides.
+The model is the easy part. The first question a bank will ask is **where the data comes from, legally, for applicants with no credit history**. Our answer is a staged rollout. The facts below come from the `egypt-lending` skill (`.claude/skills/egypt-lending/`), which labels how far each one has been verified. Anything marked *(verify)* must be checked against the official source before it goes into slides.
 
-**Positioning: we complement I-Score, we do not replace it.** The bank checks I-Score first as usual. Our platform is used only when I-Score has no record for the applicant.
+**Positioning: we complement I-Score, we do not replace it.** The bank runs its I-Score enquiry as usual. Our platform is used only when the enquiry succeeds and **returns no file**.
 
 ```mermaid
 flowchart LR
-    A["Loan application"] --> I{"I-Score record?"}
-    I -- "Yes" --> N["Bank's usual credit process"]
-    I -- "No" --> F["FinYology assessment"]
-    F --> D["Decision + reasons<br/>logged for audit"]
+    A["Loan application"] --> I{"I-Score enquiry"}
+    I -- "File found" --> N["Bank's usual credit process"]
+    I -- "Verified no-hit" --> F["FinYology assessment"]
+    I -- "Error or identity mismatch" --> R["Resolve first"]
+    F --> O["Loan officer reviews<br/>recommendation + reasons"]
+    O --> D["Decision logged for audit"]
 ```
+
+### Regulators have opened this door, for specific products
+
+- **CBE, April 2021:** mobile-wallet loans (up to EGP 5,000, at most one year) may use alternative data and digital scoring for people with no loan or card history. The bank needs a risk and loss strategy and must test and revise the model periodically.
+- **CBE, 22 Feb 2021:** alternative data through digital scoring models for micro and small enterprises (turnover up to EGP 20m), under six governance controls (see "Model governance" below).
+- **FRA Decision 2863 of 2026:** consumer finance companies must obtain an I-Score behavioural score based on alternative data from 1 Apr 2027, once the bureau's system is ready.
+
+Neither CBE rule covers ordinary branch personal loans. So we pitch a **pilot under the bank's governance**, not a claim that no-file personal lending is already permitted.
 
 ### Rollout stages
 
 | Stage | Who | Data used | Why this order |
 |---|---|---|---|
-| **1. Pilot** | The bank's own customers who have an account but never had a loan ("banked but credit-invisible") | Application form + the bank's own account data: salary transfers, inflows and outflows, balance stability | The bank already holds this data, so no new data-sharing agreement is needed |
-| **2. Expand** | New customers with no bank history | Stage 1 data + alternative data shared **with the customer's explicit consent**: mobile-wallet activity, telecom and utility bill payments | Needs consent flows and agreements with data providers. Candidate route: the CBE fintech regulatory sandbox *(verify)* |
+| **1. Pilot** | The bank's own customers who have an account but never had a loan and return a verified I-Score no-hit ("banked but credit-invisible") | Application form + the bank's own account data: salary transfers, inflows and outflows, balance stability | The bank already holds this data, so no new data-sharing agreement is needed. Banque Misr already estimates income from account data, so the idea is familiar to banks. Route: a pilot with the bank as sponsor, possibly through the CBE regulatory sandbox, which accepts applications from banks |
+| **2. Expand** | New customers with no bank history | Stage 1 data + alternative data shared **with the customer's explicit consent**: mobile-wallet activity, telecom and utility bill payments | **Consent alone is not a data feed.** Each source needs a named provider, the fields shared, a purpose, a retention period, and a technical interface. Wallet data sits with the bank that issues the wallet, not the telecom brand. |
 | **3. Scale** | All thin-file applicants | Stage 2 data + repayment results of the loans we approve, used to retrain the model | Shrinks the reject-inference gap over time |
 
 ### Consent and data protection
 
-Which rules apply depends on **who holds the data**. Everything in this table is *(verify)* before it goes into slides. The details and sources are in `.claude/skills/egypt-lending/references/data-protection.md`.
+Which rules apply depends on **who holds the data**. The details and sources are in `.claude/skills/egypt-lending/references/data-protection.md`. The article and decree numbers below come from the ChatGPT research report and still need a check against the Gazette text *(verify)*.
 
 | Data | Held by | Rules that apply |
 |---|---|---|
-| Application form and the bank's own account data (stage 1) | The bank | CBE rules on customer data, and banking confidentiality under Law No. 194 of 2020. The Personal Data Protection Law (Law No. 151 of 2020) reportedly **does not apply** to personal data held by the CBE and entities it supervises (Art. 3). |
-| Telecom and utility bill payments (stage 2) | Non-bank companies | The Personal Data Protection Law applies to the data source: explicit consent, and financial data counts as sensitive. Its executive regulations (reported as Ministerial Decision No. 816 of 2025) are in force since about November 2026. |
+| Application form and the bank's own account data (stage 1) | The bank | Banking secrecy under Law No. 194 of 2020 (Art. 140 ff.) and CBE rules. The Personal Data Protection Law (Law No. 151 of 2020) **does not apply** to personal data held by the CBE and entities it supervises (issuing law Art. 3(6)). |
+| Mobile-wallet data | The bank that issues the wallet | Banking secrecy at that bank. If it is not our bank, we need an agreement with it. |
+| Telecom and utility bill payments (stage 2) | Non-bank companies | The Personal Data Protection Law applies to the data source: explicit consent, and financial data counts as sensitive. Its executive regulations (Ministerial Decision No. 816 of 2025) took effect on 2 Nov 2025, and the one-year compliance window ended in early Nov 2026. |
 
 What our design does, whichever rule applies:
 
@@ -154,13 +170,30 @@ What our design does, whichever rule applies:
 - Collect only what the model needs; the customer can be told the reasons behind a decision.
 - The demo runs locally, so no personal data is sent outside Egypt. Transfers abroad would need a licence from the Personal Data Protection Center.
 
-Safe wording for slides: "Alternative data is used only with the customer's explicit, recorded consent, in line with CBE data rules for banks and the Personal Data Protection Law for third-party data providers."
+Safe wording for slides: "Alternative data is used only with the customer's explicit, recorded consent, in line with banking secrecy and CBE rules for bank-held data, and the Personal Data Protection Law for third-party data providers."
+
+### Model governance (mirrors the CBE's controls)
+
+The CBE's 22 Feb 2021 circular on alternative-data scoring models is the closest official template for governing a model like ours. We map each of its controls to something we build or propose:
+
+| CBE control | Our equivalent |
+|---|---|
+| Board-approved policy and procedures for the models, reviewed periodically | Model card plus a short model policy for the bank to approve |
+| Test, evaluate, and adjust the model periodically; review performance and inputs against portfolio quality | Phase 3 evaluation, plus the monitoring page tracking performance and input drift |
+| Independent validation, with a report to the CBE at first use | Our validation report (Phases 3-4). In a real pilot, an independent validator |
+| Notify the CBE when the bank starts using the model | Part of the pilot plan, done by the bank |
+| Strategy for expected risks and losses, and the expected NPL ratio | Phase 5 business case |
+| Quarterly portfolio statement with its NPL ratio | Quarterly summary export from the monitoring page |
+
+The platform gives **recommendations, not automatic decisions**: a loan officer confirms or overrides each one with a comment. Reason codes also support the customer's right to know why they were rejected, where possible (CBE bank customer-protection instructions, 2019).
 
 ### Risks we state upfront
 
 - **Digital exclusion:** people without a mobile wallet or smartphone must not be shut out again. The model also works on application and bank data alone (consent not given → no alternative data).
 - **Proxy discrimination:** alternative data can correlate with gender or region, so fairness is monitored on every release.
 - **Proxy data:** our demo uses Home Credit (not Egyptian) and synthetic features. The numbers show that the method works, not how it performs on Egyptian customers. A pilot on real bank data is the required next step.
+- **We are not first to market:** I-Score (with Synapse Analytics), MNT-Halan, valU, Contact with e& money, and Banque Misr already use alternative data or AI scoring. Our difference: verified no-hits inside a bank's credit workflow, reason codes, fairness monitoring, CBE-style model governance, and an audit trail.
+- **Overstating regulation:** the CBE permissions so far are product-specific, so we never say general no-file lending is already approved.
 
 ---
 
@@ -218,8 +251,9 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 **Goal:** every decision can be justified, and we can show the model treats groups fairly.
 
 - [ ] SHAP global importance (what drives the model overall)
-- [ ] Per-applicant reason codes in plain language
+- [ ] Per-applicant reason codes in plain language, worded for the officer and for telling a rejected customer why
 - [ ] Fairness: approval and default rates by gender, age band, region; disparity ratios. Gender is never a model input
+- [ ] Validation report and model card, following the CBE controls in section 6
 - [ ] Known limitations written down: reject inference (we only see approved loans), proxy dataset, synthetic features
 
 **Output:** `notebooks/04_explainability.ipynb`, `src/explain/`, explainability and fairness report in `reports/`.
@@ -231,7 +265,8 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 - [ ] Cut-off curve: approval rate vs. expected default rate
 - [ ] Expected loss = PD × LGD × EAD (LGD is a stated assumption)
 - [ ] Headline: share of thin-file applicants that can be approved at a given default rate, vs. rejecting everyone without history
-- [ ] Credit-limit rule based on income and risk band (a policy rule, not ML)
+- [ ] Credit-limit rule based on income and risk band (a policy rule, not ML). It respects the CBE instalment cap of 50% of monthly income, kept as a configurable parameter
+- [ ] Egyptian context numbers from the skill (`references/market-and-business.md`), such as the CBE policy rate and one bank's loan pricing. NPL ratios are context only, never a PD
 
 **Output:** business case report and figures in `reports/`.
 
@@ -239,10 +274,10 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 
 **Goal:** the platform from section 3, running reliably on a laptop.
 
-- [ ] Applicant assessment page
+- [ ] Applicant assessment page, with the I-Score result, affordability check, and officer confirm / override
 - [ ] Portfolio & cut-off simulator page
-- [ ] Fairness & monitoring page
-- [ ] Audit log (local SQLite file) with officer overrides
+- [ ] Fairness, monitoring & model governance page (model version, validation status, performance against portfolio quality, quarterly summary export)
+- [ ] Audit log (local SQLite file) with the officer's final decision
 - [ ] Consent checkbox: alternative data is used only when ticked
 - [ ] Runs offline from the saved model and sample applicants
 
@@ -251,9 +286,10 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 ### Phase 7 – Presentation prep
 
 - [ ] Architecture diagram and model card
-- [ ] "How this works in Egypt" slides from section 6: I-Score positioning, rollout stages, consent
-- [ ] Verify every regulatory claim from official sources (CBE, fintech sandbox, Personal Data Protection Law No. 151 of 2020) before it goes into slides
-- [ ] Prepared answers for expected questions: where the data comes from in Egypt, reject inference, synthetic data, `EXT_SOURCE`, fairness, digital exclusion
+- [ ] "How this works in Egypt" slides from section 6: I-Score positioning, regulatory precedents, rollout stages, consent, model governance mapping
+- [ ] Market slide: competitors and our difference, plus the I-Score coverage figure with attribution
+- [ ] Verify every regulatory claim before it goes into slides. Anything the skill labels "ChatGPT-cited" or "Search summary" must be opened in a browser first
+- [ ] Prepared answers for expected questions: where the data comes from in Egypt, "is this allowed?", "who else does this?", reject inference, synthetic data, `EXT_SOURCE`, fairness, digital exclusion
 - [ ] Demo script and rehearsal
 - [ ] Deck (made outside this repo)
 
@@ -263,11 +299,11 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 
 | # | Decision | Proposal | Evidence so far |
 |---|---|---|---|
-| 1 | Definition of "no credit history" | No record in `bureau.csv`, and the model never uses bureau features | Simulates a bank that cannot see I-Score for the applicant |
+| 1 | Definition of "no credit history" | No record in `bureau.csv`, and the model never uses bureau features | Simulates a verified I-Score no-hit: the enquiry succeeds but finds no file |
 | 2 | `EXT_SOURCE_1/2/3` (strongest features in the dataset, origin unknown) | Report the model with and without them; the main story uses the version without the bureau-linked ones | `EXT_SOURCE_3` is missing for 96.9% of thin-file applicants vs 19.8% overall, so it looks tied to bureau data. `EXT_SOURCE_2` is present for almost everyone |
 | 3 | LightGBM or XGBoost | LightGBM: faster on a laptop, similar quality | – |
 | 4 | Role of synthetic data | Shown as a proof of concept of how alternative data plugs in; headline numbers come from real Home Credit data only | We design the link between synthetic features and default ourselves, so their "gain" is not a finding |
-| 5 | First customer segment for a real pilot | The bank's own account holders who never had a loan (section 6, stage 1) | The bank already holds their data, so this is the most realistic starting point |
+| 5 | First customer segment for a real pilot | The bank's own account holders who never had a loan and return a verified no-hit (section 6, stage 1) | The bank already holds their data, banks such as Banque Misr already estimate income from account data, and banks can apply to the CBE sandbox |
 
 ## 9. Team and roles
 
