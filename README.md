@@ -37,7 +37,10 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 pip install -e .
+python -m ipykernel install --sys-prefix --name finyology --display-name "Python 3 (finyology)"
 ```
+
+The last line registers a Jupyter kernel named `finyology` inside the venv. The notebooks use it, so they always run with the project's packages and not another Python on the machine.
 
 ## Get the data
 

@@ -7,8 +7,8 @@ This file is the map of the project: what we are building, what the final result
 | Phase | What | Status |
 |---|---|---|
 | 0 | Setup: repo, environment, data download | Done |
-| 1 | Data understanding (EDA) | Next |
-| 2 | Features + synthetic alternative data | Not started |
+| 1 | Data understanding (EDA) | Done; findings in `notebooks/01_eda.ipynb` (team to review decisions 1-2) |
+| 2 | Features + synthetic alternative data | Next |
 | 3 | Models + evaluation | Not started |
 | 4 | Explainability + fairness | Not started |
 | 5 | Business case (bank terms) | Not started |
@@ -283,24 +283,37 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 - [x] Data loading helpers and thin-file definition (`src/data/load.py`)
 - [x] First sanity check of the data
 
-### Phase 1 – Data understanding (EDA)
+### Phase 1 – Data understanding (EDA) ✅
 
 **Goal:** understand the data and the thin-file segment well enough to make the open decisions (section 10).
 
-- [ ] Target balance and data-quality issues (missing values, placeholder values such as `DAYS_EMPLOYED`, `CODE_GENDER = XNA`, income outliers)
-- [ ] Thin-file vs. applicants with history: size, default rate, profile (age, income, employment, income type, education)
-- [ ] Default rate by key attributes (age band, income type, education, employment length, region rating, contract type)
-- [ ] `EXT_SOURCE_1/2/3`: missing rates per segment and predictive power (input for decision 2)
-- [ ] Preview of sensitive attributes (gender, age band) for the fairness work
-- [ ] Real Home Credit fields usable as stability and job signals (section 7.1): `DAYS_LAST_PHONE_CHANGE`, `NAME_HOUSING_TYPE`, `CNT_FAM_MEMBERS`, `DAYS_REGISTRATION`, `ORGANIZATION_TYPE`, `FLAG_DOCUMENT_*`
+- [x] Target balance and data-quality issues (missing values, placeholder values such as `DAYS_EMPLOYED`, `CODE_GENDER = XNA`, income outliers)
+- [x] Thin-file vs. applicants with history: size, default rate, profile (age, income, employment, income type, education)
+- [x] Default rate by key attributes (age band, income type, education, employment length, region rating, contract type)
+- [x] `EXT_SOURCE_1/2/3`: missing rates per segment and predictive power (input for decision 2)
+- [x] Preview of sensitive attributes (gender, age band) for the fairness work
+- [x] Real Home Credit fields usable as stability and job signals (section 7.1): `DAYS_LAST_PHONE_CHANGE`, `NAME_HOUSING_TYPE`, `CNT_FAM_MEMBERS`, `DAYS_REGISTRATION`, `ORGANIZATION_TYPE`, `FLAG_DOCUMENT_*`
 
-**Output:** `notebooks/01_eda.ipynb`, figures in `reports/figures/`, a short findings summary.
+**Output:**
+- `notebooks/01_eda.ipynb`, with key findings at the top and the implications for decisions 1-2 at the end.
+- Six charts in `reports/figures/eda_*.png`.
+- A shared chart style in `src/viz.py`.
+
+**Headline results:**
+- **Thin-file applicants:** 14.3% of the data. Default rate 10.1% vs. 7.7% for applicants with a record, and 89.9% repaid.
+- **Most of them are known to the lender:** 94.4% had a previous Home Credit application.
+- **`EXT_SOURCE_3` looks bureau-linked:** it is missing for 96.9% of thin-file applicants.
+- **No strong single signal:** apart from `EXT_SOURCE`, no feature has an AUC above 0.58 on its own.
 
 ### Phase 2 – Features + synthetic alternative data
 
 **Goal:** a model-ready table that uses only what a lender has at application time, without a bureau record.
 
-- [ ] Clean the application data (placeholders, categories, missing values)
+- [ ] Clean the application data using the EDA rules:
+  - turn `DAYS_EMPLOYED = 365243` into a "not employed / pensioner" flag;
+  - cap income at the 99.9th percentile;
+  - set `CODE_GENDER = XNA` to missing;
+  - drop or summarize the mostly empty building columns.
 - [ ] Applicant features: ratios such as credit/income, annuity/income, employment length/age
 - [ ] Synthetic data generator (`src/data/synthetic.py`), in two groups that match the rollout stages (section 6): **bank account data** (salary transfers, balance stability) and **consented alternative data** (mobile-wallet activity, bill-payment regularity, telecom tenure). Generation logic documented, fixed seed, `SYN_` prefix
 - [ ] Extra synthetic signals from section 7.1: income verified via social insurance, employer size, paid informal instalments, regular ROSCA payments, deeper wallet behaviour (salary-like inflows, month-end balance)
@@ -386,10 +399,10 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 
 | # | Decision | Proposal | Evidence so far |
 |---|---|---|---|
-| 1 | Definition of "no credit history" | No record in `bureau.csv`, and the model never uses bureau features | Simulates a verified I-Score no-hit: the enquiry succeeds but finds no file |
-| 2 | `EXT_SOURCE_1/2/3` (strongest features in the dataset, origin unknown) | Report the model with and without them; the main story uses the version without the bureau-linked ones | `EXT_SOURCE_3` is missing for 96.9% of thin-file applicants vs 19.8% overall, so it looks tied to bureau data. `EXT_SOURCE_2` is present for almost everyone |
+| 1 | Definition of "no credit history" | **Decided (26 Nov 2026).** No record in `bureau.csv`. The main model uses application-time data only: no `bureau`, `previous_application`, `installments_payments`, `POS_CASH_balance`, or `credit_card_balance` features. Report the 2,470 applicants with no bureau record and no previous application separately. | Simulates a verified I-Score no-hit. EDA: 94.4% of thin-file applicants had a previous Home Credit application, which is lender-held credit history that our target (never had a loan) would not have |
+| 2 | `EXT_SOURCE_1/2/3` (strongest features in the dataset, origin unknown) | **Decided (26 Nov 2026).** Never use `EXT_SOURCE_3`. The main model uses no `EXT_SOURCE`. A clearly labelled variant with `EXT_SOURCE_2` shows what an external score adds | EDA: `EXT_SOURCE_3` is missing for 96.9% of thin-file applicants vs. 6.9% of applicants with a record, so it looks bureau-linked. `EXT_SOURCE_2` covers 99.7% of thin-file applicants and has AUC 0.67 on its own, but its origin is unknown |
 | 3 | LightGBM or XGBoost | LightGBM: faster on a laptop, similar quality | – |
-| 4 | Role of synthetic data | Shown as a proof of concept of how alternative data plugs in; headline numbers come from real Home Credit data only | We design the link between synthetic features and default ourselves, so their "gain" is not a finding |
+| 4 | Role of synthetic data | **Decided (26 Nov 2026).** Shown as a proof of concept of how alternative data plugs in; headline numbers come from real Home Credit data only | We design the link between synthetic features and default ourselves, so their "gain" is not a finding |
 | 5 | First customer segment for a real pilot | The bank's own account holders who never had a loan and return a verified no-hit (section 6, stage 1) | The bank already holds their data, banks such as Banque Misr already estimate income from account data, and banks can apply to the CBE sandbox |
 | 6 | Which ideas from section 8 to build | Build the "Must" ideas (1-4) by M3; the "Should" ideas only if time allows | The "Must" ideas are low or medium effort and change how the demo feels to a banker |
 
