@@ -1,0 +1,24 @@
+# Pinned versions, tested on Windows with Python 3.12.10.
+
+# Core data and modeling
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+# xgboost  # only if the team picks XGBoost over LightGBM
+shap==0.54.1
+
+# Visualization
+matplotlib==3.11.2
+plotly==7.2.0
+
+# Demo app
+streamlit==1.67.0
+
+# Notebooks
+jupyterlab==4.6.6
+ipykernel==7.4.0
+
+# Dataset download
+kaggle==2.2.5
