@@ -64,6 +64,8 @@ Check what is present without downloading: `python -m src.data.download --check`
 finyology/
 ├── PLAN.md              # phases, final result, architecture, status
 ├── CLAUDE.md            # project context for the team and for Claude Code
+├── .claude/skills/      # Claude Code knowledge base: Egyptian banking and regulation, cited
+├── docs/                # research briefs and notes
 ├── README.md
 ├── requirements.txt
 ├── pyproject.toml       # makes `import src...` work everywhere (pip install -e .)

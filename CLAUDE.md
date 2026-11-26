@@ -78,6 +78,8 @@ Banks decide on loans largely using credit-bureau history. A large share of peop
 - I-Score is Egypt's credit bureau (the "credit history" these clients lack).
 - Egypt's Personal Data Protection Law (Law No. 151 of 2020) — relevant for consent and use of alternative data.
 - **Verify all regulatory claims from official sources before they go into slides.**
+- Cited, dated research notes (what is verified, sources, open questions) live in the project skill `.claude/skills/egypt-lending/`. Read it before writing anything about Egyptian regulation. Note: the PDPL reportedly does not apply to data held by banks under CBE supervision (Art. 3); see the skill before writing about consent.
+- Open research questions for an external search: `docs/chatgpt-research-brief.md`.
 
 ## 8. Deliverables
 
