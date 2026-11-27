@@ -61,6 +61,14 @@ python -m src.data.download
 
 Check what is present without downloading: `python -m src.data.download --check`.
 
+## Build the features
+
+```powershell
+python -m src.features.build
+```
+
+This cleans the data, engineers the features, generates the synthetic alternative data (every column starts with `SYN_`), and splits train / validation / test with a fixed seed. Output: `data/processed/features.parquet` (not in git).
+
 ## Repository structure
 
 ```

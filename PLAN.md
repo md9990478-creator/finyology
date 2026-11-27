@@ -8,8 +8,8 @@ This file is the map of the project: what we are building, what the final result
 |---|---|---|
 | 0 | Setup: repo, environment, data download | Done |
 | 1 | Data understanding (EDA) | Done; findings in `notebooks/01_eda.ipynb` (team to review decisions 1-2) |
-| 2 | Features + synthetic alternative data | Next |
-| 3 | Models + evaluation | Not started |
+| 2 | Features + synthetic alternative data | Done; pipeline `python -m src.features.build`, checks in `notebooks/02_features.ipynb` |
+| 3 | Models + evaluation | Next |
 | 4 | Explainability + fairness | Not started |
 | 5 | Business case (bank terms) | Not started |
 | 6 | Web app for loan officers | Not started |
@@ -305,23 +305,36 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 - **`EXT_SOURCE_3` looks bureau-linked:** it is missing for 96.9% of thin-file applicants.
 - **No strong single signal:** apart from `EXT_SOURCE`, no feature has an AUC above 0.58 on its own.
 
-### Phase 2 – Features + synthetic alternative data
+### Phase 2 – Features + synthetic alternative data ✅
 
 **Goal:** a model-ready table that uses only what a lender has at application time, without a bureau record.
 
-- [ ] Clean the application data using the EDA rules:
+- [x] Clean the application data using the EDA rules:
   - turn `DAYS_EMPLOYED = 365243` into a "not employed / pensioner" flag;
   - cap income at the 99.9th percentile;
   - set `CODE_GENDER = XNA` to missing;
   - drop or summarize the mostly empty building columns.
-- [ ] Applicant features: ratios such as credit/income, annuity/income, employment length/age
-- [ ] Synthetic data generator (`src/data/synthetic.py`), in two groups that match the rollout stages (section 6): **bank account data** (salary transfers, balance stability) and **consented alternative data** (mobile-wallet activity, bill-payment regularity, telecom tenure). Generation logic documented, fixed seed, `SYN_` prefix
-- [ ] Extra synthetic signals from section 7.1: income verified via social insurance, employer size, paid informal instalments, regular ROSCA payments, deeper wallet behaviour (salary-like inflows, month-end balance)
-- [ ] Income estimate from wallet inflows and its gap vs. declared income (idea 5)
-- [ ] WoE/IV binning for the scorecard
-- [ ] Train / validation / test split, stratified, fixed seed
+- [x] Applicant features: ratios such as credit/income, annuity/income, employment length/age
+- [x] Synthetic data generator (`src/data/synthetic.py`), in two groups that match the rollout stages (section 6): **bank account data** (salary transfers, balance stability) and **consented alternative data** (mobile-wallet activity, bill-payment regularity, telecom tenure). Generation logic documented, fixed seed, `SYN_` prefix
+- [x] Extra synthetic signals from section 7.1: income verified via social insurance, employer size, paid informal instalments, regular ROSCA payments, deeper wallet behaviour (salary-like inflows, month-end balance)
+- [ ] Income estimate from wallet inflows and its gap vs. declared income (idea 5). Partly done: `SYN_ALT_WALLET_INFLOW_TO_INCOME` gives the ratio; a real estimation model comes later if time allows
+- [x] WoE/IV binning for the scorecard
+- [x] Train / validation / test split, stratified, fixed seed
 
-**Output:** `notebooks/02_features.ipynb`, `src/features/`, `src/data/synthetic.py`, tables in `data/processed/` (not in git).
+**Output:**
+- One command builds everything: `python -m src.features.build`. It writes `data/processed/features.parquet` (not in git).
+- Code:
+  - `src/data/clean.py`, `src/data/split.py`, `src/data/synthetic.py`;
+  - `src/features/engineer.py` (feature sets and exclusions);
+  - `src/features/woe.py` (WoE/IV).
+- `notebooks/02_features.ipynb`, plus `reports/iv_train.csv` and two charts.
+
+**Headline results:**
+- **Feature sets:** `real` 45 features, `real_ext2` 46, `real_synthetic` 59.
+- **More columns excluded:** bureau-enquiry counts (bureau data), social-circle default counts (social-network data), and application timing.
+- **Real signal is weak and spread out:** only 2 real features reach medium IV. `EXT_SOURCE_2` is the strongest single feature, with IV 0.32.
+- **Synthetic features are about as strong as real ones, by design:** IV up to 0.10.
+- **No leakage flags.**
 
 ### Phase 3 – Models + evaluation
 
@@ -357,6 +370,7 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 - [ ] Expected loss = PD × LGD × EAD (LGD is a stated assumption)
 - [ ] Headline: share of thin-file applicants that can be approved at a given default rate, vs. rejecting everyone without history
 - [ ] Credit-limit rule based on income and risk band (a policy rule, not ML). It respects the CBE instalment cap of 50% of monthly income, kept as a configurable parameter
+- [ ] Age-at-maturity rule: the loan must end before a maximum age (retirement), with the tenor shortened or the applicant referred otherwise. The age limit follows the bank's policy *(verify)*, and pension income counts in the affordability check
 - [ ] Egyptian context numbers from the skill (`references/market-and-business.md`), such as the CBE policy rate and one bank's loan pricing. NPL ratios are context only, never a PD
 - [ ] Loan options within the cap (idea 1) and the risk-mitigation plan per band (section 7.2), including the graduated path: first-loan size and the rule that unlocks a larger limit
 - [ ] Profit view per band (idea 6) and stress test (idea 7)
@@ -405,6 +419,7 @@ Each phase lists its goal, tasks, and output. Owners are assigned by the team (s
 | 4 | Role of synthetic data | **Decided (26 Nov 2026).** Shown as a proof of concept of how alternative data plugs in; headline numbers come from real Home Credit data only | We design the link between synthetic features and default ourselves, so their "gain" is not a finding |
 | 5 | First customer segment for a real pilot | The bank's own account holders who never had a loan and return a verified no-hit (section 6, stage 1) | The bank already holds their data, banks such as Banque Misr already estimate income from account data, and banks can apply to the CBE sandbox |
 | 6 | Which ideas from section 8 to build | Build the "Must" ideas (1-4) by M3; the "Should" ideas only if time allows | The "Must" ideas are low or medium effort and change how the demo feels to a banker |
+| 7 | Age and region as model inputs | **Decided (27 Nov 2026).** Keep `AGE_YEARS` and the region ratings as inputs, and check outcomes by age band and region in Phase 4. Handle "close to retirement" with a policy rule on age at loan maturity (Phase 5), not only through the model | Phase 2 IV: age 0.085, region rating about 0.05. In this data older applicants default *less* (60+: 4.7% with a record, 6.2% thin-file), so the model will not penalise age on its own. Gender is already excluded |
 
 ## 11. Team and roles
 
