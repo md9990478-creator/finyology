@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinYology - موظف البنك</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="wide">
+  <header>
+    <div>
+      <span class="brand">FinYology</span>
+      <nav aria-label="صفحات التجربة">
+        <a href="/">العميل</a>
+        <a href="/bank" aria-current="page">موظف البنك</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice"><strong>دي تجربة من غير تسجيل دخول.</strong> نتيجة I-Score بتختارها بإيدك. الموديل اتعلم من بيانات مش مصرية، وحدود قواعد البنك تجريبية.</div>
+    <h1>طلبات العملاء</h1>
+    <p class="notice bad" id="page-error" role="alert" hidden></p>
+
+    <div class="bank">
+      <section class="card" aria-label="قائمة الطلبات">
+        <label>اسم الموظف<input id="officer" value="موظف تجريبي" maxlength="60" autocomplete="off"></label>
+        <h2 id="list-title" aria-live="polite">الطلبات</h2>
+        <div id="list"></div>
+      </section>
+      <section id="detail" aria-label="تفاصيل الطلب">
+        <p class="card muted">اختار طلب من القائمة عشان تراجعه.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/bank.js"></script>
+</body>
+</html>

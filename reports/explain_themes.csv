@@ -1,0 +1,12 @@
+theme,theme_en,theme_ar,features,mean_abs_effect,share,needs_care
+loan,Loan amount and terms,القرض وشروطه,6,0.34259051573081273,0.2438382817034818,False
+stability,Contact and registration history,التواصل والتسجيل,8,0.19725193860975734,0.14039376913480034,False
+work,Work,الشغل,7,0.16627106268246286,0.1183431775249731,False
+region,Home region rating,تصنيف منطقة السكن,3,0.1510924310489002,0.10753980940416334,True
+age,Age,السن,1,0.1304816387023579,0.09287010910727292,True
+education,Education,التعليم,1,0.12526418465403732,0.08915659407520767,False
+assets,Housing and car,السكن والعربية,4,0.08282631525440153,0.05895150468010371,False
+application,Application details,تفاصيل الطلب,2,0.05974946385987165,0.04252659058356129,False
+income,Income and affordability,الدخل والقدرة على السداد,4,0.0517057580904647,0.03680149516124173,False
+family,Family,الأسرة,3,0.04902590469381524,0.03489411355710624,True
+address,Home and work addresses,عناوين السكن والشغل,6,0.04873147696767231,0.03468455506808792,True

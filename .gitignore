@@ -12,6 +12,7 @@ venv/
 data/raw/*
 data/synthetic/*
 data/processed/*
+data/demo/
 !data/**/.gitkeep
 
 # Model artifacts (can be large; retrain from code)

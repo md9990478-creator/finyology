@@ -69,6 +69,74 @@ python -m src.features.build
 
 This cleans the data, engineers the features, generates the synthetic alternative data (every column starts with `SYN_`), and splits train / validation / test with a fixed seed. Output: `data/processed/features.parquet` (not in git).
 
+## Train the models
+
+```powershell
+python -m src.models.train
+```
+
+This needs the features from the previous step. It compares LightGBM, XGBoost and CatBoost with a bank-style scorecard. It chooses models using validation data, then scores the test data once. It trains two models:
+
+- **Full model:** all 45 application-time Home Credit features. The project's main results come from this model.
+- **Website model:** only 12 features, 11 from the customer's answers and the loan type (always a cash loan). The website uses this model (`src/features/website.py` lists what is left out and why).
+
+Training took about 45 minutes on our laptop. Keep at least 1 GB of disk space free. Training stops if less than 0.5 GB is left. Each finished step is saved, so run the same command again to continue. Results and limits are in `notebooks/03_modeling.ipynb` and `reports/model_*.csv`.
+
+After training, you can repeat the fairness reviews:
+
+```powershell
+python -m src.explain.fairness
+```
+
+```powershell
+python -m src.explain.fairness --model full
+```
+
+The first command reviews the website model and takes about 4 minutes. The second reviews the full model and takes about 45 minutes or more. Keep at least 1.5 GB of disk space free for it. It saves each finished step, so if it stops, run the same command again to continue. Neither command loads test data or changes a model. Results are in `notebooks/04_fairness.ipynb` and `reports/fairness_*`.
+
+## Try the web prototype
+
+A simple local website with two sides: the customer sends a request and tracks it, and a bank employee reviews it and decides. After the setup above, it runs offline. To estimate risk, it also needs the website model file.
+
+```powershell
+python -m src.app.server
+```
+
+- Customer page: <http://localhost:8000/>
+- Bank employee page: <http://localhost:8000/bank>
+
+To see both sides update, open each page in its own tab. Press `Ctrl+C` to stop.
+
+**Website model file:** `models/website_model.joblib` (about 0.2 MB, not in git). Train the models as above, or copy the file from a teammate into `models/`; then you do not need the Kaggle data. Only use a file from your own team, because opening a `.joblib` file can run code. Without this file, the website still works, but the platform never recommends approval. An employee must review each request.
+
+**Bill sheets:** on the first start, the server creates one Excel file for each made-up company in `data/demo/bills` (not in git): `electricity_company.xlsx`, `water_company.xlsx` and `gas_company.xlsx`. They stand in for the companies' replies.
+
+1. Choose a customer from the `العملاء` sheet. Each one shows a different case, such as late bills, a prepaid meter, unpaid bills, or an account in someone else's name.
+2. On the customer page, use the same name in step 1. In step 5, agree to share the bill history and enter the account number.
+3. On the bank page, choose "no record" (`لا يوجد سجل`) as the I-Score result. The platform then reads the sheets.
+
+You can edit or add test customers and bills: change only the cells with blue text, save the file, and send a new request. You do not need to restart the server. The server never changes existing files. To get an original file back, delete it and start the server again, or run `python -m src.app.make_bill_sheets`.
+
+**Demo only:**
+- There is no login, and the site opens only on the computer running it. Use made-up data, including in the Excel sheets.
+- The I-Score result is picked by hand. No real enquiry is made.
+- **Utility bill history is synthetic.** It comes from the made-up Excel sheets. No electricity, water or gas company is contacted, and we have no agreement with any. Average bill amounts are our assumptions, not real figures.
+- With the customer's consent, the platform reads the last 12 bills for each account, but only after I-Score shows no record. It shows them only if the account owner's name matches the customer's name. **A name is not proof of identity.** A real version needs a reliable identity check by the company.
+- Bills are information for the employee only. Nothing about them changes the model result or the recommendation, including refusing to share them.
+- The bills paid on time and average spending are calculated, not predicted by a model. Home Credit has no utility bills, so it cannot show whether this data makes the risk model more accurate.
+- Except for the simulated results, customer details are self-declared. The bank would have to verify them. The form does not ask for a national ID, phone number, exact address or file uploads.
+- **The risk comes from a model trained on real Home Credit data, which is not Egyptian.** It is adjusted for applicants with no bureau record. The probability shows how the method works; it is not a real probability for an Egyptian customer. Some answers only roughly match the data, such as work sectors, occupations and home types.
+- **"Within the trial approval limit" does not mean low risk.** The limit keeps the group's average default rate on validation data at about 7.7% or less. One person in that group can have a higher risk, up to the limit of about 13.3%.
+- The website model's fairness review found large differences by age, gender and family status. None of the six alternatives passed the rules we set before the review, so the model has not changed. The full model has smaller age, gender and family-status gaps but a larger regional gap, and none of its four alternatives passed either. The website model also understates risk in Home Credit's weakest-rated regions. Review these results with Egyptian data before any real use (`notebooks/04_fairness.ipynb`).
+- **The model alone never recommends declining.** A high result recommends employee review. Declining is recommended only when the loan breaks the instalment cap or monthly budget and no offer fits. If an employee declines when the platform recommended review, they must add an internal note. The suggested decline message lists only failed bank rules, not model factors such as age or family status. If no rule failed, the employee writes the reason.
+- The model does not score people who are not working, or ages outside 20-68. The platform never recommends approval for them.
+- The model shows the factors that affected its result. These are patterns in the data, not proven causes.
+- Requests assessed before the model was added keep their old points result, clearly labelled.
+- The monthly budget check needs at least 10% of income left after all costs and the new instalment. That limit is a demo setting, not a bank rule.
+- Points to check and supporting points help the officer. They do not change the model result or the recommendation.
+- The governorate, income, loan amount and instalment are not model inputs. The last three are used in the bank's rules.
+- Requests are saved in `data/demo/requests.db` (not in git). To start over, stop the server and delete that file.
+
 ## Repository structure
 
 ```
@@ -84,14 +152,14 @@ finyology/
 │   ├── raw/             # downloads (git-ignored)
 │   ├── synthetic/       # generated alternative data (git-ignored, reproducible)
 │   └── processed/       # model-ready tables (git-ignored)
-├── notebooks/           # 01_eda, 02_features, 03_modeling, 04_explainability
+├── notebooks/           # 01_eda, 02_features, 03_modeling, 04_fairness, 05_explainability (planned)
 ├── src/
 │   ├── config.py        # paths and the global random seed
 │   ├── data/            # download, loading, thin-file definition, synthetic generation
 │   ├── features/
 │   ├── models/          # train, evaluate, predict
 │   ├── explain/         # SHAP, reason codes, fairness
-│   └── app/             # Streamlit demo
+│   └── app/             # web prototype (customer and bank pages); the final app is planned in Streamlit
 ├── models/              # saved model artifacts (git-ignored)
 └── reports/figures/     # figures and metrics for the presentation
 ```

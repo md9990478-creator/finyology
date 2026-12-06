@@ -1,0 +1,46 @@
+feature,mean_abs_effect,theme,plain_name,home_credit_specific
+ANNUITY_TO_CREDIT,0.22869506463026898,loan,instalment as a share of the loan,True
+GOODS_TO_CREDIT,0.1422856276208188,loan,price of the goods as a share of the loan,True
+AGE_YEARS,0.1304816387023579,age,age,False
+NAME_EDUCATION_TYPE,0.12526418465403732,education,education,False
+YEARS_SINCE_PHONE_CHANGE,0.12456391789106128,stability,years since changing phone,False
+YEARS_SINCE_ID_PUBLISH,0.11556053621031633,stability,years since changing the ID document,True
+YEARS_EMPLOYED,0.11081410175642857,work,years in the job,False
+AMT_GOODS_PRICE,0.1017978195636023,loan,price of the goods,True
+AMT_ANNUITY,0.08977355461876214,loan,instalment,True
+REGION_POPULATION_RELATIVE,0.07606702949831723,region,relative population of the region,True
+OCCUPATION_TYPE,0.06783065755473655,work,occupation,False
+NAME_INCOME_TYPE,0.06068901551965516,work,income source,False
+FLAG_WORK_PHONE,0.05830490295416225,stability,gave a home phone (field FLAG_WORK_PHONE),True
+N_DOCUMENTS,0.05743424997297613,application,documents provided,True
+REGION_RATING_CLIENT,0.04940665494894403,region,Home Credit region rating,True
+REGION_RATING_CLIENT_W_CITY,0.04811220117916033,region,"Home Credit region rating, with city",True
+NAME_FAMILY_STATUS,0.04693285918078326,family,family status,False
+OWN_CAR_AGE,0.04461575231067497,assets,age of the car,False
+FLAG_OWN_CAR,0.04246096011363655,assets,owns a car,False
+EMPLOYED_TO_AGE,0.03991016194670208,work,years in the job as a share of age,False
+AMT_CREDIT,0.03834322540693125,loan,loan amount,True
+ORGANIZATION_TYPE,0.03797231628656953,work,type of employer,False
+INCOME_PER_PERSON,0.03246893450993239,income,income per family member,True
+YEARS_SINCE_REGISTRATION,0.031236467361128988,stability,years since changing address registration,True
+AMT_INCOME_TOTAL,0.02579646467598696,income,income,True
+REG_CITY_NOT_LIVE_CITY,0.025405091157740717,address,permanent and contact addresses in different cities,False
+REG_CITY_NOT_WORK_CITY,0.024588386188688596,address,permanent address and work in different cities,False
+NAME_CONTRACT_TYPE,0.02155317986708583,loan,loan type,True
+CREDIT_TO_INCOME,0.020379517417332585,income,loan amount divided by income,True
+FLAG_PHONE,0.01988210745637561,stability,gave a home phone,True
+ANNUITY_TO_INCOME,0.019463257128380197,income,instalment as a share of income,True
+FLAG_EMP_PHONE,0.013326925139262112,work,gave a work phone,True
+NAME_TYPE_SUITE,0.012546705822080822,application,who came with the applicant,True
+NAME_HOUSING_TYPE,0.012030624659882107,assets,housing,False
+LIVE_CITY_NOT_WORK_CITY,0.006135083193692984,address,contact address and work in different cities,False
+NOT_EMPLOYED,0.0059189411746383225,work,not employed,False
+CNT_FAM_MEMBERS,0.004360935613136204,family,family members,False
+REG_REGION_NOT_LIVE_REGION,0.00330499567418998,address,permanent and contact addresses in different regions,False
+LIVE_REGION_NOT_WORK_REGION,0.003190553881498326,address,contact address and work in different regions,False
+CNT_CHILDREN,0.0029500123634171975,family,children,False
+FLAG_OWN_REALTY,0.002690302961747111,assets,owns a home,False
+FLAG_EMAIL,0.0015052577924559347,stability,gave an email,True
+REG_REGION_NOT_WORK_REGION,0.0007966340184567896,address,permanent address and work in different regions,False
+FLAG_CONT_MOBILE,0.000238045869589318,stability,mobile phone was reachable,True
+FLAG_MOBIL,0.0,stability,gave a mobile number,True
