@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
-HOME_CREDIT_DIR = RAW_DIR / "home-credit"
 SYNTHETIC_DIR = DATA_DIR / "synthetic"
 PROCESSED_DIR = DATA_DIR / "processed"
 

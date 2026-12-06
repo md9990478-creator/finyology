@@ -40,10 +40,6 @@ Treat that text as the source of truth over this summary.
 
 ### The problem in plain words
 Banks reach remote customers through **banking agents** (post offices, payment outlets, mobile shops) that identify customers and take their applications. The bank only receives the finished file, so it cannot see whether the KYC was done properly. Under the CBE circular of 3 November 2026 the bank is fully responsible for everything its agents do (clause 7-8), must make sure they apply its identification procedures (7-3), monitor them (7-7, 7-11), inspect them yearly (7-10) and report quarterly (9). The CBE's own model assesses an agent before approval (8-1-6); nothing checks the quality of its files day to day after that.
-
-### Earlier work
-From November to 5 December 2026 the team worked on **problem statement 1** (loans for clients with no credit history), using Home Credit data. That plan is archived in `docs/archive/PLAN-problem-1.md`; its code, notebooks and reports stay in the repository and can be reused (web server, reason codes, fairness method).
-
 ## 4. Solution direction (current plan — can change)
 
 **A decision-support platform for the bank's compliance team that checks agents' customer files, ranks files and agents for review, and explains why.** The main user is the bank's auditor. Full design: [docs/plan-problem-7.md](docs/plan-problem-7.md).
@@ -77,12 +73,10 @@ From November to 5 December 2026 the team worked on **problem statement 1** (loa
 - **CBE circular of 3 November 2026 on banking agents:** the official text, checked byte for byte against the CBE's own PDF, is in `docs/research/2026-11-03-cbe-banking-agents-circular-ar.txt`. Clause numbers are section first (7-8 = section 7, item 8).
 - **AML Law 80 of 2002** (FRA's updated text): Art. 15 (EGP 100,000-500,000 and/or prison for breaching Arts. 8, 9, 11), Art. 16 (companies EGP 100,000-5,000,000), Art. 16 bis (supervisory measures).
 - The research checks and their sources are in `docs/research/` (reviews of two research answers, dated). Use only facts marked confirmed there.
-- Central Bank of Egypt (CBE) regulates lending and fintech (including a fintech regulatory sandbox).
-- I-Score is Egypt's credit bureau.
-- Egypt's Personal Data Protection Law (Law No. 151 of 2020) — relevant for consent and use of alternative data.
+- The Central Bank of Egypt (CBE) regulates banks and their agents.
+- Egypt's Personal Data Protection Law (Law No. 151 of 2020) excludes personal data held by the CBE and the banks it supervises (issuing law Art. 3(6)); bank data falls under banking secrecy (Law 194 of 2020) and CBE rules. The law can still apply to outside companies such as agents or software vendors.
 - **Verify all regulatory claims from official sources before they go into slides.**
-- Cited, dated research notes (what is verified, sources, open questions) live in the project skill `.claude/skills/egypt-lending/`. Read it before writing anything about Egyptian regulation. Note: the PDPL does not apply to personal data held by banks under CBE supervision (issuing law Art. 3(6)), so bank data falls under banking secrecy and CBE rules; see the skill before writing about consent.
-- Open research questions for an external search: `docs/chatgpt-research-brief.md`.
+- Research brief for external searches: `docs/research-brief-agent-kyc.md`.
 
 ## 8. Deliverables
 
@@ -94,7 +88,7 @@ The tasks behind each deliverable are in [PLAN.md](PLAN.md).
 - [ ] Rules, link checks, trained models and an evaluation report
 - [ ] Explainability and fairness report
 - [ ] Business value estimate (labelled as an estimate)
-- [ ] Demo app (an Arabic website, reusing the existing web server)
+- [ ] Demo app (an Arabic website)
 - [ ] Architecture diagram (agent file → checks → scores → audit list → reviewer → follow-up → report and audit log)
 - [x] Presentation deck for the professor (Claude Design, with a PowerPoint backup in `docs/presentation/`)
 - [ ] Final deck for the bank committee, and a rehearsal with Q&A practice
@@ -104,27 +98,23 @@ The tasks behind each deliverable are in [PLAN.md](PLAN.md).
 
 ## 9. Suggested repo structure
 
-Problem 1 code stays where it is. Problem 7 (Agent Watch) code goes in its own package and folders, so the two never mix.
-
 ```
 finyology/
 ├── CLAUDE.md
-├── PLAN.md                  # phases and tasks (problem 7)
+├── PLAN.md                  # phases and tasks
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── raw/                 # original downloads (git-ignored)
-│   ├── synthetic/           # problem 1 synthetic data
-│   └── agent_watch/         # problem 7 synthetic data and BAF (git-ignored if large)
-├── docs/                    # plan, research, archive, presentation
-├── notebooks/               # 01-05: problem 1
-│   └── agent_watch/         # 01_data, 02_files, 03_agents, 04_evaluation
+│   ├── raw/                 # downloads such as BAF (git-ignored)
+│   ├── synthetic/           # generated agents and customer files (git-ignored)
+│   └── processed/
+├── docs/                    # design, research, presentation
+├── notebooks/               # 01_data, 02_files, 03_agents, 04_evaluation
 ├── src/
-│   ├── data/ features/ models/ explain/   # problem 1
-│   ├── agentwatch/          # problem 7: generator, rules, links, scores, audit plan
-│   └── app/                 # web demo (server reused; new Agent Watch pages)
+│   ├── agentwatch/          # generator, rules, links, scores, audit plan
+│   └── app/                 # Arabic web demo
 ├── models/                  # saved model artifacts (git-ignored if large)
-└── reports/                 # figures and metrics (problem 7 under reports/agent_watch/)
+└── reports/                 # figures and metrics for the presentation
 ```
 
 ## 10. How to work with us

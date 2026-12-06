@@ -1,6 +1,6 @@
-# Plan draft: problem statement 7 (quality of KYC done by banking agents)
+# Design: Agent Watch, problem statement 7 (quality of KYC done by banking agents)
 
-> **Status:** draft of 3 Dec 2026. The team leader wants to try problem statement 7 with synthetic data, show the idea to the bank, and let the bank add its real data later. CLAUDE.md and PLAN.md still describe problem statement 1 until the team confirms the switch.
+> **Status:** agreed on 6 Dec 2026. We build and test on synthetic data, show the idea to the bank, and let the bank add its real data later.
 >
 > Evidence behind this plan:
 > - [review of answer 1 (Gemini)](research/2026-12-03-agent-kyc-answer-1-review.md);
@@ -67,21 +67,17 @@ The task-by-task checklist for each phase is in [PLAN.md](../PLAN.md). The four 
 
 | Phase | Work | Result |
 |---|---|---|
-| 0 | Switch confirmed on 6 Dec 2026. Update CLAUDE.md and PLAN.md. Assign roles. ★ Get the judging criteria and check the plan against them. | Agreed scope |
+| 0 | Problem 7 chosen on 6 Dec 2026. Update CLAUDE.md and PLAN.md. Assign roles. ★ Get the judging criteria and check the plan against them. | Agreed scope |
 | 1 | Design the data template with ★ a data dictionary, then build the synthetic generator with planted scenarios and look-alikes. Check BAF and download it if approved. | Data and data dictionary |
 | 2 | File checks (rules), links between files, and the BAF file score. | File-level results |
 | 3 | Agent score with peer groups, and the audit plan with random reviews. | Agent-level results |
-| 4 | Evaluation, fairness and explanations (reusing the Phase 4 methods from problem 1), and ★ an estimate of the business value. | Evaluation report |
-| 5 | Web demo in Arabic (reusing the current server and pages): agent map and list, agent page with reasons, file page, weekly audit list, quarterly report draft, audit trail. ★ A README that explains how to install, generate the data, run the demo and reproduce the results. | Demo and README |
+| 4 | Evaluation, fairness and explanations, and ★ an estimate of the business value. | Evaluation report |
+| 5 | Web demo in Arabic: agent map and list, agent page with reasons, file page, weekly audit list, quarterly report draft, audit trail. ★ A README that explains how to install, generate the data, run the demo and reproduce the results. | Demo and README |
 | 6 | Architecture diagram, deck update with real results, and ★ a rehearsal with Q&A practice. | Presentation |
 
 **Later, for one slide only (not in the demo):** banks could share keyed fingerprints of confirmed-fraud accounts and of agent problems, so that "caught once" at one bank is "flagged everywhere". The circular already points this way: a bank must give the reasons when a new agent previously worked for another bank (8-2-2-17), and the CBE keeps a register of approved agents (7-5). Cross-bank sharing needs a legal review under banking secrecy (Law 194 of 2020, Art. 140 onwards) and a trusted party to hold the secret key.
 
-## 6. What we reuse from problem 1
-
-The standard-library web server, SQLite and Arabic pages; the reason-code approach; the fairness review method (rules fixed before results); the disk guard and resumable steps; the audit trail; the notebook layout. The problem 1 work stays in git history and can be shown as earlier work.
-
-## 7. Open questions
+## 6. Open questions
 
 - **[TODO]** Deadlines for the professor and the bank committee.
 - **[TODO]** Judging criteria, and whether fully synthetic data is acceptable to the professor and the organisers.

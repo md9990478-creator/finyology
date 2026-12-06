@@ -2,8 +2,6 @@
 
 This file tracks the work: the phases, the tasks in each, the decisions made and the open questions. Start here. The design (what the platform does, the data, how we test it) is in [docs/plan-problem-7.md](docs/plan-problem-7.md), and the working rules are in [CLAUDE.md](CLAUDE.md).
 
-> **Switch of problem statement.** Until 6 December 2026 the team worked on problem statement 1 (loans for clients with no credit history). On 6 December 2026 the team leader chose problem statement 7. The old plan is archived in [docs/archive/PLAN-problem-1.md](docs/archive/PLAN-problem-1.md); its code and notebooks stay in the repository.
-
 **Shared material:**
 
 - Project explainer for new members: [Agent Watch: the full project explained](https://claude.ai/artifact/KcSanHGeAbB6miwwYjVXx6)
@@ -44,20 +42,20 @@ The four tasks marked ★ are the ones that make the project complete for the co
 - [ ] ★ Write the data dictionary: every column's name, type, meaning and allowed values
 - [ ] Build the synthetic data generator (fixed seed): 60-80 agents, 15,000-20,000 files over six months, planted scenarios and harmless look-alikes, each labelled
 - [ ] Check the BAF dataset's licence, columns and size, then download it if approved
-- [ ] Notebook `notebooks/agent_watch/01_data`: explore the synthetic data and BAF
+- [ ] Notebook `notebooks/01_data`: explore the synthetic data and BAF
 
 ## Phase 2: File level
 
 - [ ] File checks: rules tied to circular clauses, using the rules for each file's product and date
 - [ ] Links between files: customer phone, address and ID, plus the confirmed-fraud list; household links shown separately
 - [ ] File risk score trained on BAF, with reasons
-- [ ] Notebook `notebooks/agent_watch/02_files`
+- [ ] Notebook `notebooks/02_files`
 
 ## Phase 3: Agent level
 
 - [ ] Agent score compared with similar agents, showing the number of files behind it and its uncertainty
 - [ ] Weekly audit plan: ranked slots, coverage slots and a random share
-- [ ] Notebook `notebooks/agent_watch/03_agents`
+- [ ] Notebook `notebooks/03_agents`
 
 ## Phase 4: Evaluation
 
@@ -66,7 +64,7 @@ The four tasks marked ★ are the ones that make the project complete for the co
 - [ ] BAF file score: PR-AUC, recall at a fixed review rate, fairness by age and income
 - [ ] Check that every alert shows its reasons and clause
 - [ ] ★ Business value estimate: reviewer time saved per file, labelled as an estimate
-- [ ] Evaluation and fairness report (notebook `notebooks/agent_watch/04_evaluation` and `reports/agent_watch/`)
+- [ ] Evaluation and fairness report (notebook `notebooks/04_evaluation` and `reports/`)
 
 ## Phase 5: Demo and README
 
@@ -97,7 +95,7 @@ Team: Mohamed Soliman (team leader), Loay Ayman, Ahmed Mamdouh, Abdelrahman Hoss
 
 ## Decisions
 
-1. **6 Dec 2026: problem statement 7.** The team leader judged problem 1 too common in Egypt. Problem 7 has a direct regulatory basis: the CBE circular of 3 Nov 2026 makes banks fully responsible for their agents (clause 7-8).
+1. **6 Dec 2026: problem statement 7.** It has a direct regulatory basis: the CBE circular of 3 Nov 2026 makes banks fully responsible for their agents (clause 7-8), and nothing yet checks the quality of agents' files day to day.
 2. **Data:** synthetic data built by us, plus the public BAF dataset if its licence allows. The bank adds its real data later through the data template.
 3. **People decide:** the platform ranks, explains and recommends a review. It never blocks a customer or stops an agent, and any action against an agent needs a second reviewer.
 4. **Compare like with like:** agents are compared only with similar agents, so rural and busy outlets are not flagged unfairly.
