@@ -48,6 +48,15 @@ The tables follow the [data dictionary](docs/data-dictionary.md), so a bank can 
 
 Runs every file check and link on the data in `data/synthetic/` and writes three tables to `data/processed/`: `file_alerts.csv` (one row per file and failed check, with its clause, points and reason), `file_scores.csv` (one row per file, highest score first) and `link_groups.csv` (files joined across families). `notebooks/02_files.ipynb` tests them against the planted scenarios.
 
+## Agent scores and the weekly audit plan
+
+```powershell
+.\.venv\Scripts\python.exe -m src.agentwatch.audit plan --week 2027-03-06
+.\.venv\Scripts\python.exe -m src.agentwatch.audit simulate
+```
+
+The first command prints one week's audit plan: 25 files, 15 ranked by evidence, 5 from outlets nobody has reviewed for four weeks, and 5 at random. `--week` is the last day of the week, and the plan uses only what the bank knew by then. The second command runs the plan for every week from January to June 2027 with **simulated auditors** and a model that learns from their decisions from week 6. It writes `simulated_reviews.csv` and `weekly_results.csv` to `data/processed/` in about twenty seconds. `notebooks/03_agents.ipynb` shows the agent scores (each agent compared with similar agents) and tests both against the planted scenarios.
+
 How to run the demo and reproduce the results will be added as each phase is built (phase 5 of [PLAN.md](PLAN.md)).
 
 ## Repository layout

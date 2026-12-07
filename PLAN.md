@@ -15,7 +15,7 @@ This file tracks the work: the phases, the tasks in each, the decisions made and
 | 0 | Scope | In progress: roles, problem wording, deadlines and judging criteria still open |
 | 1 | Data | Done: template, data dictionary, generator, checks and `notebooks/01_data.ipynb` |
 | 2 | File level | Done: file checks, links, file score and `notebooks/02_files.ipynb` |
-| 3 | Agent level | Not started |
+| 3 | Agent level | Done: agent score, weekly audit plan, simulated reviews with learning, and `notebooks/03_agents.ipynb` |
 | 4 | Evaluation | Not started |
 | 5 | Demo and README | Not started |
 | 6 | Presentation | Deck for the professor done; final deck not started |
@@ -56,10 +56,10 @@ The four tasks marked ★ are the ones that make the project complete for the co
 
 ## Phase 3: Agent level
 
-- [ ] Agent score compared with similar agents, showing the number of files behind it and its uncertainty
-- [ ] Weekly audit plan: ranked slots, coverage slots and a random share
-- [ ] Learning from reviews: simulate auditors' decisions on the reviewed files, and train a model that improves the ranking week by week (labelled as simulated)
-- [ ] Notebook `notebooks/03_agents`
+- [x] Agent score compared with similar agents (`src/agentwatch/agents.py`): peers are the same agent type in the same kind of area; an agent's rate is pulled towards its peers' when it has few files, with the number of files, a 90% interval and how sure we are that it is above its peers. Needs review when 95% sure, or when the same violation repeats 3+ times (clause 7-11). Thresholds are demo settings
+- [x] Weekly audit plan (`python -m src.agentwatch.audit plan --week YYYY-MM-DD`): 25 slots a week, 15 ranked from the last eight weeks, 5 for outlets not reviewed for four weeks, 5 random drawn first from the week's files; each plan uses only what the bank knew that week
+- [x] Learning from reviews (`python -m src.agentwatch.audit simulate`): simulated auditors (find 95% of problems, wrongly flag 2% of sound files) review every week's plan; from week 6 a logistic regression learns from their decisions and ranks the candidates. Labelled as simulated
+- [x] Notebook `notebooks/03_agents.ipynb` (figures in `reports/figures/03_*`). On planted scenarios: 14 agents need review, all with planted problems; look-alikes alone flag no agent; the only planted agents not flagged have a single fraud-linked file. Six months of plans review 580 of 16,886 files (3.4%) and find 341 of 681 problem files (50%); every ranked slot holds a problem. Learning gives the same ranking as the points on this clean data, so its value must be shown on real decisions. Random slots estimate 8.8% (95% range 3.8–13.8%) against a true 4.0%, because they include the auditors' mistakes
 
 ## Phase 4: Evaluation
 
