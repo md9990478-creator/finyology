@@ -13,7 +13,7 @@ This file tracks the work: the phases, the tasks in each, the decisions made and
 | Phase | What | Status |
 |---|---|---|
 | 0 | Scope | In progress: roles, problem wording, deadlines and judging criteria still open |
-| 1 | Data | Not started |
+| 1 | Data | Done: template, data dictionary, generator, checks and `notebooks/01_data.ipynb` |
 | 2 | File level | Not started |
 | 3 | Agent level | Not started |
 | 4 | Evaluation | Not started |
@@ -37,31 +37,35 @@ The four tasks marked ★ are the ones that make the project complete for the co
 
 ## Phase 1: Data
 
-- [ ] Decide the synthetic national ID format: realistic 14-digit numbers never shown in full, or tokens with the same fields
-- [ ] Design the data template the bank would fill: one table each for agents, outlets, customer files, verification results, documents, complaints, confirmed-fraud accounts and audit decisions
-- [ ] ★ Write the data dictionary: every column's name, type, meaning and allowed values
-- [ ] Build the synthetic data generator (fixed seed): 60-80 agents, 15,000-20,000 files over six months, planted scenarios and harmless look-alikes, each labelled
-- [ ] Check the BAF dataset's licence, columns and size, then download it if approved
-- [ ] Notebook `notebooks/01_data`: explore the synthetic data and BAF
+- [x] Decide the synthetic national ID format: realistic 14-digit numbers, never shown in full (7 Dec 2026)
+- [x] Design the data template the bank would fill: eight tables in `src/agentwatch/schema.py`, empty CSVs in [docs/data-template/](docs/data-template/)
+- [x] ★ Write the data dictionary: [docs/data-dictionary.md](docs/data-dictionary.md), generated from the schema
+- [x] Build the synthetic data generator (`python -m src.agentwatch.generate`, seed 42): 72 agents, 102 outlets and 16,886 files from January to June 2027, with 9 planted problems and 6 harmless look-alikes recorded in `truth/files.csv`
+- [x] Data checks (`python -m src.agentwatch.check_data`): the template, and that every planted scenario is where it should be
+- [x] Check the BAF dataset: licence CC BY-NC-ND 4.0 per its datasheet (non-commercial use; no sharing of modified copies); 6 datasets of 1 million rows each
+- [x] Decide whether to use BAF: not used (7 Dec 2026), because its columns describe online applications (email, device, session, velocity) and few match an agent's customer file
+- [x] Notebook `notebooks/01_data.ipynb`: explore the synthetic data (figures in `reports/figures/01_*`)
 
 ## Phase 2: File level
 
 - [ ] File checks: rules tied to circular clauses, using the rules for each file's product and date
 - [ ] Links between files: customer phone, address and ID, plus the confirmed-fraud list; household links shown separately
-- [ ] File risk score trained on BAF, with reasons
+- [ ] File score: points for each failed check and risky link, each with its reason and clause
+- [ ] Link graph: files joined by shared customer phones, addresses or IDs, to find rings across agents
 - [ ] Notebook `notebooks/02_files`
 
 ## Phase 3: Agent level
 
 - [ ] Agent score compared with similar agents, showing the number of files behind it and its uncertainty
 - [ ] Weekly audit plan: ranked slots, coverage slots and a random share
+- [ ] Learning from reviews: simulate auditors' decisions on the reviewed files, and train a model that improves the ranking week by week (labelled as simulated)
 - [ ] Notebook `notebooks/03_agents`
 
 ## Phase 4: Evaluation
 
 - [ ] Same review budget, three methods: random review, rules only, rules plus links
 - [ ] Share of each planted scenario found, and false flags on harmless look-alikes by urban or rural area and governorate
-- [ ] BAF file score: PR-AUC, recall at a fixed review rate, fairness by age and income
+- [ ] Learning from reviews: does the ranking improve on later weeks (PR-AUC, problems found per review slot); false flags by age band and gender
 - [ ] Check that every alert shows its reasons and clause
 - [ ] ★ Business value estimate: reviewer time saved per file, labelled as an estimate
 - [ ] Evaluation and fairness report (notebook `notebooks/04_evaluation` and `reports/`)
@@ -80,7 +84,7 @@ The four tasks marked ★ are the ones that make the project complete for the co
 
 ## Minimum version if time is short
 
-Synthetic data only (no BAF); rules and links only (no file model); agent ranking; a comparison with random review; four demo screens (agents, file page, weekly audit list, follow-up). The README and the rehearsal stay in.
+Rules and links only (no learning from reviews); agent ranking; a comparison with random review; four demo screens (agents, file page, weekly audit list, follow-up). The README and the rehearsal stay in.
 
 ## Roles
 
@@ -96,16 +100,16 @@ Team: Mohamed Soliman (team leader), Loay Ayman, Ahmed Mamdouh, Abdelrahman Hoss
 ## Decisions
 
 1. **6 Dec 2026: problem statement 7.** It has a direct regulatory basis: the CBE circular of 3 Nov 2026 makes banks fully responsible for their agents (clause 7-8), and nothing yet checks the quality of agents' files day to day.
-2. **Data:** synthetic data built by us, plus the public BAF dataset if its licence allows. The bank adds its real data later through the data template.
+2. **Data:** synthetic data built by us. The bank adds its real data later through the data template.
 3. **People decide:** the platform ranks, explains and recommends a review. It never blocks a customer or stops an agent, and any action against an agent needs a second reviewer.
 4. **Compare like with like:** agents are compared only with similar agents, so rural and busy outlets are not flagged unfairly.
 5. **SaGuard (a team member's idea):** the confirmed-fraud check is part of the platform; sharing signals across banks is a future slide only, not in the demo.
+6. **7 Dec 2026: no BAF dataset.** Its online-application columns do not match agents' files, and its licence (CC BY-NC-ND 4.0) is non-commercial. The AI parts are peer comparison of agents, a link graph, and a model that learns from auditors' decisions (simulated in the demo).
 
 ## Open questions
 
 - **[TODO]** Deadlines, judging criteria, and whether fully synthetic data is acceptable.
 - **[TODO]** Roles.
-- The BAF licence, columns and size.
 - The CBE digital identity rules (Book 17, chapter 4) and inclusion limits (Book 10, chapter 3): `cbe.org.eg` blocks automated reading, so a team member should download them.
 - What the CBE's agent assessment model (clause 8-1-6) contains, once it is published.
 - Legal review of collecting agents' device and location data, and of sharing fraud signals between banks.

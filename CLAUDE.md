@@ -55,17 +55,20 @@ Banks reach remote customers through **banking agents** (post offices, payment o
 
 - We do **not** have real bank or agent data. Use:
   - **Our own synthetic data generator:** agents in Egyptian governorates, customer files, verification results, document dates, complaints and a confirmed-fraud list, with **planted scenarios** and **harmless look-alikes**, all labelled.
-  - **Bank Account Fraud (BAF)** by Feedzai (NeurIPS 2022), generated from real account-opening data, for the file risk score, if its licence allows.
+  - **Simulated auditor decisions** in the demo, so the platform can learn which files are worth checking; the bank's real reviews replace them later.
   - A **data template** the bank can fill with its real data later.
+- We decided on 7 Dec 2026 **not to use the BAF dataset**: its columns describe online applications (email, device, session), not agents' customer files, and its licence is non-commercial.
 - Every screen and export says "Synthetic demonstration". Always document where every dataset and feature comes from. Never present synthetic data as real.
 
 ## 6. Modeling guidelines
 
 - **Rules first:** every check is tied to a circular clause or an AML duty.
-- **File score:** gradient boosting (LightGBM or XGBoost) on BAF, with SHAP reason codes.
+- **File score:** points for each failed check and risky link, each with its reason and clause.
+- **Learning from reviews:** a model (logistic regression or LightGBM) learns from auditors' decisions which files are worth checking, with SHAP reason codes. In the demo the decisions are simulated and labelled as such.
 - **Agent score:** comparison with peer groups (region type, agent type, workload), showing the number of files behind it and its uncertainty.
-- **Evaluation:** with the same review budget, compare random review, rules only, and rules plus links. Report precision at the budget, recall of planted scenarios, false flags on harmless look-alikes by area, and PR-AUC for the BAF score. Call results "results on planted scenarios", never real accuracy.
-- **Fairness:** report false flags by urban or rural area and governorate; check the BAF score by age and income.
+- **Link analysis:** a graph of files joined by shared customer phones, addresses or IDs, to find rings across agents.
+- **Evaluation:** with the same review budget, compare random review, rules only, and rules plus links. Report precision at the budget, recall of planted scenarios, false flags on harmless look-alikes by area, and whether learning from reviews improves the ranking on later weeks (PR-AUC). Call results "results on planted scenarios", never real accuracy.
+- **Fairness:** report false flags by urban or rural area, governorate, age band and gender.
 - **Business framing:** reviewer time saved per file, labelled as an estimate.
 
 ## 7. Regulatory context (Egypt) — to verify before presenting
@@ -105,7 +108,7 @@ finyology/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── raw/                 # downloads such as BAF (git-ignored)
+│   ├── raw/                 # downloads (git-ignored)
 │   ├── synthetic/           # generated agents and customer files (git-ignored)
 │   └── processed/
 ├── docs/                    # design, research, presentation

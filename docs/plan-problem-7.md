@@ -22,7 +22,7 @@ The CBE circular of 3 Nov 2026 lets banks use banking agents to identify and ver
 | Part | What it does |
 |---|---|
 | File checks | Rules for each customer file, each linked to a circular clause or an EMLCU duty. Each file is checked against the requirement for **its product and channel on its submission date**, because simplified due diligence applies to some inclusion products. The checks look for: a required item missing; an ID number that does not match the date of birth or gender in the file; a transaction outside the agent's contract hours or premises; a service the agent is not allowed to provide; documents not at the bank after 30 working days. A missing item, an allowed exception and a suspected identity link are shown separately. |
-| File risk score | A model that gives each file a risk score with reasons. It is trained on a public account-opening fraud dataset (section 3). |
+| File score | Points for each failed check and risky link, each with its reason and clause. A model then learns from the auditors' decisions which files are worth checking (simulated decisions in the demo). |
 | Links between files | The same **customer** phone, customer device, address or ID across files of unrelated customers, at one agent or across nearby agents. The agent's own tablet is shared by every customer at that outlet, so it is **not** a red flag. Household sharing (same surname and address) is shown as its own link type. |
 | Confirmed-fraud check | Idea from a team member's SaGuard proposal, kept inside one bank. When the bank confirms that an account was used to receive stolen money, it goes on a **confirmed-fraud list**. Every new file is checked against that list: a customer phone, address or ID linked to a listed account raises an alert for the auditor, never an automatic refusal. Each confirmed account also counts against the agent who opened it, unless the review shows a genuine customer who was tricked after a correct onboarding. |
 | Agent risk score | Each agent compared with similar agents (same governorate, urban or rural, same agent type, similar workload): volume spikes, work outside contract hours, rule failures, linked files, complaints, later problems with accounts it opened. A referral from the digital identity system to an agent is a **documented route, not a failure**; what counts is what happened after the referral, such as evidence still missing. Each agent's figure shows its denominator (reviewed comparable files), sample size and uncertainty. Rankings are hidden for small samples. |
@@ -38,7 +38,7 @@ Everything in the demo is synthetic or public, and is labelled as such. The bank
 |---|---|---|
 | Customer files and agents in Egypt | **Our own synthetic generator**: agents in Egyptian governorates (post offices, payment outlets, telecom stores), contract hours and premises, customer files, verification results, document arrival dates and complaints, over about six months. | The whole demo, the agent scores and the audit plan. |
 | Known problems | **Planted scenarios** in the synthetic data: after-hours bulk opening; one customer phone across unrelated customers; ID number that does not match the file; late documents; required evidence still missing after a referral; slow spread across nearby agents; a mule ring whose confirmed-fraud accounts share phones with new files at other agents. Also **harmless look-alikes**: families sharing a phone; rural customers with old IDs; market-day peaks; a rural mobile team working a scheduled evening campaign on one approved tablet with all evidence present; and a genuine customer who later becomes a mule, to show that later harm does not prove poor onboarding. | Testing whether the tool finds problems without flagging harmless cases, especially in rural areas. |
-| File-level fraud patterns | **Bank Account Fraud (BAF)** dataset suite from Feedzai (NeurIPS 2022), generated from real online account-opening data, with fraud labels and age, income and employment status. **To check first:** licence, columns, file size. Downloading needs the team's approval. | Training and testing the file risk score, and a fairness check by age and income on data that started from real applications. |
+| Auditor decisions | **Simulated reviews** in the demo: auditors' decisions on the files they check, labelled as simulated. The bank's real reviews replace them later. | Teaching a model which files are worth checking |
 | Later, optional | Synthetic transaction datasets such as IBM's AML data (licence CDLA-Sharing-1.0, per its GitHub page). SAML-D is CC BY-NC-SA 4.0 per answer 2, and the non-commercial term matters for a bank pilot. | Following accounts after they open, to spot mule behaviour. |
 | The bank's real data | A **data template**: one CSV per table (agents, files, verification results, documents, complaints, audit outcomes) with fixed column names and types. | The bank fills the template and the same pipeline runs. Once auditors' decisions build up, the models are retrained on them. |
 
@@ -57,7 +57,7 @@ All results are on synthetic data and will be called "results on planted scenari
 - **Each scenario:** the share of each planted scenario that the tool finds (recall on synthetic data).
 - **Harmless look-alikes:** how often they are flagged, by urban or rural area and by governorate, with counts and uncertainty.
 - **Fair test:** freeze the scenarios before comparing methods. Hold out later weeks and agents the model has not seen. Score each file using only what was known when it was submitted.
-- **BAF file score:** PR-AUC, recall at a fixed review rate, and fairness by age and income.
+- **Learning from reviews:** whether the ranking improves on later weeks as review decisions build up (PR-AUC, problems found per review slot), and false flags by age band and gender.
 - **Explanations:** every alert shows its reasons and the circular clause behind it.
 - **Business value:** time saved per review, measured on the demo and labelled as an estimate. Labour value = files reviewed × minutes saved per file ÷ 60 × hourly cost, minus running costs. Count avoided losses only where they can be attributed. Possible penalties are context, not savings: AML Law 80 of 2002, Art. 15 (EGP 100,000-500,000 and/or prison for breaching Arts. 8, 9, 11), Art. 16 (companies EGP 100,000-5,000,000), and Art. 16 bis (supervisory measures).
 
@@ -68,8 +68,8 @@ The task-by-task checklist for each phase is in [PLAN.md](../PLAN.md). The four 
 | Phase | Work | Result |
 |---|---|---|
 | 0 | Problem 7 chosen on 6 Dec 2026. Update CLAUDE.md and PLAN.md. Assign roles. ★ Get the judging criteria and check the plan against them. | Agreed scope |
-| 1 | Design the data template with ★ a data dictionary, then build the synthetic generator with planted scenarios and look-alikes. Check BAF and download it if approved. | Data and data dictionary |
-| 2 | File checks (rules), links between files, and the BAF file score. | File-level results |
+| 1 | Design the data template with ★ a data dictionary, then build the synthetic generator with planted scenarios and look-alikes. | Data and data dictionary |
+| 2 | File checks (rules), links between files (a link graph), and the file score. | File-level results |
 | 3 | Agent score with peer groups, and the audit plan with random reviews. | Agent-level results |
 | 4 | Evaluation, fairness and explanations, and ★ an estimate of the business value. | Evaluation report |
 | 5 | Web demo in Arabic: agent map and list, agent page with reasons, file page, weekly audit list, quarterly report draft, audit trail. ★ A README that explains how to install, generate the data, run the demo and reproduce the results. | Demo and README |
@@ -82,7 +82,6 @@ The task-by-task checklist for each phase is in [PLAN.md](../PLAN.md). The four 
 - **[TODO]** Deadlines for the professor and the bank committee.
 - **[TODO]** Judging criteria, and whether fully synthetic data is acceptable to the professor and the organisers.
 - **[TODO]** Team roles. Answer 2 suggests one person for each of: rules and sources; synthetic data and evaluation; links and ranking; web app and case history. The shared test would be an auditor taking one case from selection through evidence, decision and recheck, then rebuilding the same quarterly figure.
-- BAF licence, columns and size.
 - The CBE digital identity rules (Book 17, chapter 4) and inclusion limits (Book 10, chapter 3): `cbe.org.eg` blocks automated reading, so a team member should download them.
 - What the CBE's agent assessment model (8-1-6) contains, once it is published.
 - Legal review of collecting agent device and location data, and of sharing fraud signals between banks.

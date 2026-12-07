@@ -29,7 +29,18 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m ipykernel install --user --name finyology --display-name "Python 3 (finyology)"
 ```
 
-How to generate the data, run the demo and reproduce the results will be added as each phase is built (phase 5 of [PLAN.md](PLAN.md)).
+## Synthetic data
+
+```powershell
+.\.venv\Scripts\python.exe -m src.agentwatch.generate
+.\.venv\Scripts\python.exe -m src.agentwatch.check_data
+```
+
+The first command writes the synthetic tables to `data/synthetic/` in about five seconds: 72 agents, 102 outlets and 16,886 customer files from January to June 2027, plus their verifications, documents, complaints and confirmed-fraud accounts. The same seed always gives the same data (`--seed` changes it). The second command checks the data against the template and checks that each planted problem and harmless look-alike is where it should be.
+
+The tables follow the [data dictionary](docs/data-dictionary.md), so a bank can fill the [empty templates](docs/data-template/) and run the same code. `data/synthetic/truth/files.csv` records which files hold planted problems; a bank would never have it, and it is used only for testing. After changing `src/agentwatch/schema.py`, run `python -m src.agentwatch.schema` to rewrite the dictionary and templates.
+
+How to run the demo and reproduce the results will be added as each phase is built (phase 5 of [PLAN.md](PLAN.md)).
 
 ## Repository layout
 
