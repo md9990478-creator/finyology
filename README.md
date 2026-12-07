@@ -55,9 +55,17 @@ Runs every file check and link on the data in `data/synthetic/` and writes three
 .\.venv\Scripts\python.exe -m src.agentwatch.audit simulate
 ```
 
-The first command prints one week's audit plan: 25 files, 15 ranked by evidence, 5 from outlets nobody has reviewed for four weeks, and 5 at random. `--week` is the last day of the week, and the plan uses only what the bank knew by then. The second command runs the plan for every week from January to June 2027 with **simulated auditors** and a model that learns from their decisions from week 6. It writes `simulated_reviews.csv` and `weekly_results.csv` to `data/processed/` in about twenty seconds. `notebooks/03_agents.ipynb` shows the agent scores (each agent compared with similar agents) and tests both against the planted scenarios.
+The first command prints one week's audit plan: 25 files, 15 ranked by evidence, 5 from outlets nobody has reviewed for four weeks, and 5 at random. `--week` is the last day of the week, and the plan uses only what the bank knew by then. The second command runs the plan for every week from January to June 2027 with **simulated auditors**, then shows what their decisions say about each check (advice for the compliance team; the points stay as agreed until a person changes them). It writes `simulated_reviews.csv`, `weekly_results.csv` and `check_advice.csv` to `data/processed/` in about twenty seconds. `notebooks/03_agents.ipynb` shows the agent scores (each agent compared with similar agents) and tests both against the planted scenarios.
 
-How to run the demo and reproduce the results will be added as each phase is built (phase 5 of [PLAN.md](PLAN.md)).
+## Evaluation
+
+```powershell
+.\.venv\Scripts\python.exe -m src.agentwatch.evaluate
+```
+
+Compares four ways of choosing 25 files a week for review (random review, rules only, rules + links, and the Agent Watch plan) on the planted scenarios, and writes the summary tables to `reports/tables/` in about twenty seconds. `notebooks/04_evaluation.ipynb` adds the fairness tables (harmless files flagged by area, governorate, age band and gender), the test of letting a model rank the files, the check that every alert has its reason and clause, and the business value estimate. All results are on planted scenarios in synthetic data, with simulated auditors.
+
+How to run the demo will be added in phase 5 of [PLAN.md](PLAN.md).
 
 ## Repository layout
 

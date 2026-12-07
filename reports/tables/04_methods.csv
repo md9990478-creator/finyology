@@ -1,0 +1,5 @@
+method,reviews,problems_found,problems per review,share of all problem files found,harmless files reviewed
+random review,625,25,0.04,0.03671071953010279,600
+rules only,625,474,0.7584,0.6960352422907489,151
+rules + links,625,506,0.8096,0.7430249632892805,119
+Agent Watch plan,625,338,0.5408,0.49632892804698975,287

@@ -23,14 +23,15 @@ NOT_REPEATABLE = IGNORED_FOR_RATE | {"document_overdue", "document_late"}  # the
 SURE_WORSE = 0.95  # how sure we must be that an agent's rate is above its peers' to ask for a review
 
 
-def agent_scores(tables: dict[str, pd.DataFrame], found: pd.DataFrame) -> pd.DataFrame:
+def agent_scores(tables: dict[str, pd.DataFrame], found: pd.DataFrame, compare_with: str = "similar") -> pd.DataFrame:
+    """One row per agent. compare_with="all" compares every agent with all others (used only to show why peers matter)."""
     files = file_frame(tables)
     flagged = set(found.loc[~found["check"].isin(IGNORED_FOR_RATE), "file_id"])
     files["flagged"] = files["file_id"].isin(flagged)
     per = files.groupby("agent_id").agg(agent_type=("agent_type", "first"), files=("file_id", "size"),
                                         flagged=("flagged", "sum"), rural=("area_type", lambda s: (s == "rural").mean()))
     per["area"] = np.where(per["rural"] >= 0.5, "rural", "urban")
-    per["peer_group"] = per["agent_type"] + " / " + per["area"]
+    per["peer_group"] = per["agent_type"] + " / " + per["area"] if compare_with == "similar" else "all agents"
 
     # Peers' rate without the agent itself; the overall rate if the agent has no peers.
     group = per.groupby("peer_group")[["files", "flagged"]].transform("sum")

@@ -1,0 +1,11 @@
+scenario,points rank (the platform),model ranks on its own
+late_documents,0.7543859649122807,0.8070175438596491
+after_hours_bulk,1.0,1.0
+missing_after_referral,0.7169811320754716,0.7169811320754716
+shared_phone_ring,0.46875,1.0
+id_mismatch,0.68,0.2
+service_not_allowed,0.8,0.5333333333333333
+cross_agent_spread,0.5,0.08333333333333333
+proxy_used,0.8,0.4
+fraud_linked,0.875,0.125
+all problem files found,338.0,338.0

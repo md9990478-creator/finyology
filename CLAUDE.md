@@ -55,7 +55,7 @@ Banks reach remote customers through **banking agents** (post offices, payment o
 
 - We do **not** have real bank or agent data. Use:
   - **Our own synthetic data generator:** agents in Egyptian governorates, customer files, verification results, document dates, complaints and a confirmed-fraud list, with **planted scenarios** and **harmless look-alikes**, all labelled.
-  - **Simulated auditor decisions** in the demo, so the platform can learn which files are worth checking; the bank's real reviews replace them later.
+  - **Simulated auditor decisions** in the demo, so the platform can show what the reviews say about each check; the bank's real reviews replace them later.
   - A **data template** the bank can fill with its real data later.
 - We decided on 7 Dec 2026 **not to use the BAF dataset**: its columns describe online applications (email, device, session), not agents' customer files, and its licence is non-commercial.
 - Every screen and export says "Synthetic demonstration". Always document where every dataset and feature comes from. Never present synthetic data as real.
@@ -64,7 +64,7 @@ Banks reach remote customers through **banking agents** (post offices, payment o
 
 - **Rules first:** every check is tied to a circular clause or an AML duty.
 - **File score:** points for each failed check and risky link, each with its reason and clause.
-- **Learning from reviews:** a model (logistic regression or LightGBM) learns from auditors' decisions which files are worth checking, with SHAP reason codes. In the demo the decisions are simulated and labelled as such.
+- **Learning from reviews:** a logistic regression learns from auditors' decisions how well each check is confirmed, and advises the compliance team on the points; a person decides. It does not rank files: in the phase 4 test that pushed rare serious problems down (decision 8 in PLAN.md, 7 Dec 2026). In the demo the decisions are simulated and labelled as such.
 - **Agent score:** comparison with peer groups (region type, agent type, workload), showing the number of files behind it and its uncertainty.
 - **Link analysis:** a graph of files joined by shared customer phones, addresses or IDs, to find rings across agents.
 - **Evaluation:** with the same review budget, compare random review, rules only, and rules plus links. Report precision at the budget, recall of planted scenarios, false flags on harmless look-alikes by area, and whether learning from reviews improves the ranking on later weeks (PR-AUC). Call results "results on planted scenarios", never real accuracy.
@@ -96,7 +96,7 @@ The tasks behind each deliverable are in [PLAN.md](PLAN.md).
 - [x] Presentation deck for the professor (Claude Design, with a PowerPoint backup in `docs/presentation/`)
 - [ ] Final deck for the bank committee, and a rehearsal with Q&A practice
 
-**[TODO]** Deadlines: internal presentation date ____ ; bank committee date ____
+Deadlines: **bank committee on Monday 14 December 2026**, with a working demo and the final deck (told by the team leader on 7 Dec 2026); internal presentation date **[TODO]** ____
 **[TODO]** Judging criteria from organizers (if published): ____
 
 ## 9. Suggested repo structure

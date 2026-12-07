@@ -12,15 +12,28 @@ This file tracks the work: the phases, the tasks in each, the decisions made and
 
 | Phase | What | Status |
 |---|---|---|
-| 0 | Scope | In progress: roles, problem wording, deadlines and judging criteria still open |
+| 0 | Scope | In progress: roles, problem wording, the professor's date and judging criteria still open |
 | 1 | Data | Done: template, data dictionary, generator, checks and `notebooks/01_data.ipynb` |
 | 2 | File level | Done: file checks, links, file score and `notebooks/02_files.ipynb` |
-| 3 | Agent level | Done: agent score, weekly audit plan, simulated reviews with learning, and `notebooks/03_agents.ipynb` |
-| 4 | Evaluation | Not started |
+| 3 | Agent level | Done: agent score, weekly audit plan, simulated reviews, advice on each check, and `notebooks/03_agents.ipynb` |
+| 4 | Evaluation | Done: methods compared, fairness, the model-ranking test, business value and `notebooks/04_evaluation.ipynb` |
 | 5 | Demo and README | Not started |
 | 6 | Presentation | Deck for the professor done; final deck not started |
 
-Deadlines: **[TODO]** professor ____ ; bank committee ____
+Deadlines: **bank committee on Monday 14 Dec 2026**, with a working demo and the final deck; professor **[TODO]** ____
+
+### The week to 14 December (proposed)
+
+With one week we build the minimum version (see below): four demo screens, and only the evaluation the deck needs.
+
+| Day | Work |
+|---|---|
+| Mon 7 – Tue 8 Dec | The team: the judging criteria, the problem wording and the roles **[TODO]** |
+| Tue 8 – Wed 9 Dec | Done on Mon 7 Dec. Phase 4: random review against rules only and rules plus links, with the same review budget; false flags by area, governorate, age band and gender; ★ business value estimate |
+| Wed 9 – Fri 11 Dec | Phase 5: the Arabic website with four screens (agents, file page, weekly audit list, follow-up), "Synthetic demonstration" on every screen; ★ README |
+| Sat 12 Dec | Phase 6: architecture diagram; the final deck with the results; screenshots and a screen recording of the demo as a backup |
+| Sun 13 Dec | ★ Rehearsal with Q&A practice; run the demo on the laptop that will be used on the day |
+| Mon 14 Dec | Bank committee |
 
 The four tasks marked ★ are the ones that make the project complete for the competition, beyond the core build.
 
@@ -32,7 +45,7 @@ The four tasks marked ★ are the ones that make the project complete for the co
 - [x] Update CLAUDE.md and PLAN.md
 - [ ] Assign the four roles (see Roles) **[TODO]**
 - [ ] Check the problem 7 wording against the organisers' list **[TODO]**
-- [ ] Get the deadlines **[TODO]**
+- [ ] Get the deadlines: bank committee on Mon 14 Dec 2026, with a working demo and the final deck; professor **[TODO]**
 - [ ] ★ Get the judging criteria, check this plan against them, and ask the professor whether fully synthetic data is acceptable **[TODO]**
 
 ## Phase 1: Data
@@ -57,18 +70,18 @@ The four tasks marked ★ are the ones that make the project complete for the co
 ## Phase 3: Agent level
 
 - [x] Agent score compared with similar agents (`src/agentwatch/agents.py`): peers are the same agent type in the same kind of area; an agent's rate is pulled towards its peers' when it has few files, with the number of files, a 90% interval and how sure we are that it is above its peers. Needs review when 95% sure, or when the same violation repeats 3+ times (clause 7-11). Thresholds are demo settings
-- [x] Weekly audit plan (`python -m src.agentwatch.audit plan --week YYYY-MM-DD`): 25 slots a week, 15 ranked from the last eight weeks, 5 for outlets not reviewed for four weeks, 5 random drawn first from the week's files; each plan uses only what the bank knew that week
-- [x] Learning from reviews (`python -m src.agentwatch.audit simulate`): simulated auditors (find 95% of problems, wrongly flag 2% of sound files) review every week's plan; from week 6 a logistic regression learns from their decisions and ranks the candidates. Labelled as simulated
-- [x] Notebook `notebooks/03_agents.ipynb` (figures in `reports/figures/03_*`). On planted scenarios: 14 agents need review, all with planted problems; look-alikes alone flag no agent; the only planted agents not flagged have a single fraud-linked file. Six months of plans review 580 of 16,886 files (3.4%) and find 341 of 681 problem files (50%); every ranked slot holds a problem. Learning gives the same ranking as the points on this clean data, so its value must be shown on real decisions. Random slots estimate 8.8% (95% range 3.8–13.8%) against a true 4.0%, because they include the auditors' mistakes
+- [x] Weekly audit plan (`python -m src.agentwatch.audit plan --week YYYY-MM-DD`): 25 slots a week, 15 ranked by the agreed points from the last eight weeks, 5 for outlets not reviewed for four weeks, 5 random drawn first from the week's files; spare slots (first weeks) go to more of the week's files at random; each plan uses only what the bank knew that week
+- [x] Learning from reviews (`python -m src.agentwatch.audit simulate`): simulated auditors (find 95% of problems, wrongly flag 2% of sound files) review every week's plan. A logistic regression learns from their decisions, and the platform shows the compliance team, for each check, the reviewed files, the share the auditors confirmed and the model's weight; a person decides whether its points change (decision 8). Labelled as simulated
+- [x] Notebook `notebooks/03_agents.ipynb` (figures in `reports/figures/03_*`). On planted scenarios: 14 agents need review, all with planted problems; look-alikes alone flag no agent; the only planted agents not flagged have a single fraud-linked file. Six months of plans review 625 of 16,886 files (3.7%) and find 338 of 681 problem files (50%); every ranked slot holds a problem. Random slots estimate 2.4% (95% range 0–5.1%) against a true 4.0%: five a week give only a rough estimate
 
 ## Phase 4: Evaluation
 
-- [ ] Same review budget, three methods: random review, rules only, rules plus links
-- [ ] Share of each planted scenario found, and false flags on harmless look-alikes by urban or rural area and governorate
-- [ ] Learning from reviews: does the ranking improve on later weeks (PR-AUC, problems found per review slot); false flags by age band and gender
-- [ ] Check that every alert shows its reasons and clause
-- [ ] ★ Business value estimate: reviewer time saved per file, labelled as an estimate
-- [ ] Evaluation and fairness report (notebook `notebooks/04_evaluation` and `reports/`)
+- [x] Same review budget (625 reviews, 25 a week), four methods (`src/agentwatch/evaluate.py`). On planted scenarios: random review finds 25 problem files, rules only 474, rules + links 506, and the Agent Watch plan 338, because it gives 10 of its 25 weekly slots to coverage and random review. Only the plan reviews every outlet (all 102 by week 11)
+- [x] Share of each planted scenario found: the shared-phone ring, the spread across agents and the fraud links are found only with the links (0% with rules only). False flags by area, governorate, age band and gender: the careful checks flag 6 of 16,205 harmless files (too few to compare groups), naive rules about 94% in every group. The synthetic data has no group differences, so these tables must be rerun on real data
+- [x] Should a model rank the files? Tested: the same number of problems (338), but it pushed rare serious ones down (fraud-linked files found 88% → 12%, proxies 80% → 40%), and its PR-AUC is lower than the points in the first weeks and no better after. Hence decision 8
+- [x] Check that every alert shows its reasons and clause: all 616 alerts have a reason, a clause and an Arabic title
+- [x] ★ Business value estimate, at an assumed 20 minutes a review: random review needs about 25 reviews per problem found, the plan about 2. Finding the plan's 338 problems would take random review about 2,800 reviewer hours against about 200 (about 1,300 to 3,900 hours saved at 10 to 30 minutes)
+- [x] Evaluation and fairness report: `notebooks/04_evaluation.ipynb`, figures in `reports/figures/04_*`, tables in `reports/tables/04_*`
 
 ## Phase 5: Demo and README
 
@@ -84,7 +97,7 @@ The four tasks marked ★ are the ones that make the project complete for the co
 
 ## Minimum version if time is short
 
-Rules and links only (no learning from reviews); agent ranking; a comparison with random review; four demo screens (agents, file page, weekly audit list, follow-up). The README and the rehearsal stay in.
+Rules and links only (no advice from reviews on screen); agent ranking; a comparison with random review; four demo screens (agents, file page, weekly audit list, follow-up). The README and the rehearsal stay in.
 
 ## Roles
 
@@ -106,10 +119,11 @@ Team: Mohamed Soliman (team leader), Loay Ayman, Ahmed Mamdouh, Abdelrahman Hoss
 5. **SaGuard (a team member's idea):** the confirmed-fraud check is part of the platform; sharing signals across banks is a future slide only, not in the demo.
 6. **7 Dec 2026: no BAF dataset.** Its online-application columns do not match agents' files, and its licence (CC BY-NC-ND 4.0) is non-commercial. The AI parts are peer comparison of agents, a link graph, and a model that learns from auditors' decisions (simulated in the demo).
 7. **7 Dec 2026: the project name stays Agent Watch (رقيب الوكلاء).** The team weighed Bayyina, BankEye, Khatm and Amana. A web search found no banking or KYC product with the same name; no Egyptian trademark search was done.
+8. **7 Dec 2026: learning from reviews advises people; it does not rank files.** In the phase 4 test, a model ranking files on its own found no more problems than the agreed points and pushed rare, serious problems down the list, because it had seen few of them. The ranking uses the agreed points; the platform shows the compliance team what the auditors' decisions say about each check, and a person changes the points.
 
 ## Open questions
 
-- **[TODO]** Deadlines, judging criteria, and whether fully synthetic data is acceptable.
+- **[TODO]** The professor's date, the judging criteria, and whether fully synthetic data is acceptable. The bank committee is on Mon 14 Dec 2026.
 - **[TODO]** Roles.
 - The CBE digital identity rules (Book 17, chapter 4) and inclusion limits (Book 10, chapter 3): `cbe.org.eg` blocks automated reading, so a team member should download them.
 - What the CBE's agent assessment model (clause 8-1-6) contains, once it is published.
