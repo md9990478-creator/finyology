@@ -65,7 +65,31 @@ The first command prints one week's audit plan: 25 files, 15 ranked by evidence,
 
 Compares four ways of choosing 25 files a week for review (random review, rules only, rules + links, and the Agent Watch plan) on the planted scenarios, and writes the summary tables to `reports/tables/` in about twenty seconds. `notebooks/04_evaluation.ipynb` adds the fairness tables (harmless files flagged by area, governorate, age band and gender), the test of letting a model rank the files, the check that every alert has its reason and clause, and the business value estimate. All results are on planted scenarios in synthetic data, with simulated auditors.
 
-How to run the demo will be added in phase 5 of [PLAN.md](PLAN.md).
+## Demo website (Arabic)
+
+```powershell
+.\.venv\Scripts\python.exe -m src.app.export
+.\.venv\Scripts\python.exe -m src.app.serve
+```
+
+The first command turns the platform's results (checks, links, agent scores, the weekly plans, the simulated reviews and the clause texts) into `src/app/web/data/data.js`, in about fifteen seconds. It is git-ignored, like all generated data. The second command serves the site on this computer only and opens http://127.0.0.1:8765. Nothing comes from the internet: the fonts and data are in the folder, so the demo runs offline on the day.
+
+Six screens, each labelled as a synthetic demonstration:
+
+| Screen | What it shows |
+|---|---|
+| Overview | The week's figures, the top files of the weekly plan, agents needing review against their peers, a tile map of governorates, the evaluation results and the link groups |
+| Agents and agent page | Every agent against similar agents (estimate, 90% range, peers' rate), with its months, checks, outlets and cases |
+| File page | Why the file was flagged, each reason with its clause (click a clause for the circular's own text), the required documents against the 30-working-day deadline, and the link graph |
+| Weekly audit plan | The 25 slots of any week (ranked, coverage, random), with the simulated auditors' decisions; downloadable as CSV |
+| Cases | Follow-up from review to action; an escalation closes only with a second reviewer |
+| Quarterly report and audit trail | A draft of the clause 9 report for each quarter, item by item, and every action of the platform and the reviewers |
+
+Decisions taken in the demo (opening or closing a case, approving as second reviewer) are kept in the browser only; the link at the foot of the sidebar resets them. The design (paper and ink, Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License in `src/app/web/fonts/`) was chosen from three directions on a Claude Design canvas.
+
+## Reproducing the results
+
+Run the commands above in order: generate the data, check it, score the files, simulate the audit plan, evaluate, export and serve. The notebooks in `notebooks/` rebuild every figure and table in `reports/` (Kernel → Restart and run all). Everything uses seed 42, so the numbers match the ones in PLAN.md.
 
 ## Repository layout
 

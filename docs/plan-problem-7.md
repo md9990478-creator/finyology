@@ -17,7 +17,7 @@ The CBE circular of 3 Nov 2026 lets banks use banking agents to identify and ver
 
 ## 2. What we build
 
-**Working name:** رقيب الوكلاء (Agent Watch). It is a decision-support tool for the bank's compliance team. The main user is the bank's **auditor**, deciding which files to inspect today, what evidence to request, and whether the problem was fixed. The tool never blocks a customer or stops an agent by itself. It ranks, explains and recommends a review.
+**Name:** رقيب الوكلاء (Agent Watch). It is a decision-support tool for the bank's compliance team. The main user is the bank's **auditor**, deciding which files to inspect today, what evidence to request, and whether the problem was fixed. The tool never blocks a customer or stops an agent by itself. It ranks, explains and recommends a review.
 
 | Part | What it does |
 |---|---|

@@ -30,3 +30,4 @@ access_token
 Thumbs.db
 .vscode/
 .idea/
+src/app/web/data/

@@ -123,7 +123,7 @@ finyology/
 ## 10. How to work with us
 
 - Language: code, comments, and docs in **English**. The team may chat in Egyptian Arabic — reply in the language you are addressed in.
-- Python 3.10+, pandas, scikit-learn, LightGBM/XGBoost, SHAP, Streamlit, matplotlib/plotly.
+- Python 3.10+, pandas, scikit-learn, LightGBM/XGBoost, SHAP, matplotlib/plotly. The demo is a static Arabic website in `src/app/web` (HTML, CSS, JavaScript, no build step), fed by `python -m src.app.export` (decision 9 in PLAN.md).
 - Keep things **simple and explainable** — four students, limited time, demo must run reliably on a laptop.
 - Set random seeds; everything should be reproducible.
 - Before big decisions (changing the dataset, the model family, or the solution direction), **explain the options and ask first**.

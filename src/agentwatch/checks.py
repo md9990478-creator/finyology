@@ -26,27 +26,27 @@ class Check:
 
 CHECKS: dict[str, Check] = {c.code: c for c in (
     Check("outside_hours", "10-16", 3, "Submitted outside the contract's days or hours",
-          "ملف اتعمل برة أيام أو مواعيد العقد", "at submission"),
+          "قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد", "at submission"),
     Check("product_not_allowed", "7-4", 3, "A product this agent is not allowed to handle",
-          "خدمة مش مسموحة للوكيل ده", "at submission"),
+          "خدمة غير مصرَّح للوكيل بتقديمها", "at submission"),
     Check("proxy", "6-2-4, 10-20", 4, "Presented by a proxy, not the account holder",
-          "الملف اتقدّم بتوكيل مش من صاحب الحساب", "at submission"),
+          "قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه", "at submission"),
     Check("id_mismatch", "4-1, 7-3", 3, "National ID digits do not match the birth date or gender in the file",
-          "الرقم القومي مش مطابق لتاريخ الميلاد أو النوع", "at submission"),
+          "الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين", "at submission"),
     Check("document_overdue", "10-11, 7-3", 3, "A required document has not reached the bank after 30 working days",
-          "مستند مطلوب ماوصلش البنك بعد 30 يوم عمل", "later"),
+          "مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل", "later"),
     Check("document_late", "10-11", 1, "A required document reached the bank after more than 30 working days",
-          "مستند وصل البنك بعد أكتر من 30 يوم عمل", "later"),
+          "مستند وصل إلى البنك بعد أكثر من 30 يوم عمل", "later"),
     Check("shared_phone", "7-3, 7-7", 2, "Customer phone also used by unrelated customers",
-          "موبايل العميل مستخدم مع عملاء مالهمش علاقة ببعض", "at submission"),
+          "رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية", "at submission"),
     Check("shared_phone_agents", "7-7", 1, "That shared phone appears at more than one agent",
-          "الموبايل ده ظاهر عند أكتر من وكيل", "at submission"),
+          "رقم الهاتف نفسه ظاهر لدى أكثر من وكيل", "at submission"),
     Check("duplicate_id", "4-1, 7-3", 4, "The same national ID is on files of different customers",
-          "نفس الرقم القومي على ملفات عملاء مختلفين", "at submission"),
+          "الرقم القومي نفسه على ملفات عملاء مختلفين", "at submission"),
     Check("fraud_link_recent", "7-7", 4, "Phone, ID or address of an account confirmed as fraud in the last 180 days",
-          "مربوط بحساب ثبت إنه نصب في آخر 6 شهور", "at submission"),
+          "مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا", "at submission"),
     Check("fraud_link_old", "7-7", 1, "Phone, ID or address of an account confirmed as fraud over 180 days earlier; "
-          "the number may have been reassigned", "مربوط بحساب نصب قديم، وممكن الرقم يكون اتباع لحد تاني", "at submission"),
+          "the number may have been reassigned", "مرتبط بحساب ثبت احتياله قبل أكثر من 180 يومًا، وقد يكون الرقم أُعيد تخصيصه", "at submission"),
 )}
 
 ALERT_COLUMNS = ["file_id", "check", "detail"]
