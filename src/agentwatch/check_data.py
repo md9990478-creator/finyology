@@ -16,6 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.agentwatch import schema
+from src.agentwatch.data import load
 from src.agentwatch.egypt import WORKING_DAYS
 from src.config import SYNTHETIC_DIR
 
@@ -27,14 +28,6 @@ class Checks:
     def __call__(self, name: str, passed: bool, detail: object = "") -> None:
         self.failed += not passed
         print(("ok   " if passed else "FAIL ") + name + ("" if passed else f"  -> {detail}"))
-
-
-def load(data_dir: Path) -> dict[str, pd.DataFrame]:
-    tables = {t.name: pd.read_csv(data_dir / f"{t.name}.csv", dtype=str, keep_default_na=False) for t in schema.TABLES}
-    truth = data_dir / "truth" / "files.csv"
-    if truth.exists():
-        tables["truth"] = pd.read_csv(truth, dtype=str, keep_default_na=False)
-    return tables
 
 
 def working_days_between(start: pd.Timestamp, end: pd.Timestamp) -> int:

@@ -40,6 +40,14 @@ The first command writes the synthetic tables to `data/synthetic/` in about five
 
 The tables follow the [data dictionary](docs/data-dictionary.md), so a bank can fill the [empty templates](docs/data-template/) and run the same code. `data/synthetic/truth/files.csv` records which files hold planted problems; a bank would never have it, and it is used only for testing. After changing `src/agentwatch/schema.py`, run `python -m src.agentwatch.schema` to rewrite the dictionary and templates.
 
+## File checks and scores
+
+```powershell
+.\.venv\Scripts\python.exe -m src.agentwatch.score
+```
+
+Runs every file check and link on the data in `data/synthetic/` and writes three tables to `data/processed/`: `file_alerts.csv` (one row per file and failed check, with its clause, points and reason), `file_scores.csv` (one row per file, highest score first) and `link_groups.csv` (files joined across families). `notebooks/02_files.ipynb` tests them against the planted scenarios.
+
 How to run the demo and reproduce the results will be added as each phase is built (phase 5 of [PLAN.md](PLAN.md)).
 
 ## Repository layout

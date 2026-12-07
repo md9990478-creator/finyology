@@ -14,7 +14,7 @@ This file tracks the work: the phases, the tasks in each, the decisions made and
 |---|---|---|
 | 0 | Scope | In progress: roles, problem wording, deadlines and judging criteria still open |
 | 1 | Data | Done: template, data dictionary, generator, checks and `notebooks/01_data.ipynb` |
-| 2 | File level | Not started |
+| 2 | File level | Done: file checks, links, file score and `notebooks/02_files.ipynb` |
 | 3 | Agent level | Not started |
 | 4 | Evaluation | Not started |
 | 5 | Demo and README | Not started |
@@ -48,11 +48,11 @@ The four tasks marked ★ are the ones that make the project complete for the co
 
 ## Phase 2: File level
 
-- [ ] File checks: rules tied to circular clauses, using the rules for each file's product and date
-- [ ] Links between files: customer phone, address and ID, plus the confirmed-fraud list; household links shown separately
-- [ ] File score: points for each failed check and risky link, each with its reason and clause
-- [ ] Link graph: files joined by shared customer phones, addresses or IDs, to find rings across agents
-- [ ] Notebook `notebooks/02_files`
+- [x] File checks (`src/agentwatch/checks.py`): contract hours, allowed products, proxies, ID digits, and required documents by product against the 30-working-day deadline, each tied to a circular clause. One rule version for now; rules that change by date come later if needed
+- [x] Links between files (`src/agentwatch/links.py`): customer phones shared by unrelated families, duplicate national IDs, and links to the confirmed-fraud list (recent links weigh more; old ones may be reassigned numbers). Family links are left out
+- [x] File score (`python -m src.agentwatch.score`): points for each failed check and risky link, each with its reason, clause and Arabic title; points are demo weights to agree with the bank
+- [x] Link graph: groups of files joined across families (8 groups, 52 files in the synthetic data)
+- [x] Notebook `notebooks/02_files.ipynb`. On planted scenarios: every problem whose evidence exists on the data date is found, 98.9% of flagged files are problems, and only 6 of 16,205 harmless files are flagged (recycled numbers, 1 point each). Naive rules would flag thousands of harmless files
 
 ## Phase 3: Agent level
 
