@@ -105,6 +105,7 @@ Team: Mohamed Soliman (team leader), Loay Ayman, Ahmed Mamdouh, Abdelrahman Hoss
 4. **Compare like with like:** agents are compared only with similar agents, so rural and busy outlets are not flagged unfairly.
 5. **SaGuard (a team member's idea):** the confirmed-fraud check is part of the platform; sharing signals across banks is a future slide only, not in the demo.
 6. **7 Dec 2026: no BAF dataset.** Its online-application columns do not match agents' files, and its licence (CC BY-NC-ND 4.0) is non-commercial. The AI parts are peer comparison of agents, a link graph, and a model that learns from auditors' decisions (simulated in the demo).
+7. **7 Dec 2026: the project name stays Agent Watch (رقيب الوكلاء).** The team weighed Bayyina, BankEye, Khatm and Amana. A web search found no banking or KYC product with the same name; no Egyptian trademark search was done.
 
 ## Open questions
 

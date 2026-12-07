@@ -30,7 +30,7 @@ The first four members are **Data Science majors** (comfortable with Python, pan
 
 ## 3. Chosen problem statement
 
-**Since 6 December 2026: problem statement 7, the quality of KYC done by banking agents.** The working name of our solution is **Agent Watch** (رقيب الوكلاء).
+**Since 6 December 2026: problem statement 7, the quality of KYC done by banking agents.** The name of our solution is **Agent Watch** (رقيب الوكلاء), confirmed by the team on 7 Dec 2026.
 
 **Problem statement 7, word for word as recorded by the team** (**[TODO]** check it against the organisers' list):
 
