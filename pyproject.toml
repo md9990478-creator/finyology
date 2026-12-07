@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "finyology"
 version = "0.1.0"
-description = "Credit risk assessment platform for clients with no credit history (FinYology competition)."
+description = "Agent Watch: checking the quality of KYC done by banking agents (FinYology competition, problem statement 7)."
 requires-python = ">=3.10"
 
 # Installing the repo in editable mode (pip install -e .) makes `import src...`
-# work from notebooks/ and from the Streamlit app without sys.path hacks.
+# work from notebooks/ and from the demo app without sys.path hacks.
 [tool.setuptools.packages.find]
 include = ["src*"]
