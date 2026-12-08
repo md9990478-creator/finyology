@@ -31,3 +31,4 @@ Thumbs.db
 .vscode/
 .idea/
 src/app/web/data/
+data/samples/

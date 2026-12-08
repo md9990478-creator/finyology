@@ -69,15 +69,17 @@ Compares four ways of choosing 25 files a week for review (random review, rules 
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.app.export
+.\.venv\Scripts\python.exe -m src.app.samples
 .\.venv\Scripts\python.exe -m src.app.serve
 ```
 
-The first command turns the platform's results (checks, links, agent scores, the weekly plans, the simulated reviews and the clause texts) into `src/app/web/data/data.js`, in about fifteen seconds. It is git-ignored, like all generated data. The second command serves the site on this computer only and opens http://127.0.0.1:8765. Nothing comes from the internet: the fonts and data are in the folder, so the demo runs offline on the day.
+The second command writes the four sample batches for the upload screen (`data/samples/`, with Excel copies and an answer key). The first command turns the platform's results (checks, links, agent scores, the weekly plans, the simulated reviews and the clause texts) into `src/app/web/data/data.js`, in about fifteen seconds. It is git-ignored, like all generated data. The second command serves the site on this computer only and opens http://127.0.0.1:8765. Nothing comes from the internet: the fonts and data are in the folder, so the demo runs offline on the day.
 
-Seven screens, each labelled as a synthetic demonstration:
+Eight screens, each labelled as a synthetic demonstration:
 
 | Screen | What it shows |
 |---|---|
+| Upload a batch | Upload a CSV or Excel batch of agents' files in the [batch template](docs/data-template/upload_batch.md). The local server runs the platform's own checks on it, with the bank's existing files and fraud list, and shows in seconds how many files need review, what the checks found, every flagged file with its clause, the agents involved and links to the bank's files; each file opens on its own page. Four sample batches are one click away: all sound, mixed, combined, and problems only |
 | Overview | The week's figures, the top files of the weekly plan, agents needing review against their peers, a tile map of governorates, the evaluation results and the link groups |
 | Agents and agent page | Every agent against similar agents (estimate, 90% range, peers' rate), with its months, checks, outlets and cases |
 | File page | Why the file was flagged, each reason with its clause (click a clause for the circular's own text), the required documents against the 30-working-day deadline, and the link graph |
@@ -86,7 +88,7 @@ Seven screens, each labelled as a synthetic demonstration:
 | Checks and weights | Every check with its clause and points, how often the (simulated) auditors confirmed it, the learning model's weight and advice, and a proposal flow: the compliance team proposes a change, its head approves it. Also the phase 4 test of why the model does not rank files on its own |
 | Quarterly report and audit trail | A draft of the clause 9 report for each quarter, item by item, and every action of the platform and the reviewers |
 
-Decisions taken in the demo (opening or closing a case, approving as second reviewer, proposing or approving points) are kept in the browser only; the link at the foot of the sidebar resets them. The design (paper and ink, Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License in `src/app/web/fonts/`) was chosen from three directions on a Claude Design canvas.
+Decisions taken in the demo (opening or closing a case, approving as second reviewer, proposing or approving points) are kept in the browser only; the link at the foot of the sidebar resets them. The design (Midnight & Gold: deep navy, gold guilloche lines as on banknotes, a seal for the logo; Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License in `src/app/web/fonts/`) was drawn first on a Claude Design canvas.
 
 ## Reproducing the results
 

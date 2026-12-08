@@ -2,30 +2,31 @@
 (function () {
   const AW = window.AW, D = AW.D, esc = AW.esc, V = AW.views;
   const NAV = [
+    "العمل اليومي",
     ["#/", "overview", "نظرة عامة"],
+    ["#/upload", "upload", "رفع دفعة ملفات"],
     ["#/agents", "agents", "الوكلاء", D.meta.needReview],
     ["#/plan/" + AW.lastWeek, "plan", "خطة المراجعة الأسبوعية"],
     ["#/cases", "cases", "الحالات والمتابعة"],
-    ["#/report", "report", "التقرير الربع سنوي"],
+    "الحوكمة والتقارير",
     ["#/checks", "sliders", "الفحوص والأوزان"],
+    ["#/report", "report", "التقرير الربع سنوي"],
     ["#/audit", "audit", "سجل التدقيق"],
   ];
 
   function shell() {
     document.getElementById("side").innerHTML = `
-      <div class="brand"><div class="brand-mark">
-        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#4F8CFF"/><path d="M8 19.5c2.2-5.6 11.8-5.6 14 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="15" cy="17.5" r="2.8" fill="#0B1220"/><path d="M8 10.5h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
-        <span class="brand-name">رقيب الوكلاء</span></div>
-        <span class="brand-sub">Agent Watch · جودة «اعرف عميلك» لدى الوكلاء المصرفيين</span></div>
-      <nav class="nav" aria-label="الأقسام">${NAV.map(([href, icon, label, count]) =>
-        `<a href="${href}" data-nav-key="${icon}">${AW.icon(icon)}<span>${label}</span>${count ? `<span class="count">${count}</span>` : ""}</a>`).join("")}</nav>
-      <div class="side-foot">عرض تجريبي ببيانات اصطناعية، لا بيانات لأي عميل حقيقي. النتائج على سيناريوهات مزروعة. المنصة توصي ولا تقرر: القرار للمراجِع.
+      <div class="brand">${AW.seal(50)}<div class="stack" style="gap:0"><span class="brand-name">رقيب الوكلاء</span>
+        <span class="brand-sub">Agent Watch · جودة «اعرف عميلك»</span></div></div>
+      <nav class="nav" aria-label="الأقسام">${NAV.map((n) => typeof n === "string" ? `<div class="nav-label">${n}</div>` : (([href, icon, label, count]) =>
+        `<a href="${href}" data-nav-key="${icon}">${AW.icon(icon)}<span>${label}</span>${count ? `<span class="count">${count}</span>` : ""}</a>`)(n)).join("")}</nav>
+      <div class="side-foot"><b>عرض تجريبي</b>بيانات اصطناعية بالكامل، لا بيانات لأي عميل حقيقي. النتائج على سيناريوهات مزروعة. المنصة توصي، والقرار للمراجِع.
         <button type="button" data-action="reset" class="no-print" style="display:block;margin-top:10px;border:0;background:none;padding:0;color:var(--ink-3);text-decoration:underline;font-size:11.5px">إعادة العرض التجريبي إلى بدايته</button></div>`;
     document.getElementById("topbar").innerHTML = `
       <form class="search" id="search" role="search"><span class="muted">${AW.icon("search", 16)}</span>
         <input id="q" placeholder="ابحث برقم ملف أو وكيل أو حالة: F-001706، AG-016" aria-label="بحث" autocomplete="off"><kbd>/</kbd></form>
       <span class="synthetic">بيانات اصطناعية · عرض تجريبي</span>
-      <div class="meta"><span>البيانات حتى ${AW.date(D.meta.dataDate)}</span><span>المراجِع: فريق الالتزام</span></div>`;
+      <div class="meta"><span>آخر تشغيل للفحوص: ${AW.date(D.plans[D.plans.length - 1].end)} · 18:00</span><span>المراجِع: فريق الالتزام</span></div>`;
     document.getElementById("foot").innerHTML = `<span>رقيب الوكلاء · FinYology 2026 · الجامعة المصرية الصينية</span>
       <span>منشور البنك المركزي المصري بشأن الوكلاء المصرفيين، 3 نوفمبر 2026</span><span>بيانات اصطناعية (seed ${D.meta.seed})</span>`;
   }
@@ -38,10 +39,12 @@
     const table = {
       undefined: () => V.overview(), agents: () => V.agents(q), agent: () => V.agent(arg), file: () => V.file(arg),
       group: () => V.group(arg), plan: () => V.plan(arg), cases: () => V.cases(q), case: () => V.case(arg),
-      report: () => V.report(q), audit: () => V.audit(q), checks: () => V.checks(),
+      report: () => V.report(q), audit: () => V.audit(q), checks: () => V.checks(), upload: () => V.upload(),
     };
     const page = document.getElementById("page");
+    AW.afterRender = null;
     page.innerHTML = (table[name] || (() => V.missing("الصفحة")))();
+    if (AW.afterRender) AW.afterRender();
     const key = { undefined: "overview", agent: "agents", file: "agents", group: "overview", case: "cases", checks: "sliders" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.navKey === key));
     const h1 = page.querySelector("h1, h2");
@@ -73,6 +76,7 @@
     const pad = (p, n, w) => p + "-" + String(+n).padStart(w, "0");
     let m;
     const go = (hash) => { document.getElementById("q").value = ""; document.activeElement.blur(); location.hash = hash; };
+    if (D.files[t]) return go("#/file/" + t);
     if ((m = t.match(/^\d+$/))) {
       if (D.files[pad("F", m[0], 6)]) return go("#/file/" + pad("F", m[0], 6));
       if (AW.agents[pad("AG", m[0], 3)]) return go("#/agent/" + pad("AG", m[0], 3));
@@ -100,6 +104,8 @@
   function act(el) {
     const a = el.dataset.action;
     if (a === "print") return window.print();
+    if (a === "batch-csv") return AW.batchCsv();
+    if (a === "batch-new") { AW.batch = null; sessionStorage.removeItem("agentwatch-last-batch"); route(); return; }
     if (a === "reset") { if (!confirm("إعادة العرض التجريبي إلى بدايته؟ تُمحى القرارات التي اتُّخذت في هذا المتصفح فقط.")) return; AW.store.reset(); location.hash = "#/"; return location.reload(); }
     if (a === "csv") {
       const p = D.plans.find((x) => x.week === +el.dataset.week);

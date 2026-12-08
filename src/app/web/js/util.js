@@ -38,6 +38,7 @@
     report: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
     audit: '<path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/>',
     sliders: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
+    upload: '<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/>',
     links: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.6 7.4l6.8 9.2"/><path d="M9 6h6"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
     close: '<path d="M18 6L6 18"/><path d="M6 6l12 12"/>',
@@ -121,6 +122,46 @@
       ${rateBars([["قبل أول إجراء", x.before, "#FBBF24", AW.count(x.beforeFiles, AW.W.file)], ["بعده", x.after, worse ? "#F87171" : "#34D399", AW.count(x.afterFiles, AW.W.file)], ["الوكلاء المماثلون", x.peer, "#5B6B8C"]])}
       ${worse ? '<div class="note-box">المخالفة مستمرة رغم الإجراءات: يُقترح التصعيد (بند 7-11). القرار للمراجع.</div>' : ""}</div>`;
   };
+
+  /* Institutional ornament: guilloche rosettes as on banknotes, drawn once and reused */
+  const memo = {};
+  AW.rose = (R, r, d, turns, cx, cy, k, steps = 1800) => {
+    const key = [R, r, d, turns, cx, cy, k, steps].join(",");
+    if (memo[key]) return memo[key];
+    let p = "";
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * Math.PI * 2 * turns;
+      const x = cx + k * ((R - r) * Math.cos(t) + d * Math.cos(((R - r) / r) * t));
+      const y = cy + k * ((R - r) * Math.sin(t) - d * Math.sin(((R - r) / r) * t));
+      p += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    return (memo[key] = p);
+  };
+  AW.seal = (size = 50) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="47" fill="#0B1630" stroke="#C9A84C" stroke-width="2"/><path d="${AW.rose(9, 4, 6, 4, 50, 50, 2.6, 900)}" fill="none" stroke="#C9A84C" stroke-width="0.6" opacity="0.75"/>
+    <circle cx="50" cy="50" r="27" fill="#0E1C38" stroke="#C9A84C" stroke-width="1.4"/><text x="50" y="61" text-anchor="middle" font-size="29" font-family="Alexandria" fill="#E2C277" font-weight="700">ر</text></svg>`;
+  AW.heroArt = () => {
+    let wave = "";
+    for (let j = 0; j < 4; j++) for (let i = 0; i <= 300; i++) wave += (i ? "L" : "M") + i * 4 + " " + (28 + Math.sin(i / 7 + j) * (9 + j * 3) * Math.sin(i / 50)).toFixed(1);
+    return `<svg class="art" viewBox="0 0 540 540" aria-hidden="true"><path d="${AW.rose(13, 5, 9, 5, 270, 270, 13.5, 2400)}" fill="none" stroke="#C9A84C" stroke-width="0.7"/>
+      <path d="${AW.rose(11, 4, 7, 4, 270, 270, 12, 2000)}" fill="none" stroke="#4F8CFF" stroke-width="0.5" opacity="0.6"/></svg>
+      <svg class="wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="${wave}" fill="none" stroke="#C9A84C" stroke-width="0.8"/></svg>`;
+  };
+  /* A small trend line for a key figure */
+  AW.spark = (vals, colour) => {
+    const w = 200, h = 40, mx = Math.max(...vals), mn = Math.min(...vals) * 0.9;
+    const pts = vals.map((v, i) => [(i / (vals.length - 1)) * w, h - 4 - ((v - mn) / (mx - mn || 1)) * (h - 10)]);
+    const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+    const id = "g" + Math.random().toString(36).slice(2, 8);
+    return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${colour}" stop-opacity=".35"/><stop offset="1" stop-color="${colour}" stop-opacity="0"/></linearGradient></defs>
+      <path d="${line}L${w} ${h}L0 ${h}Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${colour}" stroke-width="2"/></svg>`;
+  };
+  /* A faint repeating star for the sidebar */
+  const star = `<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'><g fill='none' stroke='%23C9A84C' stroke-width='1'><rect x='30' y='30' width='50' height='50'/><rect x='30' y='30' width='50' height='50' transform='rotate(45 55 55)'/><circle cx='55' cy='55' r='12'/></g></svg>`;
+  document.documentElement.style.setProperty("--pattern", `url("data:image/svg+xml;utf8,${star}")`);
+  AW.figureSpark = (label, value, note, colour, vals, extra = "") =>
+    `<div class="figure"><span class="chip" style="background:${colour}22"><span style="width:10px;height:10px;border-radius:3px;background:${colour}"></span></span>
+      <div class="label">${label}</div><div class="value">${value}${extra}</div>${AW.spark(vals, colour)}<div class="note">${note}</div></div>`;
 
   AW.figure = (label, value, note, extra = "") =>
     `<div class="figure"><div class="label">${label}</div><div class="value">${value}${extra}</div><div class="note">${note}</div></div>`;

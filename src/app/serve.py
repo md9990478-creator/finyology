@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import json
+import urllib.parse
 import webbrowser
 from pathlib import Path
 
@@ -24,6 +26,29 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, *args) -> None:  # keep the console quiet during the demo
         pass
+
+    def do_POST(self) -> None:
+        """POST /api/analyze: a batch file in the body, its name in X-Filename. Answers JSON."""
+        if self.path != "/api/analyze":
+            self.send_error(404)
+            return
+        size = int(self.headers.get("Content-Length", 0))
+        if size > 20_000_000:
+            res = {"ok": False, "errors": ["الملف أكبر من 20 ميجابايت."]}
+        else:
+            from src.app.analyze import analyse  # loaded on first upload, so the site starts at once
+            raw = self.rfile.read(size)
+            name = urllib.parse.unquote(self.headers.get("X-Filename", "batch.csv"))
+            try:
+                res = analyse(raw, name)
+            except Exception as e:  # show the reason instead of a broken page
+                res = {"ok": False, "errors": [f"خطأ غير متوقع أثناء التحليل: {e}"]}
+        body = json.dumps(res, ensure_ascii=False, default=str).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
 
 def main() -> None:

@@ -23,27 +23,49 @@
     const ranked = plan.rows.filter((r) => r.route === "ranked");
     const ev = m.evaluation || {};
     const saved = (ev.hoursSaved || []).find((r) => +r["minutes per review (assumption)"] === 20);
+    const lv = m.levels, flaggedAll = lv.low + lv.mid + lv.high;
+    const C = 2 * Math.PI * 44;
+    let acc = 0;
+    const parts = [["منخفضة · نقطة واحدة", lv.low, "#4F8CFF"], ["متوسطة · 2 إلى 3 نقاط", lv.mid, "#FBBF24"], ["عالية · 4 نقاط فأكثر", lv.high, "#F87171"]];
+    const arcs = parts.map(([, v, c]) => { const len = (v / flaggedAll) * C; const s = `<circle cx="60" cy="60" r="44" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${len.toFixed(1)} ${(C - len).toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}" transform="rotate(-90 60 60)"/>`; acc += len; return s; }).join("");
+    const openCases = AW.allCases().filter((c) => c.status !== "closed").length;
     return `
-    <div class="head">
-      <div>
-        <div class="kicker">النشرة الأسبوعية · الأسبوع ${plan.week} · ${AW.weekRange(plan.end)}</div>
-        <h1>جودة ملفات العملاء لدى الوكلاء</h1>
-        <p class="lede">المنصة تفحص كل ملف يرسله الوكلاء، وتقول لك أي الملفات والوكلاء تراجع أولًا، ولماذا. القرار لك.</p>
-      </div>
-    </div>
+    <section class="hero">
+      ${AW.heroArt()}
+      <div class="kicker">مركز المراقبة · الأسبوع ${plan.week} · ${AW.weekRange(plan.end)}</div>
+      <h1>جودة «اعرف عميلك» لدى الوكلاء المصرفيين</h1>
+      <p class="lede">تفحص المنصة كل ملف يرسله الوكلاء وفق بنود منشور البنك المركزي، وترتّب ما يستحق المراجعة، وتشرح السبب. القرار للمراجِع.</p>
+      <div class="status"><span class="pill"><i></i>آخر تشغيل للفحوص ${AW.date(plan.end)} · 18:00</span><span class="pill">${AW.count(m.reviews, AW.W.review)} على ${AW.count(D.plans.length, AW.W.week)}</span><span class="pill">بيانات اصطناعية</span></div>
+      <div class="row" style="margin-top:6px"><a class="btn gold" href="#/upload">${AW.icon("upload", 18)} رفع دفعة ملفات جديدة</a>
+        <a class="btn ghost" href="#/plan/${plan.week}">${AW.icon("plan", 18)} خطة مراجعة هذا الأسبوع</a></div>
+    </section>
+    <section class="figures">
+      ${AW.figureSpark("ملفات استلمها البنك", AW.n(m.files), "من يناير إلى يونيو 2027", "#4F8CFF", D.weekly.map((w) => w.files))}
+      ${AW.figureSpark("ملفات عليها تنبيه", AW.n(m.flaggedFiles), "لكل تنبيه سببه وبنده من المنشور", "#FBBF24", D.weekly.map((w) => w.flagged))}
+      ${AW.figureSpark("وكلاء يحتاجون مراجعة", m.needReview, "مقارنة بوكلاء من نفس النوع والمنطقة", "#F87171", needs.map((a) => a.estimate).sort(), `<small>من ${m.agents}</small>`)}
+      ${AW.figureSpark("مشكلات اكتشفها المراجعون", m.problemsFound, `من ${AW.count(m.reviews, AW.W.review)} (قرارات محاكاة)`, "#34D399", D.weekly.map((w) => w.found))}
+    </section>
     <section class="actions">
-      <a class="action" href="#/plan/${plan.week}"><span class="ic" style="background:var(--brand-soft);color:var(--brand)">${AW.icon("plan", 22)}</span>
+      <a class="action" href="#/plan/${plan.week}"><span class="ic" style="background:var(--brand-soft);color:#7FA8FF">${AW.icon("plan", 22)}</span>
         <span class="stack" style="gap:0"><span class="t">راجع خطة هذا الأسبوع</span><span class="d">${AW.count(plan.rows.length, AW.W.file)} مختارة للمراجعة</span></span><span class="go">←</span></a>
       <a class="action" href="#/agents"><span class="ic" style="background:var(--risk-soft);color:var(--risk)">${AW.icon("agents", 22)}</span>
         <span class="stack" style="gap:0"><span class="t">وكلاء يحتاجون مراجعة</span><span class="d">${needs.length} من ${AW.count(m.agents, AW.W.agent)}</span></span><span class="go">←</span></a>
       <a class="action" href="#/cases"><span class="ic" style="background:var(--amber-soft);color:var(--amber)">${AW.icon("cases", 22)}</span>
-        <span class="stack" style="gap:0"><span class="t">حالات المتابعة المفتوحة</span><span class="d">${AW.count(AW.allCases().filter((c) => c.status !== "closed").length, AW.W.case)} تنتظر إجراءً</span></span><span class="go">←</span></a>
+        <span class="stack" style="gap:0"><span class="t">حالات المتابعة المفتوحة</span><span class="d">${AW.count(openCases, AW.W.case)} تنتظر إجراءً</span></span><span class="go">←</span></a>
     </section>
-    <section class="figures">
-      ${AW.figure("ملفات استلمها البنك", AW.n(m.files), "من يناير إلى يونيو 2027")}
-      ${AW.figure("ملفات عليها تنبيه", AW.n(m.flaggedFiles), "لكل تنبيه سببه وبنده من المنشور")}
-      ${AW.figure("وكلاء يحتاجون مراجعة", m.needReview, "مقارنة بوكلاء من نفس النوع والمنطقة", `<small>من ${m.agents}</small>`)}
-      ${AW.figure("مشكلات اكتشفها المراجعون", m.problemsFound, `من ${AW.count(m.reviews, AW.W.review)} (قرارات محاكاة)`)}
+    <section class="grid-3">
+      <div class="card stack" style="gap:14px"><h3 style="margin:0">خطورة الملفات التي عليها تنبيه</h3>
+        <div class="donut-row"><svg viewBox="0 0 120 120" width="150" height="150" role="img" aria-label="توزيع الملفات حسب الخطورة"><circle cx="60" cy="60" r="44" fill="none" stroke="#17243F" stroke-width="16"/>${arcs}
+          <text x="60" y="58" text-anchor="middle" font-family="Alexandria" font-size="22" fill="#fff" font-weight="600">${AW.n(flaggedAll)}</text><text x="60" y="76" text-anchor="middle" font-size="10" fill="#8C9BB8">${AW.noun(flaggedAll, AW.W.file)}</text></svg>
+          <div class="legend-list">${parts.map(([l, v, c]) => `<div><i style="background:${c}"></i><span>${l}</span><b>${AW.n(v)}</b></div>`).join("")}</div></div>
+        <span class="small muted">و${AW.count(lv.clean, AW.W.file)} سليمًا بلا أي تنبيه.</span></div>
+      <div class="card stack" style="gap:4px"><div class="spread"><h3 style="margin:0">وكلاء يحتاجون مراجعة</h3><a class="more" href="#/agents">الكل (${needs.length})</a></div>
+        ${needs.slice(0, 5).map((a) => `<a href="#/agent/${a.id}" class="stack" style="gap:6px;padding:9px 0;border-bottom:1px solid var(--rule-2)">
+          <span class="spread"><span>${AW.id(a.id)} <span class="small muted">${esc(a.group)}</span></span><span class="times">${AW.times(a)}</span></span>
+          <span style="position:relative;height:6px;background:#17243F;border-radius:4px;display:block"><span style="position:absolute;right:0;top:0;bottom:0;width:${Math.min(100, (a.estimate / needs[0].estimate) * 100)}%;background:linear-gradient(90deg,#F87171,#FBBF24);border-radius:4px"></span>
+          <span style="position:absolute;top:-3px;bottom:-3px;width:2px;background:#34D399;right:${Math.min(100, (a.peerRate / needs[0].estimate) * 100)}%"></span></span></a>`).join("")}
+        <span class="small muted" style="margin-top:6px">«×13»: نسبة التنبيهات 13 ضعف الوكلاء المماثلين (الخط الأخضر).</span></div>
+      <div class="card stack" style="gap:12px"><h3 style="margin:0">التوزيع الجغرافي</h3>${AW.chart.tiles(D.governorates)}</div>
     </section>
     <div class="cols">
       <section class="col-main">
@@ -51,26 +73,11 @@
         <div class="card flush scroll-x"><table><thead>${shortHead}</thead><tbody>${shortRows(ranked.slice(0, 7))}</tbody></table></div>
         <div class="card">
           <div class="spread"><h3>التنبيهات والمشكلات المكتشفة كل أسبوع</h3>
-            <div class="legend"><span><i style="background:#34507F"></i>ملفات عليها تنبيه</span><span><i style="background:#F87171"></i>مشكلات وجدها المراجعون (محاكاة)</span></div></div>
+            <div class="legend"><span><i style="background:#4F8CFF"></i>ملفات عليها تنبيه</span><span><i style="background:#E2C277"></i>مشكلات اكتشفها المراجعون (محاكاة)</span></div></div>
           ${AW.chart.weekly(D.weekly)}
           <p class="small muted">تنبيهات المستندات لا تظهر إلا بعد مرور 30 يوم عمل (بند 10-11)، لذلك تبدو الأسابيع الأخيرة أهدأ.</p>
         </div>
       </section>
-      <aside class="col-side">
-        <div class="section-head"><h2>وكلاء يحتاجون مراجعة</h2><a class="more" href="#/agents">كل الوكلاء ←</a></div>
-        <div class="card stack">
-          ${needs.slice(0, 7).map((a) => `
-            <a href="#/agent/${a.id}" class="spread" style="padding:10px 0;border-bottom:1px solid var(--rule-2);gap:14px">
-              <span class="stack" style="gap:0"><span>${AW.id(a.id)} <span class="small muted">${esc(a.group)}</span></span>
-                <span class="small muted">${AW.pct(a.estimate)} من ملفاته عليها تنبيه، والمماثلون ${AW.pct(a.peerRate)}</span></span>
-              <span class="times" style="font-size:18px">${AW.times(a)}</span></a>`).join("")}
-          <p class="small muted">«×13» يعني أن نسبة التنبيهات عنده 13 ضعف الوكلاء المماثلين.</p>
-        </div>
-        <div class="card stack">
-          <h3>أين هم على الخريطة</h3>
-          ${AW.chart.tiles(D.governorates)}
-        </div>
-      </aside>
     </div>
     ${ev.methods ? `
     <section class="card" style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
@@ -194,7 +201,7 @@
     return `
     <div class="crumbs"><a href="#/agents">الوكلاء</a><span>‹</span>${AW.agentLink(f.agent)}<span>‹</span><span class="id">${id}</span></div>
     <div class="head"><div>
-      <div class="kicker">ملف عميل · ${esc(f.product)}</div>
+      <div class="kicker">ملف عميل · ${esc(f.product)}${f.batch ? ` · من الدفعة <span class="ltr">${esc(f.batch)}</span>` : ""}</div>
       <h1>${f.alerts.length ? esc(f.alerts[0].title) : "لا تنبيهات على هذا الملف"}</h1>
       <p class="lede">قدّمه الوكيل ${AW.agentLink(f.agent)} (${esc(a.group)}) في المنفذ ${AW.id(f.outlet)}، ${esc(f.gov)}، يوم ${f.day} ${AW.date(f.when)} الساعة <span class="ltr">${f.when.slice(11)}</span>.</p></div>
       <div class="stack" style="align-items:center;gap:0"><div class="num" style="font-size:52px;line-height:1;font-weight:600;color:${f.score >= 4 ? "var(--risk)" : "var(--ink)"}">${f.score}</div><div class="small muted">نقاط الأدلة</div></div>
@@ -207,7 +214,7 @@
             '<p class="muted">لم تجد الفحوص شيئًا. وصل هذا الملف إلى خطة المراجعة عبر التغطية أو الاختيار العشوائي.</p>'}
         </div>
         <div class="card"><div class="spread"><h3>المستندات المطلوبة لهذه الخدمة</h3>${AW.clauses("10-11")}</div>${docs}</div>
-        ${g ? `<div class="card"><div class="spread"><h3>روابط هذا الملف · المجموعة ${g.id}</h3><a class="more small" href="#/group/${g.id}">فتح المجموعة ←</a></div>
+        ${g ? `<div class="card"><div class="spread"><h3>روابط هذا الملف · المجموعة ${g.id.replace("B:", "")}</h3><a class="more small" href="#/group/${g.id}">فتح المجموعة ←</a></div>
           <p class="small muted">${AW.count(g.files, AW.W.file)} لـ${AW.count(g.families, AW.W.family)} لدى ${g.agents.length === 1 ? "وكيل واحد" : AW.count(g.agents.length, AW.W.agent)}. اضغط على ملف لفتحه.</p>${AW.chart.graph(g, id)}</div>` : ""}
       </section>
       <aside class="col-side">
@@ -232,7 +239,7 @@
     const files = g.nodes.filter((n) => n.kind === "file");
     return `
     <div class="crumbs"><a href="#/">نظرة عامة</a><span>‹</span><span class="id">${id}</span></div>
-    <div class="head"><div><div class="kicker">روابط بين الملفات · بند 7-7</div><h1>المجموعة <span class="id" style="font-size:28px">${id}</span></h1>
+    <div class="head"><div><div class="kicker">روابط بين الملفات · بند 7-7</div><h1>المجموعة <span class="id" style="font-size:28px">${id.replace("B:", "")}</span></h1>
       <p class="lede">${AW.count(g.files, AW.W.file)} لـ${AW.count(g.families, AW.W.family)} لا صلة بينها، يجمعها هاتف أو عنوان أو رقم قومي مشترك، لدى ${g.agents.length === 1 ? "وكيل واحد" : AW.count(g.agents.length, AW.W.agent)}. الروابط داخل العائلة الواحدة مستبعدة، وجهاز الوكيل نفسه ليس علامة خطر.</p></div></div>
     <div class="card">${AW.chart.graph(g, null)}</div>
     <div class="card flush scroll-x"><table><thead><tr><th>الملف</th><th>الوكيل</th><th>العائلة</th><th>النقاط</th><th>السبب الأول</th></tr></thead>

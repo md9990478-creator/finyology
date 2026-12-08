@@ -157,6 +157,38 @@ def age_band(age: float) -> str:
     return "غير معروف"
 
 
+def link_graphs(tables: dict[str, pd.DataFrame], files: pd.DataFrame, groups: pd.DataFrame, scores: pd.DataFrame) -> list[dict]:
+    """Each link group as a graph: its files, the phones, addresses and IDs they share, and fraud accounts."""
+    link_rows = []
+    gf = files.set_index("file_id")
+    for g, members in groups.groupby("group"):
+        ids = list(members["file_id"])
+        sub = gf.loc[ids]
+        nodes = [{"id": i, "kind": "file", "agent": sub.loc[i, "agent_id"], "family": sub.loc[i, "family_name"],
+                  "score": int(scores.loc[i, "score"])} for i in ids]
+        edges = []
+        for field, label in (("phone", "هاتف"), ("address_id", "عنوان"), ("national_id", "رقم قومي")):
+            for value, rows in sub.groupby(field):
+                if len(rows) > 1 and rows["family_name"].nunique() > 1:
+                    node = f"{field}:{value}"
+                    nodes.append({"id": node, "kind": field, "label": f"{label} …{str(value)[-4:]}"})
+                    edges += [{"from": i, "to": node} for i in rows.index]
+        fraud = tables["fraud_confirmed"]
+        by_file = {n["id"]: n for n in nodes}
+        for r in fraud[fraud["account_ref"].isin(ids)].itertuples():  # a file of the group later confirmed as fraud
+            by_file[r.account_ref]["fraud"] = r.confirmed_at
+        outside = fraud[~fraud["account_ref"].isin(ids)]
+        for field in ("phone", "national_id", "address_id"):
+            for r in outside[outside[field].isin(sub[field])].itertuples():
+                node = f"fraud:{r.account_ref}"
+                if node not in {n["id"] for n in nodes}:
+                    nodes.append({"id": node, "kind": "fraud", "label": f"حساب احتيال {r.account_ref}", "date": r.confirmed_at})
+                edges += [{"from": i, "to": node} for i in sub.index[sub[field] == getattr(r, field)]]
+        link_rows.append({"id": g, "files": len(ids), "families": int(members["group_families"].iloc[0]),
+                          "agents": sorted(sub["agent_id"].unique().tolist()), "nodes": nodes, "edges": edges})
+    return link_rows
+
+
 def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
     as_of = as_of_date(tables)
     files = file_frame(tables)
@@ -244,34 +276,7 @@ def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
                                                "outcome": OUTCOME_AR[rv["outcome"]], "code": rv["outcome"]},
         }
 
-    # Link groups: files, and the shared phones, addresses and IDs that join them
-    link_rows = []
-    gf = files.set_index("file_id")
-    for g, members in groups.groupby("group"):
-        ids = list(members["file_id"])
-        sub = gf.loc[ids]
-        nodes = [{"id": i, "kind": "file", "agent": sub.loc[i, "agent_id"], "family": sub.loc[i, "family_name"],
-                  "score": int(scores.loc[i, "score"])} for i in ids]
-        edges = []
-        for field, label in (("phone", "هاتف"), ("address_id", "عنوان"), ("national_id", "رقم قومي")):
-            for value, rows in sub.groupby(field):
-                if len(rows) > 1 and rows["family_name"].nunique() > 1:
-                    node = f"{field}:{value}"
-                    nodes.append({"id": node, "kind": field, "label": f"{label} …{str(value)[-4:]}"})
-                    edges += [{"from": i, "to": node} for i in rows.index]
-        fraud = tables["fraud_confirmed"]
-        by_file = {n["id"]: n for n in nodes}
-        for r in fraud[fraud["account_ref"].isin(ids)].itertuples():  # a file of the group later confirmed as fraud
-            by_file[r.account_ref]["fraud"] = r.confirmed_at
-        outside = fraud[~fraud["account_ref"].isin(ids)]
-        for field in ("phone", "national_id", "address_id"):
-            for r in outside[outside[field].isin(sub[field])].itertuples():
-                node = f"fraud:{r.account_ref}"
-                if node not in {n["id"] for n in nodes}:
-                    nodes.append({"id": node, "kind": "fraud", "label": f"حساب احتيال {r.account_ref}", "date": r.confirmed_at})
-                edges += [{"from": i, "to": node} for i in sub.index[sub[field] == getattr(r, field)]]
-        link_rows.append({"id": g, "files": len(ids), "families": int(members["group_families"].iloc[0]),
-                          "agents": sorted(sub["agent_id"].unique().tolist()), "nodes": nodes, "edges": edges})
+    link_rows = link_graphs(tables, files, groups, scores)
 
     # Weekly plans and simulated decisions
     plans = []
@@ -431,7 +436,9 @@ def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
     if sens.exists():
         evaluation["hoursSaved"] = pd.read_csv(sens).to_dict("records")
 
-    meta = {"synthetic": True, "dataDate": as_of.strftime("%Y-%m-%d"), "start": first.strftime("%Y-%m-%d"),
+    sc = scores["score"]
+    levels = {"clean": int((sc == 0).sum()), "low": int((sc == 1).sum()), "mid": int(sc.between(2, 3).sum()), "high": int((sc >= 4).sum())}
+    meta = {"synthetic": True, "levels": levels, "dataDate": as_of.strftime("%Y-%m-%d"), "start": first.strftime("%Y-%m-%d"),
             "seed": SEED, "files": int(len(files)), "agents": int(len(agents)), "outlets": int(tables["outlets"].shape[0]),
             "alerts": int(len(found)), "flaggedFiles": int(found["file_id"].nunique()),
             "needReview": int(agents["needs_review"].sum()), "reviews": int(len(reviews)),

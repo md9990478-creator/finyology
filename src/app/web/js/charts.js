@@ -2,26 +2,25 @@
 (function () {
   const AW = window.AW;
   const C = (AW.chart = {});
-  const INK = "#EDF2FA", RISK = "#F87171", RULE = "#24324F", SOFT = "#34507F", MUTED = "#8A97B2", CARD = "#111A2E";
+  const INK = "#E8EEF9", RISK = "#F87171", RULE = "#1E2C4A", SOFT = "#34507F", MUTED = "#8C9BB8", CARD = "#0D182E";
 
   C.weekly = (weekly) => {
-    const W = 720, H = 210, L = 34, R = 8, T = 14, B = 34;
-    const max = Math.max(...weekly.map((w) => w.flagged)) * 1.1;
-    const bw = (W - L - R) / weekly.length;
-    const y = (v) => T + (H - T - B) * (1 - v / max);
-    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="ملفات عليها تنبيه ومشكلات وجدها المراجعون في كل أسبوع" style="direction:ltr">`;
+    const W = 1000, H = 230, L = 40, R = 12, T = 16, B = 32, n = weekly.length;
+    const max = Math.max(...weekly.map((w) => w.flagged)) * 1.18;
+    const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => T + (H - T - B) * (1 - v / max);
+    const line = (key) => weekly.map((w, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(w[key]).toFixed(1)).join("");
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="ملفات عليها تنبيه ومشكلات اكتشفها المراجعون في كل أسبوع" style="direction:ltr">
+      <defs><linearGradient id="wk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F8CFF" stop-opacity=".42"/><stop offset="1" stop-color="#4F8CFF" stop-opacity="0"/></linearGradient></defs>`;
     [0, 0.5, 1].forEach((f) => {
-      const v = Math.round(max * f / 1.1 / 5) * 5;
-      s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${RULE}" stroke-width="1"/>`;
-      s += `<text x="${L - 6}" y="${y(v) + 4}" font-size="10" fill="${MUTED}" text-anchor="end" class="chart-num">${v}</text>`;
+      const v = Math.round((max / 1.18) * f);
+      s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${RULE}" stroke-dasharray="3 5"/><text x="${L - 8}" y="${y(v) + 4}" font-size="11" fill="${MUTED}" text-anchor="end" class="chart-num">${v}</text>`;
     });
+    s += `<path d="${line("flagged")}L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="url(#wk)"/><path d="${line("flagged")}" fill="none" stroke="#4F8CFF" stroke-width="2.5" stroke-linejoin="round"/>`;
+    s += `<path d="${line("found")}" fill="none" stroke="#E2C277" stroke-width="2" stroke-dasharray="6 5"/>`;
     weekly.forEach((w, i) => {
-      const x = L + i * bw;
-      s += `<rect x="${x + bw * 0.14}" y="${y(w.flagged)}" width="${bw * 0.72}" height="${y(0) - y(w.flagged)}" fill="${SOFT}"><title>الأسبوع ${w.week}: ${w.flagged} ملفًا عليها تنبيه</title></rect>`;
-      if (w.found) s += `<rect x="${x + bw * 0.32}" y="${y(w.found)}" width="${bw * 0.36}" height="${y(0) - y(w.found)}" fill="${RISK}"><title>الأسبوع ${w.week}: ${w.found} مشكلة وجدها المراجعون (محاكاة)</title></rect>`;
+      s += `<circle cx="${x(i)}" cy="${y(w.flagged)}" r="3.2" fill="#0D182E" stroke="#4F8CFF" stroke-width="2"><title>الأسبوع ${w.week}: ${w.flagged} ملفًا عليها تنبيه، و${w.found} مشكلة اكتشفها المراجعون</title></circle>`;
       const m = w.end.slice(5, 7);
-      if (i === 0 || weekly[i - 1].end.slice(5, 7) !== m)
-        s += `<text x="${x + bw / 2}" y="${H - 12}" font-size="11" fill="${MUTED}" text-anchor="middle">${AW.shortMonth(w.end)}</text>`;
+      if (i === 0 || weekly[i - 1].end.slice(5, 7) !== m) s += `<text x="${x(i)}" y="${H - 8}" font-size="12" fill="${MUTED}" text-anchor="middle">${AW.shortMonth(w.end)}</text>`;
     });
     return s + "</svg>";
   };
@@ -35,7 +34,7 @@
     s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="${RULE}"/>`;
     monthly.forEach((m, i) => {
       const x = L + i * bw;
-      s += `<rect x="${x + bw * 0.18}" y="${y(m.files)}" width="${bw * 0.64}" height="${y(0) - y(m.files)}" fill="#24365C"/>`;
+      s += `<rect x="${x + bw * 0.18}" y="${y(m.files)}" width="${bw * 0.64}" height="${y(0) - y(m.files)}" fill="#1F3866"/>`;
       s += `<rect x="${x + bw * 0.18}" y="${y(m.flagged)}" width="${bw * 0.64}" height="${y(0) - y(m.flagged)}" fill="${RISK}"/>`;
       s += `<text x="${x + bw / 2}" y="${y(m.files) - 5}" font-size="11" fill="${INK}" text-anchor="middle" class="chart-num">${m.files}</text>`;
       if (m.flagged) s += `<text x="${x + bw / 2}" y="${y(m.flagged) - 4}" font-size="10" fill="#fff" text-anchor="middle" class="chart-num" ${y(0) - y(m.flagged) < 16 ? 'style="display:none"' : ""}>${m.flagged}</text>`;
@@ -52,7 +51,7 @@
       return `<div class="tile ${cls}" style="grid-column:${g.col};grid-row:${g.row}" title="${AW.esc(tip)}"><span>${AW.esc(SHORT[g.name] || g.name.replace(/^ال/, ""))}</span><b>${g.needReview || (g.outlets ? g.outlets : "")}</b></div>`;
     }).join("");
     return `<div class="tiles" role="img" aria-label="خريطة مربعات لمحافظات مصر">${cells}</div>
-      <div class="legend" style="justify-content:center"><span><i style="background:#E5484D"></i>فيها وكيل يحتاج مراجعة (الرقم: عدد الوكلاء)</span><span><i style="background:#1C2E52"></i>فيها منافذ (الرقم: المنافذ)</span><span><i style="background:#131D33;border:1px solid #24324F"></i>بلا منافذ</span></div>`;
+      <div class="legend" style="justify-content:center"><span><i style="background:#E5484D"></i>فيها وكيل يحتاج مراجعة (الرقم: عدد الوكلاء)</span><span><i style="background:#1F3866"></i>فيها منافذ (الرقم: المنافذ)</span><span><i style="background:#111C33;border:1px solid #24324F"></i>بلا منافذ</span></div>`;
   };
 
   C.methods = (methods) => {
@@ -60,7 +59,7 @@
     const max = Math.max(...methods.map((m) => m.found));
     return `<div class="bars">${methods.map((m) => `
       <div class="bar-row" style="grid-template-columns:120px 1fr 92px"><span>${NAMES[m.method] || m.method}</span>
-        <div class="b"><span style="width:${(m.found / max) * 100}%;background:${m.method === "Agent Watch plan" ? "#34D399" : m.method === "random review" ? "#5B6B8C" : "#4F8CFF"}"></span></div>
+        <div class="b"><span style="width:${(m.found / max) * 100}%;background:${m.method === "Agent Watch plan" ? "#E2C277" : m.method === "random review" ? "#5B6B8C" : "#4F8CFF"}"></span></div>
         <span class="num nowrap">${m.found} <span class="muted small">(${Math.round(m.perReview * 100)}%)</span></span></div>`).join("")}</div>`;
   };
 
