@@ -7,6 +7,7 @@
     ["#/plan/" + AW.lastWeek, "plan", "خطة المراجعة الأسبوعية"],
     ["#/cases", "cases", "الحالات والمتابعة"],
     ["#/report", "report", "التقرير الربع سنوي"],
+    ["#/checks", "sliders", "الفحوص والأوزان"],
     ["#/audit", "audit", "سجل التدقيق"],
   ];
 
@@ -37,11 +38,11 @@
     const table = {
       undefined: () => V.overview(), agents: () => V.agents(q), agent: () => V.agent(arg), file: () => V.file(arg),
       group: () => V.group(arg), plan: () => V.plan(arg), cases: () => V.cases(q), case: () => V.case(arg),
-      report: () => V.report(q), audit: () => V.audit(q),
+      report: () => V.report(q), audit: () => V.audit(q), checks: () => V.checks(),
     };
     const page = document.getElementById("page");
     page.innerHTML = (table[name] || (() => V.missing("الصفحة")))();
-    const key = { undefined: "overview", agent: "agents", file: "agents", group: "overview", case: "cases" }[name] || name;
+    const key = { undefined: "overview", agent: "agents", file: "agents", group: "overview", case: "cases", checks: "sliders" }[name] || name;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.navKey === key));
     const h1 = page.querySelector("h1, h2");
     document.title = (h1 ? h1.textContent.trim() + " · " : "") + "رقيب الوكلاء";
@@ -120,6 +121,30 @@
       location.hash = "#/case/" + id;
       return AW.toast("فُتحت حالة متابعة جديدة.");
     }
+    if (a === "pt" || a === "propose" || a === "approve-pt" || a === "reject-pt") {
+      const code = el.dataset.code, c = AW.checks[code], st = AW.store.state;
+      st.proposals = st.proposals || {};
+      if (a === "pt") {
+        const now = AW._draft[code] ?? (st.proposals[code] ? st.proposals[code].to : c.points);
+        AW._draft[code] = Math.min(6, Math.max(0, now + Number(el.dataset.step)));
+        return route();
+      }
+      if (a === "propose") {
+        st.proposals[code] = { from: c.points, to: AW._draft[code], status: "pending" };
+        delete AW._draft[code];
+        AW.store.event(`اقتراح تعديل نقاط «${c.title}» من ${c.points} إلى ${st.proposals[code].to}، بانتظار اعتماد مدير الالتزام`);
+        route(); return AW.toast("أُرسل الاقتراح لمدير الالتزام.");
+      }
+      const p = st.proposals[code];
+      if (a === "approve-pt") {
+        p.status = "approved";
+        AW.store.event(`اعتماد تعديل نقاط «${c.title}» من ${p.from} إلى ${p.to}، يُطبَّق في التشغيل الأسبوعي التالي`, { who: "مدير الالتزام" });
+        route(); return AW.toast("اعتُمد التعديل، ويُطبَّق في التشغيل الأسبوعي التالي.");
+      }
+      delete st.proposals[code];
+      AW.store.event(`رفض اقتراح تعديل نقاط «${c.title}»`, { who: "مدير الالتزام" });
+      route(); return AW.toast("رُفض الاقتراح.");
+    }
     const id = el.dataset.case;
     if (a === "decide") {
       const action = document.getElementById("case-action").value;
@@ -127,6 +152,7 @@
       return caseUpdate(id, { action }, `حُدّد الإجراء: ${AW.ACTIONS[action]}`);
     }
     if (a === "close-case") return caseUpdate(id, { status: "closed" }, "أُغلقت الحالة بعد إعادة الفحص");
+    if (a === "escalate") return caseUpdate(id, { action: "escalation", status: "second_review", firstReviewer: "مراجِع 1" }, "تصعيد لأن المخالفة تكررت بعد الإجراء (بند 7-11)");
     if (a === "return") return caseUpdate(id, { status: "open" }, "أعاد المراجع الثاني الحالة إلى المراجع الأول");
     if (a === "approve") {
       const name = (document.getElementById("second-name").value || "").trim();

@@ -74,7 +74,7 @@ Compares four ways of choosing 25 files a week for review (random review, rules 
 
 The first command turns the platform's results (checks, links, agent scores, the weekly plans, the simulated reviews and the clause texts) into `src/app/web/data/data.js`, in about fifteen seconds. It is git-ignored, like all generated data. The second command serves the site on this computer only and opens http://127.0.0.1:8765. Nothing comes from the internet: the fonts and data are in the folder, so the demo runs offline on the day.
 
-Six screens, each labelled as a synthetic demonstration:
+Seven screens, each labelled as a synthetic demonstration:
 
 | Screen | What it shows |
 |---|---|
@@ -82,10 +82,11 @@ Six screens, each labelled as a synthetic demonstration:
 | Agents and agent page | Every agent against similar agents (estimate, 90% range, peers' rate), with its months, checks, outlets and cases |
 | File page | Why the file was flagged, each reason with its clause (click a clause for the circular's own text), the required documents against the 30-working-day deadline, and the link graph |
 | Weekly audit plan | The 25 slots of any week (ranked, coverage, random), with the simulated auditors' decisions; downloadable as CSV |
-| Cases | Follow-up from review to action; an escalation closes only with a second reviewer |
+| Cases | Follow-up from review to action; an escalation closes only with a second reviewer. Each case shows its recheck: after the action, did the same violation come back above similar agents' level? If it did, the platform suggests escalation (clause 7-11) |
+| Checks and weights | Every check with its clause and points, how often the (simulated) auditors confirmed it, the learning model's weight and advice, and a proposal flow: the compliance team proposes a change, its head approves it. Also the phase 4 test of why the model does not rank files on its own |
 | Quarterly report and audit trail | A draft of the clause 9 report for each quarter, item by item, and every action of the platform and the reviewers |
 
-Decisions taken in the demo (opening or closing a case, approving as second reviewer) are kept in the browser only; the link at the foot of the sidebar resets them. The design (paper and ink, Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License in `src/app/web/fonts/`) was chosen from three directions on a Claude Design canvas.
+Decisions taken in the demo (opening or closing a case, approving as second reviewer, proposing or approving points) are kept in the browser only; the link at the foot of the sidebar resets them. The design (paper and ink, Alexandria and IBM Plex Sans Arabic, both under the SIL Open Font License in `src/app/web/fonts/`) was chosen from three directions on a Claude Design canvas.
 
 ## Reproducing the results
 

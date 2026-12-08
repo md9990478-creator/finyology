@@ -15,6 +15,17 @@ from pathlib import Path
 WEB = Path(__file__).resolve().parent / "web"
 
 
+class NoCache(http.server.SimpleHTTPRequestHandler):
+    """Always send the current files, so a re-export or an update shows at once."""
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def log_message(self, *args) -> None:  # keep the console quiet during the demo
+        pass
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=8765)
@@ -22,7 +33,7 @@ def main() -> None:
     args = parser.parse_args()
     if not (WEB / "data" / "data.js").exists():
         raise SystemExit("No data yet: run  python -m src.app.export  first.")
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(WEB))
+    handler = functools.partial(NoCache, directory=str(WEB))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler)
     url = f"http://127.0.0.1:{args.port}/"
     print(f"Agent Watch demo (synthetic data) at {url}  -  press Ctrl+C to stop")

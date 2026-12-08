@@ -150,6 +150,7 @@
           <div style="padding:8px 0">${AW.peerBar(a, MAXRATE)}</div>
           <div class="legend"><span><i style="background:#F87171;border-radius:50%"></i>الوكيل: ${AW.pct(a.estimate)}</span><span><i style="background:rgba(248,113,113,.35)"></i>بين ${AW.pct(a.low)} و${AW.pct(a.high)}</span><span><i style="background:#34D399;width:3px"></i>المماثلون: ${AW.pct(a.peerRate)}</span></div>
         </div>
+        ${AW.afterActionCard(a)}
         <div class="card"><div class="spread"><h3>ملفاته شهريًا</h3><div class="legend"><span><i style="background:#24365C"></i>كل الملفات</span><span><i style="background:#F87171"></i>عليها تنبيه</span></div></div>${AW.chart.monthly(a.monthly)}</div>
         <div class="card flush scroll-x"><table>
           <thead><tr><th>ما وجدته الفحوص</th><th>البند</th><th>الملفات</th><th style="width:30%"></th></tr></thead>

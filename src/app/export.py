@@ -174,7 +174,8 @@ def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
     # Checks and clauses
     checks = [{"code": c.code, "clause": c.clause, "points": c.points, "title": c.title_ar, "known": c.known,
                "advice": advice.loc[c.code, "advice"], "reviewed": int(advice.loc[c.code, "reviewed_files"]),
-               "confirmed": None if pd.isna(advice.loc[c.code, "confirmed_share"]) else round(float(advice.loc[c.code, "confirmed_share"]), 3)}
+               "confirmed": None if pd.isna(advice.loc[c.code, "confirmed_share"]) else round(float(advice.loc[c.code, "confirmed_share"]), 3),
+               "weight": None if pd.isna(advice.loc[c.code, "model_weight"]) else round(float(advice.loc[c.code, "model_weight"]), 2)}
               for c in CHECKS.values()]
     clauses = {k: {"title": t, "text": x} for k, (t, x) in CLAUSES.items()}
 
@@ -285,7 +286,46 @@ def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
                                     "spare": "خانة إضافية، اختيار عشوائي"}.get(r.route, ""),
                                 "outcome": r.outcome, "outcomeAr": OUTCOME_AR[r.outcome]} for r in rows.itertuples()]})
 
-    # Cases opened from the simulated decisions
+    # Cases opened from the simulated decisions, each with its recheck: did the same violation come back in the
+    # agent's later files? Document checks count only files whose 30-working-day deadline has passed.
+    doc_cutoff = pd.Timestamp(np.busday_offset(as_of.to_datetime64().astype("datetime64[D]"), -DOC_DEADLINE,
+                                               roll="backward", weekmask="Mon Tue Wed Thu Sun"))
+    checks_by_file = found[found["check"] != "fraud_link_old"].groupby("file_id")["check"].agg(set)
+    by_agent = {a: g.sort_values("when") for a, g in files[["file_id", "agent_id", "when"]].groupby("agent_id")}
+    group_of = {r["id"]: r["group"] for r in agent_rows}
+    is_doc = lambda code: code.startswith("document")
+    per = found[["file_id", "check"]].drop_duplicates().merge(files[["file_id", "agent_id", "when"]], on="file_id")
+    per = per[~per["check"].map(is_doc) | (per["when"] <= doc_cutoff)]
+    hits_by = per.groupby(["agent_id", "check"]).size()
+    files_all = files.groupby("agent_id").size()
+    files_doc = files[files["when"] <= doc_cutoff].groupby("agent_id").size()
+
+    def peer_rate(agent: str, code: str) -> float:
+        """The share of similar agents' files with this violation (the agent itself left out)."""
+        others = [a for a, g in group_of.items() if g == group_of[agent] and a != agent]
+        base = files_doc if is_doc(code) else files_all
+        n = sum(int(base.get(a, 0)) for a in others)
+        return sum(int(hits_by.get((a, code), 0)) for a in others) / n if n else 0.0
+
+    def recheck(agent: str, codes: set[str], after: pd.Timestamp) -> dict:
+        """After a case was opened: is the same violation still clearly above similar agents' level?"""
+        later = by_agent[agent][by_agent[agent]["when"] > after + pd.Timedelta(days=1)]
+        rows = []
+        for code in codes:
+            pool = later[later["when"] <= doc_cutoff] if is_doc(code) else later
+            hit = [f for f in pool["file_id"] if code in checks_by_file.get(f, set())]
+            rows.append({"code": code, "after": int(len(pool)), "repeats": len(hit), "peer": peer_rate(agent, code), "hit": hit})
+        ready = [r for r in rows if r["after"] >= 5]
+        if not codes:
+            return {"status": "none", "checks": []}
+        if not ready:
+            return {"status": "early", "checks": sorted(codes), "after": max((r["after"] for r in rows), default=0)}
+        bad = [r for r in ready if r["repeats"] >= 2 and r["repeats"] / r["after"] > max(2 * r["peer"], r["peer"] + 0.01)]
+        main = max(bad or ready, key=lambda r: (r["repeats"] / r["after"], CHECKS[r["code"]].points))
+        return {"status": "recurring" if bad else "stopped", "checks": sorted(codes), "main": main["code"],
+                "after": main["after"], "repeats": main["repeats"], "rate": round(main["repeats"] / main["after"], 4),
+                "peer": round(main["peer"], 4), "examples": main["hit"][:6]}
+
     cases = []
     problems = reviews[reviews["outcome"] != "no_problem"].reset_index(drop=True)
     for i, r in problems.iterrows():
@@ -293,12 +333,32 @@ def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
         alerts_here = file_rows[r["file_id"]]["alerts"]
         fraud = r["outcome"] == "fraud_suspected"
         action = "escalation" if fraud else ("correction" if any(a["check"].startswith("document") for a in alerts_here) else "coaching")
+        rc = recheck(r["agent_id"], {a["check"] for a in alerts_here} - {"fraud_link_old"}, week_end)
+        due = week_end + pd.Timedelta(days=28)
         age = (as_of - week_end).days
-        status = "closed" if age > 42 else ("second_review" if action == "escalation" and age > 14 else "open")
+        if action == "escalation" or rc["status"] == "none":
+            status = "closed" if age > 42 else ("second_review" if action == "escalation" and age > 14 else "open")
+        else:  # closed only once the recheck date has passed and the violation stopped
+            status = "closed" if rc["status"] == "stopped" and due <= as_of else "open"
         cases.append({"id": f"CASE-{i + 1:04d}", "file": r["file_id"], "agent": r["agent_id"], "outlet": r["outlet_id"],
                       "opened": week_end.strftime("%Y-%m-%d"), "outcome": r["outcome"], "outcomeAr": OUTCOME_AR[r["outcome"]],
-                      "action": action, "status": status,
-                      "recheck": (week_end + pd.Timedelta(days=28)).strftime("%Y-%m-%d"), "simulated": True})
+                      "action": action, "status": status, "recheck": due.strftime("%Y-%m-%d"), "recheckResult": rc,
+                      "simulated": True})
+
+    # Each agent before and after its first follow-up action, for the violation its cases were most often about
+    for row in agent_rows:
+        mine = [c for c in cases if c["agent"] == row["id"] and c["recheckResult"]["checks"]]
+        if not mine:
+            continue
+        first = pd.Timestamp(min(c["opened"] for c in mine))
+        main = pd.Series([code for c in mine for code in c["recheckResult"]["checks"]]).value_counts().index[0]
+        g = by_agent[row["id"]]
+        g = g[g["when"] <= doc_cutoff] if is_doc(main) else g
+        before, after = g[g["when"] <= first + pd.Timedelta(days=1)], g[g["when"] > first + pd.Timedelta(days=1)]
+        share = lambda d: round(float(np.mean([main in checks_by_file.get(f, set()) for f in d["file_id"]])), 4) if len(d) else None
+        row["afterAction"] = {"first": first.strftime("%Y-%m-%d"), "check": main, "before": share(before), "beforeFiles": int(len(before)),
+                              "after": share(after), "afterFiles": int(len(after)), "peer": round(peer_rate(row["id"], main), 4),
+                              "cases": len(mine)}
 
     # Quarterly report (clause 9), Q1 and Q2 2027
     quarters = []
@@ -358,6 +418,15 @@ def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
         m = pd.read_csv(methods, index_col=0)
         evaluation["methods"] = [{"method": k, "reviews": int(r["reviews"]), "found": int(r["problems_found"]),
                                   "perReview": round(float(r["problems per review"]), 3)} for k, r in m.iterrows()]
+    ranking = REPORTS_DIR / "tables" / "04_model_ranking.csv"
+    if ranking.exists():  # the phase 4 test behind decision 8: the points against a model ranking on its own
+        names = {"late_documents": "مستندات متأخرة", "after_hours_bulk": "ملفات بالجملة خارج ساعات العقد",
+                 "missing_after_referral": "مستندات ناقصة", "shared_phone_ring": "شبكة عملاء على هاتف واحد",
+                 "id_mismatch": "رقم قومي غير مطابق", "service_not_allowed": "خدمة غير مسموحة", "cross_agent_spread": "شبكة عبر عدة وكلاء",
+                 "proxy_used": "توكيل بدل صاحب الحساب", "fraud_linked": "صلة بحساب احتيال"}
+        mr = pd.read_csv(ranking, index_col=0)
+        evaluation["modelRanking"] = [{"scenario": names.get(k, k), "points": round(float(r.iloc[0]), 3), "model": round(float(r.iloc[1]), 3)}
+                                      for k, r in mr.iterrows() if k in names]
     sens = REPORTS_DIR / "tables" / "04_business_value_sensitivity.csv"
     if sens.exists():
         evaluation["hoursSaved"] = pd.read_csv(sens).to_dict("records")

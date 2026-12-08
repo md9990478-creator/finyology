@@ -17,7 +17,7 @@ This file tracks the work: the phases, the tasks in each, the decisions made and
 | 2 | File level | Done: file checks, links, file score and `notebooks/02_files.ipynb` |
 | 3 | Agent level | Done: agent score, weekly audit plan, simulated reviews, advice on each check, and `notebooks/03_agents.ipynb` |
 | 4 | Evaluation | Done: methods compared, fairness, the model-ranking test, business value and `notebooks/04_evaluation.ipynb` |
-| 5 | Demo and README | First version done: the Arabic website (six screens) and the README; redesign and team review open |
+| 5 | Demo and README | Done: the Arabic website (seven screens, recheck after action) and the README; team review open |
 | 6 | Presentation | Deck for the professor done; final deck not started |
 
 Deadlines: **bank committee on Monday 14 Dec 2026**, with a working demo and the final deck; professor **[TODO]** ____
@@ -86,6 +86,8 @@ The four tasks marked ★ are the ones that make the project complete for the co
 ## Phase 5: Demo and README
 
 - [x] Arabic website (`src/app/`, `python -m src.app.export` then `python -m src.app.serve`): six screens (overview, agents and agent page, file page with the link graph and the clause texts, weekly audit plan, cases with a second reviewer, the clause 9 quarterly report and the audit trail), labelled as synthetic on every screen. Runs offline
+- [x] Recheck after action (8 Dec 2026): each case shows whether the same violation came back in the agent's later files, against similar agents' level (document checks count only files past their deadline); the agent page compares before and after the first action. Recurring violations suggest escalation (clause 7-11). On planted scenarios: 171 of 320 cases recurred, almost all at the agents with planted problems; 76 went back to normal and closed
+- [x] Checks and weights page (8 Dec 2026): what the auditors' decisions say about each check, the model's weight and advice, and a propose-then-approve flow for the points (decision 8 made visible)
 - [ ] The team goes through every screen, rehearses the demo path and lists fixes **[TODO]**
 - [x] ★ README: how to install, generate the data, run the demo and reproduce the results
 

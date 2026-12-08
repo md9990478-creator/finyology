@@ -37,6 +37,7 @@
     cases: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
     report: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
     audit: '<path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/>',
+    sliders: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
     links: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.6 7.4l6.8 9.2"/><path d="M9 6h6"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
     close: '<path d="M18 6L6 18"/><path d="M6 6l12 12"/>',
@@ -79,12 +80,54 @@
   /* How many times the agent's rate is above its peers', for plain reading */
   AW.times = (a) => { const v = a.peerRate > 0 ? a.estimate / a.peerRate : 1; return v >= 1.5 ? `<span class="ltr">×${v >= 10 ? Math.round(v) : v.toFixed(1)}</span>` : "—"; };
 
+  /* Recheck after a follow-up action: did the same violation come back, against similar agents' level? */
+  const rate = (v) => (v * 100).toFixed(1) + "%";
+  const rateBars = (rows) => {
+    const max = Math.max(...rows.map((r) => r[1] || 0), 0.01) * 1.15;
+    return `<div class="bars" style="margin-top:6px">${rows.map(([label, v, colour, note]) => `
+      <div class="bar-row" style="grid-template-columns:150px 1fr 64px"><span>${label}${note ? `<div class="small muted">${note}</div>` : ""}</span>
+        <div class="b"><span style="width:${((v || 0) / max) * 100}%;background:${colour}"></span></div><span class="num">${v == null ? "—" : rate(v)}</span></div>`).join("")}</div>`;
+  };
+  AW.recheckTag = (c) => {
+    const s = (c.recheckResult || {}).status;
+    return s === "recurring" ? '<span class="tag risk">تكررت</span>' : s === "stopped" ? '<span class="tag ok">رجعت لطبيعتها</span>' : s === "early" ? '<span class="tag plain">بدري نحكم</span>' : "";
+  };
+  AW.recheckCard = (c) => {
+    const r = c.recheckResult || { status: "early", after: 0 };
+    const head = (title, tag) => `<div class="spread"><h3 style="margin:0">${title}</h3>${tag}</div>`;
+    if (r.status === "none")
+      return `<div class="card stack">${head("هل اتصلّح؟", '<span class="tag plain">لا يوجد ما يُعاد فحصه</span>')}<p class="small muted">وصل الملف عبر التغطية أو الاختيار العشوائي، فلا توجد مخالفة بعينها نتابعها.</p></div>`;
+    if (r.status === "early")
+      return `<div class="card stack">${head("هل اتصلّح؟", AW.recheckTag(c) || '<span class="tag plain">بدري نحكم</span>')}<p class="small">قدّم الوكيل ${AW.count(r.after || 0, AW.W.file)} فقط بعد فتح الحالة يمكن الحكم عليها. نحتاج 5 ملفات على الأقل، وملفات المستندات تنتظر مرور 30 يوم عمل.</p></div>`;
+    const title = AW.esc(AW.checks[r.main].title);
+    const bad = r.status === "recurring";
+    const examples = (r.examples || []).map((f) => AW.fileLink(f)).join("، ");
+    return `<div class="card stack" style="${bad ? "border-color:rgba(248,113,113,.5)" : "border-color:rgba(52,211,153,.4)"}">
+      ${head("هل اتصلّح؟", AW.recheckTag(c))}
+      <p>${bad ? "المخالفة نفسها تكررت بعد الإجراء." : "رجعت المخالفة لمستوى الوكلاء المماثلين."} بعد فتح الحالة قدّم الوكيل ${AW.count(r.after, AW.W.file)}، في ${AW.count(r.repeats, AW.W.file)} منها «${title}».</p>
+      ${rateBars([["بعد الإجراء", r.rate, bad ? "#F87171" : "#34D399"], ["الوكلاء المماثلون", r.peer, "#5B6B8C"]])}
+      ${bad && examples ? `<p class="small muted">أمثلة: ${examples}</p>` : ""}
+      ${bad ? `<div class="note-box"><b>يُقترح التصعيد:</b> المخالفات المتكررة يجب منعها (بند 7-11). القرار للمراجع.</div>
+        ${c.status === "open" && c.action !== "escalation" ? `<button class="btn" type="button" data-action="escalate" data-case="${c.id}">تصعيد الحالة</button>` : ""}` : ""}
+    </div>`;
+  };
+  AW.afterActionCard = (a) => {
+    const x = a.afterAction;
+    if (!x) return "";
+    const worse = x.after != null && x.after > Math.max(2 * x.peer, x.peer + 0.01);
+    const verdict = x.after == null ? '<span class="tag plain">بدري نحكم</span>' : worse ? '<span class="tag risk">لسه أعلى من المماثلين</span>' : '<span class="tag ok">رجع لمستوى المماثلين</span>';
+    return `<div class="card stack"><div class="spread"><h3 style="margin:0">قبل الإجراءات وبعدها</h3>${verdict}</div>
+      <p class="small muted">«${AW.esc(AW.checks[x.check].title)}»، أكثر مخالفة في حالاته (${AW.count(x.cases, AW.W.case)}). أول إجراء ${AW.date(x.first)}.</p>
+      ${rateBars([["قبل أول إجراء", x.before, "#FBBF24", AW.count(x.beforeFiles, AW.W.file)], ["بعده", x.after, worse ? "#F87171" : "#34D399", AW.count(x.afterFiles, AW.W.file)], ["الوكلاء المماثلون", x.peer, "#5B6B8C"]])}
+      ${worse ? '<div class="note-box">المخالفة مستمرة رغم الإجراءات: يُقترح التصعيد (بند 7-11). القرار للمراجع.</div>' : ""}</div>`;
+  };
+
   AW.figure = (label, value, note, extra = "") =>
     `<div class="figure"><div class="label">${label}</div><div class="value">${value}${extra}</div><div class="note">${note}</div></div>`;
 
   /* Session store: decisions taken in this demo are kept in the browser only */
   const KEY = "agentwatch-demo-v1";
-  const empty = () => ({ cases: {}, events: [], newCases: [] });
+  const empty = () => ({ cases: {}, events: [], newCases: [], proposals: {} });
   const load = () => { try { return { ...empty(), ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; } catch (e) { return empty(); } };
   AW.store = {
     state: load(),

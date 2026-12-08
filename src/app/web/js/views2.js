@@ -6,12 +6,13 @@
   V.cases = (q) => {
     const action = q.get("action") || "";
     const all = AW.allCases();
-    const list = all.filter((c) => !action || c.action === action).sort((a, b) => b.opened.localeCompare(a.opened));
+    const list = all.filter((c) => !action || (action === "recurring" ? (c.recheckResult || {}).status === "recurring" : c.action === action))
+      .sort((a, b) => b.opened.localeCompare(a.opened));
     const lane = (s, limit) => {
       const items = list.filter((c) => c.status === s);
       return `<div class="lane"><div class="lane-head"><h3>${AW.STATUS[s]}</h3><span class="num muted">${items.length}</span></div>
         ${items.slice(0, limit).map((c) => `<a class="case" href="#/case/${c.id}">
-          <div class="spread"><span class="id">${c.id}</span>${AW.outcomeTag(c.outcome)}</div>
+          <div class="spread"><span class="id">${c.id}</span><span class="row" style="gap:6px">${AW.recheckTag(c)}${AW.outcomeTag(c.outcome)}</span></div>
           <div class="small">${esc(AW.ACTIONS[c.action])}</div>
           <div class="spread small muted"><span>${AW.id(c.file)} · ${AW.id(c.agent)}</span><span>${AW.date(c.opened)}</span></div></a>`).join("")}
         ${items.length > limit ? `<p class="small muted">و${AW.count(items.length - limit, AW.W.case)} أخرى</p>` : ""}</div>`;
@@ -27,10 +28,10 @@
       ${AW.figure("حالات مفتوحة", count("open"), "تنتظر إجراء أو إعادة فحص")}
       ${AW.figure("بانتظار المراجع الثاني", count("second_review"), "تصعيد يحتاج اعتمادًا ثانيًا")}
       ${AW.figure("حالات مغلقة", count("closed"), "أُغلقت بعد إعادة الفحص")}
-      ${AW.figure("اشتباه احتيال", all.filter((c) => c.outcome === "fraud_suspected").length, "يُحال إلى التصعيد دائمًا")}
+      ${AW.figure("تكررت بعد الإجراء", all.filter((c) => (c.recheckResult || {}).status === "recurring").length, "المخالفة رجعت أعلى من المماثلين (بند 7-11)")}
     </section>
     <div class="row">
-      <div class="seg" role="group" aria-label="نوع الإجراء">${[["", "كل الإجراءات"], ["coaching", "توجيه"], ["correction", "تصحيح"], ["escalation", "تصعيد"]]
+      <div class="seg" role="group" aria-label="نوع الإجراء">${[["", "كل الإجراءات"], ["coaching", "توجيه"], ["correction", "تصحيح"], ["escalation", "تصعيد"], ["recurring", "تكررت بعد الإجراء"]]
         .map(([v, t]) => `<a href="${link(v)}" class="${v === action ? "on" : ""}">${t}</a>`).join("")}</div>
       <span class="small muted" style="margin-right:auto">الحالات مبنية على قرارات مراجعين محاكاة. ما تفعله هنا يُحفظ في هذا المتصفح فقط.</span>
     </div>
@@ -48,9 +49,10 @@
         : { done: true, t: `فُتحت الحالة من مراجعة الأسبوع (${AW.date(c.opened)})`, s: `${AW.outcomeTag(c.outcome)} · مراجِع (محاكاة)` },
       { done: true, t: `الإجراء: ${esc(AW.ACTIONS[c.action])}`, s: c.action === "escalation" ? "التصعيد قد ينتهي بإجراء ضد الوكيل، فلا يُعتمد إلا بمراجع ثانٍ" : "إجراء تصحيحي، لا يمس عقد الوكيل" },
       ...h.map((x) => ({ done: true, t: esc(x.text), s: `${esc(x.who)} · ${AW.date(x.at)}` })),
-      c.status === "closed" ? { done: true, t: "أُغلقت الحالة", s: c.closedBy ? `اعتمدها ${esc(c.closedBy)}` : `بعد إعادة الفحص في ${AW.date(c.recheck)}` }
+      c.status === "closed" ? { done: true, t: "أُغلقت الحالة", s: c.closedBy ? `اعتمدها ${esc(c.closedBy)}` : (c.recheckResult || {}).status === "stopped" ? "بعد إعادة الفحص: رجعت المخالفة لمستوى المماثلين" : `بعد إعادة الفحص في ${AW.date(c.recheck)}` }
         : c.status === "second_review" ? { wait: true, t: "بانتظار اعتماد المراجع الثاني", s: "لا يُعتمد التصعيد بقرار شخص واحد" }
-        : { wait: true, t: `إعادة الفحص في ${AW.date(c.recheck)}`, s: "يُراجَع ملف جديد من الوكيل نفسه للتأكد من التصحيح" },
+        : (c.recheckResult || {}).status === "recurring" ? { wait: true, t: "إعادة الفحص: المخالفة تكررت بعد الإجراء", s: "يُقترح التصعيد (بند 7-11)" }
+        : { wait: true, t: `إعادة الفحص في ${AW.date(c.recheck)}`, s: "تفحص المنصة ملفات الوكيل الجديدة لتتأكد أن المخالفة لم تتكرر" },
     ];
     const controls = c.status === "closed" ? "" : c.status === "second_review" ? `
       <div class="card stack"><h3>اعتماد المراجع الثاني</h3>
@@ -71,6 +73,7 @@
     <div class="cols">
       <section class="col-main"><div class="card"><h3>المسار</h3><div class="timeline" style="margin-top:12px">
         ${steps.map((s) => `<div class="tl ${s.done ? "done" : s.wait ? "wait" : ""}"><div>${s.t}</div><div class="small muted">${s.s}</div></div>`).join("")}</div></div>
+        ${AW.recheckCard(c)}
         ${f ? `<div class="card"><h3>أسباب الملف</h3>${f.alerts.map((x) => `<div class="alert"><div class="score ${AW.ptsClass(x.points)}">${x.points}</div><div class="stack" style="gap:2px"><div class="title">${esc(x.title)}</div><div class="detail">${AW.linkIds(esc(x.detail))}</div></div><div>${AW.clauses(x.clause)}</div></div>`).join("") || '<p class="muted small">لا تنبيهات: وصل الملف عبر التغطية أو الاختيار العشوائي.</p>'}</div>` : ""}
       </section>
       <aside class="col-side">${controls}
