@@ -13,7 +13,7 @@
   const LEVEL = { clean: ["سليمة", "var(--ok)"], low: ["منخفضة", "var(--sev-1)"], mid: ["متوسطة", "var(--sev-2)"], high: ["عالية", "var(--sev-3)"] };
   const KEY = "agentwatch-last-batch";
   const inject = (res) => { (res.rows || []).forEach((r) => (D.files[r.id] = r)); (res.groups || []).forEach((g) => (AW.links[g.id] = g)); };
-  try { AW.batch = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { AW.batch = null; }
+  try { AW.batch = window.AW_I18N.data(JSON.parse(sessionStorage.getItem(KEY) || "null")); } catch (e) { AW.batch = null; }
   if (AW.batch && AW.batch.ok) inject(AW.batch);
 
   const tray = `<svg class="tray" viewBox="0 0 92 70" aria-hidden="true">
@@ -105,8 +105,8 @@
     }
     clearInterval(timer);
     items.forEach((s) => (s.className = res.ok ? "step done" : "step"));
-    AW.batch = res;
     try { sessionStorage.setItem(KEY, JSON.stringify(res)); } catch (e) { /* too large to keep: shown now only */ }
+    AW.batch = res = window.AW_I18N.data(res);
     if (res.ok) {
       inject(res);
       AW.store.event(`تحليل دفعة «${name}»: ${AW.count(res.files, AW.W.file)}، ${res.flagged} عليها تنبيه`, { who: "أنت (هذه الجلسة)" });

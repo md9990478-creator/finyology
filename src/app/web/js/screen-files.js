@@ -16,7 +16,7 @@
     const docs = f.docs.map((d) => {
       const max = Math.max(d.days, 30) * 1.2, [label, tone] = DOC[d.status] || ["", "var(--text-3)"];
       return `<div class="doc"><span class="name">${esc(d.type)}</span><span class="small" style="color:${tone === "var(--risk)" ? "var(--risk-text)" : tone};font-weight:600">${label}</span>
-        <div class="bar"><span style="width:${(d.days / max) * 100}%;background:${tone}"></span><em style="right:${(30 / max) * 100}%"></em></div>
+        <div class="bar"><span style="width:${(d.days / max) * 100}%;background:${tone}"></span><em style="inset-inline-start:${(30 / max) * 100}%"></em></div>
         <span class="small muted">${d.received ? `وصل ${AW.date(d.received)} بعد ${AW.count(d.days, AW.W.workday)}` : `${AW.count(d.days, AW.W.workday)} حتى ${AW.date(D.meta.dataDate)}`}</span><span class="small muted">الموعد ${AW.date(d.due)}</span></div>`;
     }).join("");
     const hi = f.score >= 4;

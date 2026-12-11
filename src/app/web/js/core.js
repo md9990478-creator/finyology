@@ -4,6 +4,8 @@
 (function () {
   const D = window.AW_DATA;
   const AW = (window.AW = { D });
+  const T = window.AW_I18N, EN = T.en;
+  AW.en = EN; AW.t = T.t;
 
   AW.agents = Object.fromEntries(D.agents.map((a) => [a.id, a]));
   AW.checks = Object.fromEntries(D.checks.map((c) => [c.code, c]));
@@ -14,6 +16,7 @@
 
   /* ---------- formatting ---------- */
   const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  if (EN) MONTHS.splice(0, 12, "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
   AW.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   AW.n = (v) => Number(v).toLocaleString("en-US");
   AW.pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
@@ -25,9 +28,10 @@
     day: ["يوم", "يومان", "أيام", "يومًا"], workday: ["يوم عمل", "يوما عمل", "أيام عمل", "يوم عمل"], point: ["نقطة", "نقطتان", "نقاط", "نقطة"],
     hour: ["ساعة", "ساعتان", "ساعات", "ساعة"], check: ["فحص", "فحصان", "فحوص", "فحصًا"], group: ["مجموعة", "مجموعتان", "مجموعات", "مجموعة"],
     slot: ["خانة", "خانتان", "خانات", "خانة"] };
-  AW.noun = (n, f) => { const k = n % 100; if (n <= 2) return f[n === 2 ? 1 : 0]; if (n < 100) return n <= 10 ? f[2] : f[3];
+  if (EN) Object.keys(AW.W).forEach((k) => { const w = k === "workday" ? "working day" : k; AW.W[k] = [w, k === "family" ? "families" : w + "s"]; });
+  AW.noun = (n, f) => { if (EN) return f[n === 1 ? 0 : 1]; const k = n % 100; if (n <= 2) return f[n === 2 ? 1 : 0]; if (n < 100) return n <= 10 ? f[2] : f[3];
     return k <= 2 ? f[0] : k <= 10 ? f[2] : f[3]; };
-  AW.count = (n, f) => (n === 2 ? f[1] : `${AW.n(n)} ${AW.noun(n, f)}`);
+  AW.count = (n, f) => (n === 2 && !EN ? f[1] : `${AW.n(n)} ${AW.noun(n, f)}`);
   AW.date = (s) => { const [y, m, d] = String(s).slice(0, 10).split("-"); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
   AW.dayMonth = (s) => { const [, m, d] = String(s).slice(0, 10).split("-"); return `${+d} ${MONTHS[+m - 1]}`; };
   AW.month = (s) => { const [y, m] = s.split("-"); return `${MONTHS[+m - 1]} ${y}`; };
@@ -71,6 +75,7 @@
     shield: '<path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6z"/><path d="M9 12l2 2 4-4"/>',
     group: '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.8 7.1L6.2 15.9M13.2 7.1l4.6 8.8M7.4 18h9.2"/>',
   };
+  if (EN) { [I.back, I.next] = [I.next, I.back]; I.arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>'; } // the page runs left to right
   AW.icon = (name, size = 18, sw = 1.7) =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || ""}</svg>`;
 
@@ -163,7 +168,7 @@
      `fresh` weeks are dashed: they are not complete yet (document checks wait 30 working days). */
   AW.spark = (values, { fresh = 0, label = "" } = {}) => {
     const W = 200, H = 34, n = values.length, max = Math.max(...values) * 1.08 || 1;
-    const x = (i) => (W - 4) - (i / (n - 1)) * (W - 8), y = (v) => 3 + (H - 6) * (1 - v / max); // right to left, like the page
+    const x = (i) => (EN ? 4 + (i / (n - 1)) * (W - 8) : (W - 4) - (i / (n - 1)) * (W - 8)), y = (v) => 3 + (H - 6) * (1 - v / max); // right to left, like the page
     const pts = values.map((v, i) => [x(i), y(v)]);
     const cut = n - fresh;
     const line = (a) => a.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
@@ -203,12 +208,12 @@
   AW.peerBar = (a, max = AW.maxRate, big = false) => {
     const p = (v) => Math.min(100, (v / max) * 100).toFixed(2) + "%";
     const calm = a.needsReview ? "" : " calm";
-    const labels = big ? `<span class="lbl" style="right:${p(a.estimate)};color:${a.needsReview ? "var(--risk-text)" : "var(--text)"}">الوكيل ${AW.pct(a.estimate)}</span>
-      <span class="lbl down" style="right:${p(a.peerRate)}">المماثلون ${AW.pct(a.peerRate)}</span>` : "";
+    const labels = big ? `<span class="lbl" style="inset-inline-start:${p(a.estimate)};color:${a.needsReview ? "var(--risk-text)" : "var(--text)"}">الوكيل ${AW.pct(a.estimate)}</span>
+      <span class="lbl down" style="inset-inline-start:${p(a.peerRate)}">المماثلون ${AW.pct(a.peerRate)}</span>` : "";
     return `<div class="peer${big ? " big" : ""}" role="img" aria-label="تقدير ${AW.pct(a.estimate)} ونطاقه ${AW.pct(a.low)} إلى ${AW.pct(a.high)}، والمماثلون ${AW.pct(a.peerRate)}"
       ${AW.tip(`${AW.pct(a.estimate)} نسبة التنبيهات عند ${a.id}\nنطاق الثقة 90%: ${AW.pct(a.low)} إلى ${AW.pct(a.high)}\nالمماثلون: ${AW.pct(a.peerRate)}`)}>
-      <div class="track"></div><div class="span${calm}" style="right:${p(a.low)};width:calc(${p(a.high)} - ${p(a.low)})"></div>
-      <div class="mark" style="right:${p(a.peerRate)}"></div><div class="dot${calm}" style="right:${p(a.estimate)}"></div>${labels}</div>`;
+      <div class="track"></div><div class="span${calm}" style="inset-inline-start:${p(a.low)};width:calc(${p(a.high)} - ${p(a.low)})"></div>
+      <div class="mark" style="inset-inline-start:${p(a.peerRate)}"></div><div class="dot${calm}" style="inset-inline-start:${p(a.estimate)}"></div>${labels}</div>`;
   };
   AW.times = (a) => { const v = AW.ratio(a); return v >= 1.5 ? `<span class="ltr">×${v >= 10 ? Math.round(v) : v.toFixed(1)}</span>` : "—"; };
 

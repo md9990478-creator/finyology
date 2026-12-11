@@ -111,6 +111,8 @@ Decisions taken in the demo (opening or closing a case, approving as second revi
 
 The design is "Graphite & Gold": graphite surfaces with gold for what matters, a side menu with the current review week, a search box that suggests pages, agents, files, cases and link groups as you type (press `/` to reach it), and a light theme (the sun and moon button; the choice is remembered). The engraved rosette is drawn in the page, like the guilloché on a banknote or a certificate. Every chart mark shows its numbers on hover, and the chart colours were checked for colour-blind readers. The quarterly report keeps a light paper look and prints without the side menu. Motion uses GSAP (`src/app/web/vendor/gsap/`, free under its standard licence); the fonts are Noto Kufi Arabic, IBM Plex Sans Arabic and IBM Plex Mono, all under the SIL Open Font License in `src/app/web/fonts/`. Everything is in the folder, so it runs offline, and there is no build step.
 
+**English version:** the EN button in the top bar (or `?lang=en` in the address) shows the whole site in English, left to right; the choice is remembered. The screens are written once, in Arabic: `i18n.js` translates the data and each screen with the phrases in `i18n-en.js`. After changing a screen, open it in English and check `AW_I18N.missing` in the browser console. Clause texts in English are our own unofficial translation, and the official Arabic text is one click away.
+
 The code in `src/app/web/js/`: `core.js` (data lookups, Arabic formatting, shared components, the session store, page motion), `charts.js` (hand-drawn SVG charts), one `screen-*.js` file per group of screens, and `app.js` (masthead, router, clause drawer, search and actions).
 
 ## Reproducing the results

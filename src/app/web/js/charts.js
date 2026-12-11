@@ -53,16 +53,16 @@
   C.field = (agents) => {
     const W = 760, H = 300, L = 16, R = 16, mid = 156, lo = 0.25, hi = 40;
     const lx = (val) => L + ((Math.log(Math.min(Math.max(val, lo), hi)) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * (W - L - R);
-    const x = (val) => W - lx(val); // right to left, like the page
+    const x = (val) => (AW.en ? lx(val) : W - lx(val)); // right to left, like the page
     let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="كل وكيل نقطة: كم ضعفًا نسبة تنبيهاته مقارنة بالوكلاء المماثلين">`;
-    s += `<rect x="${L}" y="${mid - 30}" width="${x(1) - L}" height="60" rx="30" style="fill:var(--risk);opacity:.05"/>`;
+    s += `<rect x="${AW.en ? x(1) : L}" y="${mid - 30}" width="${AW.en ? W - R - x(1) : x(1) - L}" height="60" rx="30" style="fill:var(--risk);opacity:.05"/>`;
     s += `<line x1="${L}" x2="${W - R}" y1="${mid}" y2="${mid}" style="stroke:var(--line-2)"/>`;
     [[0.5, "النصف"], [1, "مثل المماثلين"], [2, "×2"], [5, "×5"], [10, "×10"], [30, "×30"]].forEach(([val, t]) => {
       const one = val === 1;
       s += `<line x1="${x(val)}" x2="${x(val)}" y1="${one ? 20 : mid - 5}" y2="${one ? H - 28 : mid + 5}" style="stroke:${one ? v("text-3") : v("line-3")}" stroke-width="${one ? 1.5 : 1}" ${one ? 'stroke-dasharray="6 4"' : ""}/>
         <text x="${x(val)}" y="${H - 8}" font-size="11.5" text-anchor="middle" style="fill:${one ? v("text-2") : v("text-3")}" ${one ? 'font-weight="600"' : ""}>${t}</text>`;
     });
-    s += `<text x="${x(1) - 10}" y="30" font-size="11.5" text-anchor="end" style="fill:var(--text-2)">← أعلى من المماثلين</text>`;
+    s += `<text x="${AW.en ? x(1) + 10 : x(1) - 10}" y="30" font-size="11.5" text-anchor="${AW.en ? "start" : "end"}" style="fill:var(--text-2)">← أعلى من المماثلين</text>`;
     const sorted = agents.map((a) => ({ a, r: AW.ratio(a) })).sort((p, q) => p.r - q.r);
     /* a small beeswarm: each dot takes the nearest free height around the axis */
     const placed = [];
@@ -107,7 +107,7 @@
     return s + "</svg>";
   };
 
-  const SHORT = { "الوادي الجديد": "الوادي", "البحر الأحمر": "الأحمر", "كفر الشيخ": "كفر الشيخ", "شمال سيناء": "ش. سيناء", "جنوب سيناء": "ج. سيناء", "الإسماعيلية": "الإسماعيلية", "الإسكندرية": "الإسكندرية" };
+  const SHORT = { "Kafr El Sheikh": "Kafr Sh.", "North Sinai": "N. Sinai", "South Sinai": "S. Sinai", "New Valley": "N. Valley", "Alexandria": "Alex.", "الوادي الجديد": "الوادي", "البحر الأحمر": "الأحمر", "كفر الشيخ": "كفر الشيخ", "شمال سيناء": "ش. سيناء", "جنوب سيناء": "ج. سيناء", "الإسماعيلية": "الإسماعيلية", "الإسكندرية": "الإسكندرية" };
   C.tiles = (govs) => {
     const cells = govs.map((g) => {
       const cls = g.needReview ? "hot" : g.outlets ? "has" : "";

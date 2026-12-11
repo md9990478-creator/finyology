@@ -361,14 +361,14 @@ select:focus, .input:focus { border-color: var(--gold-line); box-shadow: 0 0 0 4
 .peer .track { position: absolute; inset-inline: 0; top: 10px; height: 2px; background: var(--s4); border-radius: 2px; }
 .peer .span { position: absolute; top: 6px; height: 10px; border-radius: 6px; background: var(--risk-wash); border: 1px solid var(--risk-line); }
 .peer .span.calm { background: var(--steel-wash); border-color: var(--line-3); }
-.peer .mark { position: absolute; top: 2px; width: 2px; height: 18px; margin-right: -1px; background: var(--text); border-radius: 2px; }
-.peer .dot { position: absolute; top: 5px; width: 12px; height: 12px; margin: 0 -6px 0 0; border-radius: 50%; background: var(--risk); box-shadow: 0 0 0 2px var(--ring), 0 0 14px var(--risk); }
+.peer .mark { position: absolute; top: 2px; width: 2px; height: 18px; margin-inline-start: -1px; background: var(--text); border-radius: 2px; }
+.peer .dot { position: absolute; top: 5px; width: 12px; height: 12px; margin-block: 0; margin-inline-start: -6px; border-radius: 50%; background: var(--risk); box-shadow: 0 0 0 2px var(--ring), 0 0 14px var(--risk); }
 .peer .dot.calm { background: var(--steel); box-shadow: 0 0 0 2px var(--ring); }
 .peer.big { height: 64px; }
 .peer.big .track { top: 31px; height: 3px; }
 .peer.big .span { top: 24px; height: 17px; border-radius: 9px; }
 .peer.big .mark { top: 18px; height: 30px; width: 3px; }
-.peer.big .dot { top: 23px; width: 19px; height: 19px; margin-right: -9.5px; }
+.peer.big .dot { top: 23px; width: 19px; height: 19px; margin-inline-start: -9.5px; }
 .peer .lbl { position: absolute; top: -8px; transform: translateX(50%); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 .peer .lbl.down { top: auto; bottom: -10px; color: var(--text-2); font-weight: 500; }
 
@@ -684,3 +684,24 @@ select:focus, .input:focus { border-color: var(--gold-line); box-shadow: 0 0 0 4
   .report::before { display: none; }
   .panel, .fig { box-shadow: none; break-inside: avoid; }
 }
+
+/* ---------- English: the same layout, left to right (js/i18n.js) ---------- */
+.icon-btn.lang { font-size: 13px; font-weight: 600; }
+.official summary { cursor: pointer; font-size: 13px; color: var(--gold-text); margin-bottom: 10px; }
+[dir=ltr] .brand-sub { text-align: left; }
+[dir=ltr] .bar-row .b > span, [dir=ltr] .stackbar span, [dir=ltr] .meter span, [dir=ltr] .doc .bar span { transform-origin: left; }
+[dir=ltr] .doc .bar span { right: auto; left: 0; }
+[dir=ltr] .peer .lbl { transform: translateX(-50%); }
+[dir=ltr] select { background-position: right 12px center; }
+[dir=ltr] .tile { direction: ltr; }
+[dir=ltr] .report .stamp { left: auto; right: 60px; }
+[dir=ltr] .report-head .ros { left: auto; right: 170px; }
+[dir=ltr] .drawer { transform: translateX(102%); }
+[dir=ltr] .drawer.open { transform: none; }
+[dir=ltr] .more:hover svg { transform: translateX(3px); }
+[dir=ltr] .sample:hover { transform: translateX(4px); }
+[dir=ltr] .step.run::after { transform-origin: left; }
+@keyframes rail-in-ltr { from { transform: translateX(-105%); } to { transform: none; } }
+[dir=ltr] body.menu-open .rail { animation-name: rail-in-ltr; }
+[dir=ltr] td .tag, [dir=ltr] .panel-head .tag { white-space: normal; }
+[dir=ltr] .panel-head, [dir=ltr] .clauses { flex-wrap: wrap; }

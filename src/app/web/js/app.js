@@ -15,6 +15,8 @@
     ["#/audit", "audit", "08", "سجل التدقيق"],
   ];
 
+  if (AW.en) NAV.forEach((n) => { if (typeof n !== "string") n[3] = AW.t(n[3]); });
+
   function shell() {
     const plan = AW.lastPlan, m = D.meta;
     const by = (r) => plan.rows.filter((x) => x.route === r).length;
@@ -40,6 +42,7 @@
         <input id="q" placeholder="ابحث عن ملف أو وكيل أو حالة أو صفحة" aria-label="بحث" aria-controls="suggest" aria-autocomplete="list"><kbd>/</kbd>
         <div class="suggest" id="suggest" role="listbox"></div></form>
       <span class="pill" title="كل ما في هذا العرض بيانات اصطناعية"><i></i>عرض تجريبي<span class="long"> · بيانات اصطناعية</span></span>
+      <button class="icon-btn lang" type="button" data-ui="lang" lang="${AW.en ? "ar" : "en"}" aria-label="${AW.en ? "العربية" : "English"}">${AW.en ? "ع" : "EN"}</button>
       <button class="icon-btn theme" type="button" data-ui="theme" aria-label="تبديل المظهر بين الداكن والفاتح"><span class="moon">${AW.icon("sun", 18)}</span><span class="sun">${AW.icon("moon", 18)}</span></button>`;
     document.getElementById("colophon").innerHTML = `<div class="in">
       <div><b>رقيب الوكلاء · Agent Watch</b>منصة لدعم قرار فريق الالتزام: تفحص ملفات الوكلاء، وترتّب ما يستحق المراجعة، وتشرح السبب. لا تمنع عميلًا ولا توقف وكيلًا؛ القرار للمراجِع.</div>
@@ -61,6 +64,7 @@
     page.classList.toggle("quiet", quiet);
     AW.afterRender = null;
     page.innerHTML = (table[name] || (() => V.missing("الصفحة")))();
+    window.AW_I18N.dom(page);
     AW.paintRosettes(page);
     if (!quiet) window.scrollTo(0, 0);
     AW.animate(page, quiet);
@@ -72,7 +76,7 @@
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
     const h1 = page.querySelector("h1, h2");
-    document.title = (h1 ? h1.textContent.trim().replace(/\s+/g, " ") + " · " : "") + "رقيب الوكلاء";
+    document.title = (h1 ? h1.textContent.trim().replace(/\s+/g, " ") + " · " : "") + AW.t("رقيب الوكلاء");
   }
   /* Re-render the current screen in place, without motion, after a decision on the page */
   function refresh() { const y = window.scrollY; render(true); window.scrollTo(0, y); }
@@ -85,6 +89,7 @@
       <div class="kicker"><span class="sec">${esc(no)}</span>منشور البنك المركزي المصري بشأن الوكلاء المصرفيين · 3 نوفمبر 2026</div>
       <h2>البند <span class="ltr">${esc(no)}</span>: ${esc(c.title)}</h2>
       <p class="quote">${esc(c.text)}</p>
+      ${c.official ? `<details class="official"><summary>Official Arabic text</summary><p class="quote" lang="ar" dir="rtl">${esc(c.official)}</p></details>` : ""}
       <p class="tiny muted">النص كما ورد في المنشور الرسمي، وقد يكون مقتطعًا من بند أطول. تحقق النظام آليًا من مطابقة كلماته للنص الرسمي.</p>
       ${uses.length ? `<div class="uses"><h3>الفحوص المرتبطة بهذا البند</h3>${uses.map((k) => `<div><span>${esc(k.title)}</span>${AW.pts(k.points)}</div>`).join("")}</div>` : ""}`
       : `<h2>البند ${esc(no)}</h2><p class="muted">لا يوجد نص محفوظ لهذا البند في العرض.</p>`;
@@ -143,9 +148,9 @@
       if (digits) return k.replace(/\D/g, "").startsWith(t.replace(/^0+/, "")) ? 2 : k.includes(t) ? 1 : 0;
       if (k === key(t) || id === t) return 4;
       if (k.startsWith(key(t))) return 3;
-      return hay && hay.includes(raw) ? 1 : 0;
+      return hay && hay.toLowerCase().includes(raw.toLowerCase()) ? 1 : 0;
     };
-    NAV.filter((n) => typeof n !== "string").forEach(([href, icon, , label]) => { if (label.includes(raw)) out.push({ s: 2.5, kind: "صفحة", icon, label, sub: "", href }); });
+    NAV.filter((n) => typeof n !== "string").forEach(([href, icon, , label]) => { if (label.toLowerCase().includes(raw.toLowerCase())) out.push({ s: 2.5, kind: "صفحة", icon, label, sub: "", href }); });
     D.agents.forEach((a) => { const s = score(a.id, `${a.type} ${a.group} ${a.area}`); if (s) out.push({ s: s + 0.3, kind: "وكيل", icon: "agents", label: a.id, sub: a.group + (a.needsReview ? " · يحتاج مراجعة" : ""), href: "#/agent/" + a.id }); });
     AW.allCases().forEach((c) => { const s = score(c.id); if (s) out.push({ s: s + 0.1, kind: "حالة", icon: "cases", label: c.id, sub: `${AW.ACTIONS[c.action]} · ${AW.STATUS[c.status]}`, href: "#/case/" + c.id }); });
     D.links.forEach((g) => { const s = score(g.id); if (s) out.push({ s, kind: "مجموعة", icon: "group", label: g.id, sub: `${AW.count(g.files, AW.W.file)} مرتبطة`, href: "#/group/" + g.id }); });
@@ -187,7 +192,7 @@
     if (a === "print") { AW.revealAll(); return window.print(); }
     if (a === "batch-csv") return AW.batchCsv();
     if (a === "batch-new") { AW.batch = null; sessionStorage.removeItem("agentwatch-last-batch"); route(); return; }
-    if (a === "reset") { if (!confirm("إعادة العرض التجريبي إلى بدايته؟ تُمحى القرارات التي اتُّخذت في هذا المتصفح فقط.")) return; AW.store.reset(); sessionStorage.removeItem("agentwatch-last-batch"); location.hash = "#/"; return location.reload(); }
+    if (a === "reset") { if (!confirm(AW.t("إعادة العرض التجريبي إلى بدايته؟ تُمحى القرارات التي اتُّخذت في هذا المتصفح فقط."))) return; AW.store.reset(); sessionStorage.removeItem("agentwatch-last-batch"); location.hash = "#/"; return location.reload(); }
     if (a === "csv") {
       const p = D.plans.find((x) => x.week === +el.dataset.week);
       const lines = [["week_end", "route", "file_id", "agent_id", "outlet_id", "points", "reason", "simulated_outcome"].join(",")]
@@ -287,6 +292,7 @@
     const ui = e.target.closest("[data-ui]");
     if (ui) {
       if (ui.dataset.ui === "theme") return toggleTheme();
+      if (ui.dataset.ui === "lang") return window.AW_I18N.setLang(AW.en ? "ar" : "en");
       if (ui.dataset.ui === "menu") { document.body.classList.add("menu-open"); document.getElementById("veil").classList.add("open"); return; }
     }
     const action = e.target.closest("[data-action]");
