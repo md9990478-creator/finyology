@@ -10,6 +10,7 @@ import argparse
 import functools
 import http.server
 import json
+import os
 import urllib.parse
 import webbrowser
 from pathlib import Path
@@ -51,6 +52,14 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
 
+class Server(http.server.ThreadingHTTPServer):
+    """The default queue of 5 waiting connections is too short: a page asks for over 15 files at once, and on Windows
+    a refused one left the page blank."""
+
+    request_queue_size = 128
+    allow_reuse_address = os.name != "nt"  # on Windows this would let two servers share a port, and show the old one
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=8765)
@@ -59,7 +68,10 @@ def main() -> None:
     if not (WEB / "data" / "data.js").exists():
         raise SystemExit("No data yet: run  python -m src.app.export  first.")
     handler = functools.partial(NoCache, directory=str(WEB))
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+    try:
+        server = Server(("127.0.0.1", args.port), handler)
+    except OSError:
+        raise SystemExit(f"Port {args.port} is already in use. Close the other demo window, or add  --port {args.port + 1}") from None
     url = f"http://127.0.0.1:{args.port}/"
     print(f"Agent Watch demo (synthetic data) at {url}  -  press Ctrl+C to stop")
     if not args.no_browser:

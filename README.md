@@ -51,6 +51,14 @@ The first command copies the clean data to `data/synthetic_messy/` and adds typi
 
 `.\.venv\Scripts\python.exe -m unittest discover tests` checks that messy but harmless writing does not change the flags (it needs the synthetic data and the sample batches).
 
+### Problems the checks were not designed for
+
+```powershell
+.\.venv\Scripts\python.exe -m src.agentwatch.unseen --repeat 10
+```
+
+Plants six problems no check looks for in a copy of the messy data (`data/synthetic_unseen/`, so run `mess` first), and writes what was flagged and reviewed to `reports/tables/unseen/`. It takes a few minutes. It shows what Agent Watch misses: almost all of them.
+
 ## File checks and scores
 
 ```powershell

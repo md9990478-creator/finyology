@@ -13,6 +13,7 @@ venv/
 # committed so anyone can run the demo without regenerating it.
 data/raw/*
 data/synthetic_messy/
+data/synthetic_unseen/
 !data/**/.gitkeep
 
 # Model artifacts (can be large; retrain from code)

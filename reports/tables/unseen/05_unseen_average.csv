@@ -1,0 +1,7 @@
+problem,files,flagged,plan reviewed,ranked,coverage,random,"random review, expected",agents,agents marked
+same_address,30.0,0.0,0.4,0.0,0.3,0.1,1.1,2.0,0.0
+rushed,30.0,0.6,0.7,0.0,0.1,0.6,1.1,2.0,0.0
+invented_ids,30.0,0.0,0.2,0.0,0.1,0.1,1.1,2.0,0.0
+impossible_governorate,30.0,0.0,0.1,0.0,0.0,0.1,1.1,2.0,0.0
+verified_later,30.0,0.0,0.4,0.0,0.3,0.1,1.1,2.0,0.0
+no_consent,30.0,0.0,0.3,0.0,0.2,0.1,1.1,2.0,0.0
