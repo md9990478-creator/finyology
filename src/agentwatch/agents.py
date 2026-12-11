@@ -19,9 +19,11 @@ IGNORED_FOR_RATE = {"fraud_link_old"}  # weak signal: the number may have been r
 # Clause 7-11: the bank must prevent "material or repeated violations". A violation known at submission that
 # happens this many times at one agent raises the agent to the top, however large the agent is.
 REPEATED = 3
-# These count in the rate only. Documents and failed identity checks also go wrong now and then at a sound agent, so
-# a busy one reaches three by volume alone; what matters is a rate above its peers'.
-NOT_REPEATABLE = IGNORED_FOR_RATE | {"document_overdue", "document_late", "identity_not_verified"}
+# These count in the rate only. Documents, failed identity checks, empty fields and typing slips in an ID also go
+# wrong now and then at a sound agent, so a busy one reaches three by volume alone; what matters is a rate above
+# its peers'.
+NOT_REPEATABLE = IGNORED_FOR_RATE | {"document_overdue", "document_late", "identity_not_verified", "details_missing",
+                                     "id_mismatch"}
 SURE_WORSE = 0.95  # how sure we must be that an agent's rate is above its peers' to ask for a review
 
 

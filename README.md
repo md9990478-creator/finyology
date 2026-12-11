@@ -40,6 +40,17 @@ The first command writes the synthetic tables to `data/synthetic/` in about five
 
 The tables follow the [data dictionary](docs/data-dictionary.md), so a bank can fill the [empty templates](docs/data-template/) and run the same code. `data/synthetic/truth/files.csv` records which files hold planted problems; a bank would never have it, and it is used only for testing. After changing `src/agentwatch/schema.py`, run `python -m src.agentwatch.schema` to rewrite the dictionary and templates.
 
+### The same data with everyday mess
+
+```powershell
+.\.venv\Scripts\python.exe -m src.agentwatch.mess
+.\.venv\Scripts\python.exe -m src.agentwatch.evaluate --data data/synthetic_messy --out reports/tables/messy
+```
+
+The first command copies the clean data to `data/synthetic_messy/` and adds typing slips, empty fields, files sent twice, returning customers with a new phone, documents that arrived but were not logged, and dates, digits and phones written in different ways. The rates are assumptions, set at the top of `src/agentwatch/mess.py`. `score`, `audit` and `evaluate` accept it with `--data`. The website still uses the clean data.
+
+`.\.venv\Scripts\python.exe -m unittest discover tests` checks that messy but harmless writing does not change the flags (it needs the synthetic data and the sample batches).
+
 ## File checks and scores
 
 ```powershell

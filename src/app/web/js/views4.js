@@ -73,6 +73,7 @@
       <div class="stack no-print" style="gap:8px"><button class="btn gold" type="button" data-action="batch-csv">${AW.icon("download", 18)} تنزيل تقرير الدفعة</button>
         <button class="btn ghost" type="button" data-action="batch-new">رفع ملف آخر</button></div>
     </section>
+    ${(res.notes || []).length ? `<section class="card"><h3 style="margin:0 0 6px">ملاحظات على قراءة الملف</h3><ul class="small" style="margin:0;padding-right:18px">${res.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>` : ""}
     ${flagged.length ? `<div class="cols">
       <section class="card stack" style="flex:1 1 300px;gap:12px"><h3 style="margin:0">ماذا وجدت الفحوص</h3>
         ${res.byCheck.map((c) => `<div class="bar-row" style="grid-template-columns:1fr 90px 30px"><span>${esc(c.title)}</span>

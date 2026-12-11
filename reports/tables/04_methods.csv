@@ -2,4 +2,4 @@ method,reviews,problems_found,problems per review,share of all problem files fou
 random review,625,34,0.0544,0.0407185628742515,591
 rules only,625,542,0.8672,0.6491017964071857,83
 rules + links,625,560,0.896,0.6706586826347305,65
-Agent Watch plan,625,379,0.6064,0.4538922155688623,246
+Agent Watch plan,625,377,0.6032,0.45149700598802395,248

@@ -24,7 +24,7 @@ from src.agentwatch.data import DOC_DEADLINE, as_of_date, file_frame, load, mask
 from src.agentwatch.egypt import GOVERNORATES
 from src.agentwatch.links import link_groups
 from src.agentwatch.schema import REQUIRED_DOCS
-from src.agentwatch.score import alerts, file_scores
+from src.agentwatch.score import alerts, file_scores, strongest_first
 from src.config import REPORTS_DIR, SEED, SYNTHETIC_DIR
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -46,11 +46,14 @@ TYPE_AR = {"post_office": "مكتب بريد", "payment_outlet": "منفذ مد�
 AREA_AR = {"urban": "حضر", "rural": "ريف"}
 PRODUCT_AR = {"inclusion_account": "حساب الشمول المالي", "wallet": "محفظة إلكترونية", "card_delivery": "تسليم بطاقة",
               "standard_account": "حساب مصرفي", "loan_application": "طلب تمويل"}
+GENDER_AR = {"M": "ذكر", "F": "أنثى"}
+DETAIL_AR = {"national ID": "الرقم القومي", "birth date": "تاريخ الميلاد", "gender": "النوع", "phone": "الهاتف",
+             "family name": "اسم العائلة", "address": "العنوان"}
 DOC_AR = {"national_id_copy": "صورة بطاقة الرقم القومي", "address_proof": "إثبات العنوان", "income_proof": "إثبات الدخل"}
 DAY_AR = {"Sun": "الأحد", "Mon": "الاثنين", "Tue": "الثلاثاء", "Wed": "الأربعاء", "Thu": "الخميس", "Fri": "الجمعة", "Sat": "السبت"}
 ROUTE_AR = {"agent_in_person": "تحقق حضوري لدى الوكيل", "haweya_at_agent": "تحقق رقمي (هوية) لدى الوكيل",
             "referred_from_haweya": "محال من التحقق الرقمي"}
-RESULT_AR = {"verified": "تم التحقق", "failed": "لم يتم التحقق"}
+RESULT_AR = {"": "لم تصل نتيجة", "verified": "تم التحقق", "failed": "لم يتم التحقق"}
 COMPLAINT_AR = {"wrong_fees": "رسوم غير صحيحة", "poor_service": "سوء الخدمة", "account_not_requested": "حساب لم يطلبه العميل",
                 "data_misuse": "إساءة استخدام البيانات"}
 FRAUD_SOURCE_AR = {"internal_investigation": "تحقيق داخلي", "police_request": "طلب من جهة إنفاذ القانون", "customer_report": "بلاغ عميل"}
@@ -112,6 +115,10 @@ def ar_detail(check: str, detail: str) -> str:
     if check == "id_mismatch" and (m := re.match(r"ID says (\S+), (\S); file says (\S+), (\S)", detail)):
         g = {"M": "ذكر", "F": "أنثى", "?": "غير معروف"}
         return f"الرقم القومي يشير إلى ميلاد {m[1]} ({g[m[2]]})، والملف يسجّل {m[3]} ({g[m[4]]})."
+    if check == "id_mismatch" and (m := re.search(r"it has (\d+)", detail)):
+        return f"الرقم القومي في الملف ليس 14 رقمًا، بل {m[1]}."
+    if check == "details_missing":
+        return "ناقص أو غير مقروء: " + "، ".join(DETAIL_AR[d] for d in detail.split(": ")[1].split(", ")) + "."
     if check == "identity_not_verified" and (m := re.match(r"identity check result: (.+); route: (.+)", detail)):
         result = "لم تصل نتيجة التحقق إلى البنك" if m[1] == "missing" else f"نتيجة التحقق من الهوية: {RESULT_AR.get(m[1], m[1])}"
         return f"{result}. طريقة التحقق: {ROUTE_AR.get(m[2], 'غير معروفة')}."
@@ -123,10 +130,10 @@ def ar_detail(check: str, detail: str) -> str:
             elif m := re.match(r"(\w+) received after (\d+) working days", part):
                 parts.append(f"{DOC_AR[m[1]]}: وصلت بعد {count_ar(int(m[2]), WORKDAYS_W)}")
         return "؛ ".join(parts) + f". الحد الأقصى {DOC_DEADLINE} يوم عمل."
-    if check == "shared_phone" and (m := re.match(r"PH-(\d+) is on (\d+) files of (\d+) families at (\d+) agent", detail)):
+    if check == "shared_phone" and (m := re.match(r"(\S+) is on (\d+) files of (\d+) families at (\d+) agent", detail)):
         agents = "وكيل واحد" if m[4] == "1" else count_ar(int(m[4]), AGENTS_W)
         return f"رقم الهاتف المنتهي بـ{m[1][-4:]} على {count_ar(int(m[2]), FILES_W)} لـ{count_ar(int(m[3]), FAMILIES_W)} مختلفة، لدى {agents}."
-    if check == "shared_phone_agents" and (m := re.match(r"PH-(\d+) at (\d+) agents", detail)):
+    if check == "shared_phone_agents" and (m := re.match(r"(\S+) at (\d+) agents", detail)):
         return f"الرقم المنتهي بـ{m[1][-4:]} ظاهر لدى {count_ar(int(m[2]), AGENTS_W)}."
     if check == "duplicate_id" and (m := re.search(r"of (\d+) customers", detail)):
         return f"الرقم القومي نفسه على ملفات {m[1]} عملاء مختلفين."
@@ -172,7 +179,7 @@ def link_graphs(tables: dict[str, pd.DataFrame], files: pd.DataFrame, groups: pd
         edges = []
         for field, label in (("phone", "هاتف"), ("address_id", "عنوان"), ("national_id", "رقم قومي")):
             for value, rows in sub.groupby(field):
-                if len(rows) > 1 and rows["family_name"].nunique() > 1:
+                if value and len(rows) > 1 and rows["family_name"].nunique() > 1:
                     node = f"{field}:{value}"
                     nodes.append({"id": node, "kind": field, "label": f"{label} …{str(value)[-4:]}"})
                     edges += [{"from": i, "to": node} for i in rows.index]
@@ -182,7 +189,7 @@ def link_graphs(tables: dict[str, pd.DataFrame], files: pd.DataFrame, groups: pd
             by_file[r.account_ref]["fraud"] = r.confirmed_at
         outside = fraud[~fraud["account_ref"].isin(ids)]
         for field in ("phone", "national_id", "address_id"):
-            for r in outside[outside[field].isin(sub[field])].itertuples():
+            for r in outside[outside[field].isin(sub[field]) & (outside[field] != "")].itertuples():
                 node = f"fraud:{r.account_ref}"
                 if node not in {n["id"] for n in nodes}:
                     nodes.append({"id": node, "kind": "fraud", "label": f"حساب احتيال {r.account_ref}", "date": r.confirmed_at})
@@ -196,7 +203,7 @@ def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
     as_of = as_of_date(tables)
     files = file_frame(tables)
     files["gov"] = files["governorate"].map(lambda c: GOVERNORATES.get(c, ("other",))[0])
-    files["age"] = ((files["when"] - pd.to_datetime(files["birth_date"])).dt.days // 365.25).astype(int)
+    files["age"] = ((files["when"] - pd.to_datetime(files["birth_date"])).dt.days // 365.25).fillna(0).astype(int)
     found = alerts(tables)
     scores = file_scores(tables, found).set_index("file_id")
     agents = agent_scores(tables, found)
@@ -260,14 +267,14 @@ def build(tables: dict[str, pd.DataFrame]) -> dict[str, object]:
             status = "late" if received and days > DOC_DEADLINE else "ok" if received else (
                 "overdue" if days > DOC_DEADLINE else "waiting")
             doc_rows.append({"type": DOC_AR[d], "received": received, "due": due.strftime("%Y-%m-%d"), "days": days, "status": status})
-        mine = found[found["file_id"] == f.file_id].sort_values("points", ascending=False)
+        mine = strongest_first(found[found["file_id"] == f.file_id])
         rv = review_by_file.loc[f.file_id] if f.file_id in review_by_file.index else None
         grp = groups.loc[groups["file_id"] == f.file_id, "group"]
         file_rows[f.file_id] = {
             "id": f.file_id, "agent": f.agent_id, "outlet": f.outlet_id, "when": f.when.strftime("%Y-%m-%d %H:%M"),
             "day": DAY_AR[f.when.strftime("%a")], "product": PRODUCT_AR[f.product], "customer": f.customer_id,
-            "gender": "ذكر" if f.gender == "M" else "أنثى", "age": int(f.age), "ageBand": age_band(f.age),
-            "nid": mask_id(f.national_id), "phone": "…" + f.phone[-4:], "proxy": f.presented_by == "proxy",
+            "gender": GENDER_AR.get(f.gender, "النوع غير مسجَّل"), "age": int(f.age), "ageBand": age_band(f.age),
+            "nid": mask_id(f.national_id), "phone": "…" + f.phone[-4:] if f.phone else "غير مسجَّل", "proxy": f.presented_by == "proxy",
             "route": ROUTE_AR.get(f.route, f.route), "result": RESULT_AR.get(f.result, f.result),
             "gov": GOV_AR[f.gov], "area": AREA_AR[f.area_type], "mobile": f.is_mobile_unit == "true",
             "hours": f"{'، '.join(DAY_AR[d] for d in f.open_days.split(';'))} · {f.open_time}–{f.close_time}",

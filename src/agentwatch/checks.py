@@ -33,13 +33,15 @@ CHECKS: dict[str, Check] = {c.code: c for c in (
           "قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه", "at submission"),
     Check("id_mismatch", "4-1, 7-3", 3, "National ID digits do not match the birth date or gender in the file",
           "الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين", "at submission"),
+    Check("details_missing", "4-1, 7-3", 2, "Customer details are missing or cannot be read",
+          "بيانات أساسية للعميل ناقصة أو غير مقروءة", "at submission"),
     Check("identity_not_verified", "4-1, 7-3", 3, "The customer's identity was not verified",
           "لم يتم التحقق من هوية العميل", "at submission"),
     Check("document_overdue", "10-11, 7-3", 3, "A required document has not reached the bank after 30 working days",
           "مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل", "later"),
     Check("document_late", "10-11", 1, "A required document reached the bank after more than 30 working days",
           "مستند وصل إلى البنك بعد أكثر من 30 يوم عمل", "later"),
-    Check("shared_phone", "7-3, 7-7", 2, "Customer phone also used by unrelated customers",
+    Check("shared_phone", "7-3, 7-7", 4, "Customer phone also used by unrelated customers",
           "رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية", "at submission"),
     Check("shared_phone_agents", "7-7", 1, "That shared phone appears at more than one agent",
           "رقم الهاتف نفسه ظاهر لدى أكثر من وكيل", "at submission"),
@@ -78,14 +80,29 @@ def contract_checks(files: pd.DataFrame) -> list[pd.DataFrame]:
     return out
 
 
+DETAILS = {"national_id": "national ID", "birth_date": "birth date", "gender": "gender", "phone": "phone",
+           "family_name": "family name", "address_id": "address"}
+
+
+def details_check(files: pd.DataFrame) -> pd.DataFrame:
+    """Details the bank needs to know its customer that are empty, or that cannot be read (clauses 4-1, 7-3)."""
+    empty = pd.DataFrame({label: files[col].eq("") for col, label in DETAILS.items()})
+    detail = pd.Series("missing or unreadable: ", index=files.index) + [", ".join(empty.columns[row]) for row in empty.to_numpy()]
+    return _alerts(files, empty.any(axis=1), "details_missing", detail)
+
+
 def id_check(files: pd.DataFrame) -> pd.DataFrame:
-    """Digits 1-7 give the century and birth date; digit 13 is odd for men and even for women."""
+    """Digits 1-7 give the century and birth date; digit 13 is odd for men and even for women.
+    An empty ID, birth date or gender is left to details_check: there is nothing to compare."""
     nid = files["national_id"]
     century = nid.str[0].map({"2": "19", "3": "20"}).fillna("??")
     id_birth = century + nid.str[1:3] + "-" + nid.str[3:5] + "-" + nid.str[5:7]
     id_gender = pd.to_numeric(nid.str[12], errors="coerce").mod(2).map({1: "M", 0: "F"})
-    ok = (id_birth == files["birth_date"]) & (id_gender == files["gender"])
-    detail = "ID says " + id_birth + ", " + id_gender.fillna("?") + "; file says " + files["birth_date"] + ", " + files["gender"]
+    ok = (nid == "") | (nid.str.fullmatch(r"\d{14}") & ((files["birth_date"] == "") | (id_birth == files["birth_date"]))
+                        & ((files["gender"] == "") | (id_gender == files["gender"])))
+    detail = ("ID says " + id_birth + ", " + id_gender.fillna("?") + "; file says " + files["birth_date"].replace("", "?") + ", "
+              + files["gender"].replace("", "?"))
+    detail = detail.where(nid.str.fullmatch(r"\d{14}"), "the national ID is not 14 digits; it has " + nid.str.len().astype(str))
     return _alerts(files, ~ok, "id_mismatch", detail)
 
 
@@ -120,5 +137,5 @@ def file_checks(tables: dict[str, pd.DataFrame], as_of: pd.Timestamp | None = No
     """All checks on single files. Returns one row per file and failed check."""
     files = file_frame(tables)
     as_of = as_of if as_of is not None else as_of_date(tables)
-    parts = contract_checks(files) + [id_check(files), identity_check(files)] + document_checks(files, tables["documents"], as_of)
+    parts = contract_checks(files) + [id_check(files), details_check(files), identity_check(files)] + document_checks(files, tables["documents"], as_of)
     return pd.concat(parts, ignore_index=True)[ALERT_COLUMNS]

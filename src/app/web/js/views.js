@@ -220,7 +220,7 @@
       <aside class="col-side">
         <div class="card"><h3>العميل</h3><dl class="facts">
           <dt>رقم العميل</dt><dd class="id">${f.customer}</dd><dt>الرقم القومي</dt><dd class="id">${f.nid}</dd>
-          <dt>النوع والعمر</dt><dd>${f.gender} · ${AW.count(f.age, AW.W.year)}</dd><dt>الهاتف</dt><dd class="ltr">${f.phone}</dd>
+          <dt>النوع والعمر</dt><dd>${f.gender} · ${f.age ? AW.count(f.age, AW.W.year) : "العمر غير معروف"}</dd><dt>الهاتف</dt><dd class="ltr">${f.phone}</dd>
           <dt>من قدّم الملف</dt><dd>${f.proxy ? '<span class="tag risk">وكيل بتوكيل</span>' : "صاحب الحساب"}</dd></dl>
           <p class="small muted" style="margin-top:10px">بيانات اصطناعية. لا يُعرض الرقم القومي كاملًا أبدًا.</p></div>
         <div class="card"><h3>التحقق من الهوية</h3><dl class="facts"><dt>الطريقة</dt><dd>${esc(f.route)}</dd><dt>النتيجة</dt><dd>${esc(f.result)}</dd></dl></div>

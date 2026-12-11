@@ -1,7 +1,8 @@
 """Check a dataset against the data template, and the synthetic data against its planted scenarios.
 
 The template checks work on any dataset, including a bank's own. The scenario checks need truth/files.csv,
-which only the synthetic data has.
+which only the synthetic data has. Data with added mess (mess.py) has gaps on purpose: they are noted, not
+failed, and its scenarios are not checked again.
 
 Usage: python -m src.agentwatch.check_data [--data data/synthetic]
 """
@@ -16,6 +17,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.agentwatch import schema
+from src.agentwatch.checks import DETAILS
 from src.agentwatch.data import load
 from src.agentwatch.egypt import WORKING_DAYS
 from src.config import SYNTHETIC_DIR
@@ -38,13 +40,16 @@ def working_days_between(start: pd.Timestamp, end: pd.Timestamp) -> int:
     return n
 
 
-def check_template(t: dict[str, pd.DataFrame], check: Checks) -> None:
+def check_template(t: dict[str, pd.DataFrame], check: Checks, gaps_expected: bool = False) -> None:
+    may_be_empty = {("files", c) for c in DETAILS} | {("verifications", "result")} if gaps_expected else set()
     for table in schema.TABLES:
         df = t[table.name]
         check(f"{table.name}: columns match the template", list(df.columns) == table.names, list(df.columns))
         for col in table.columns:
             values = df[col.name]
-            if not col.optional:
+            if (table.name, col.name) in may_be_empty:
+                print(f"note {table.name}.{col.name}: {(values == '').sum()} empty values")
+            elif not col.optional:
                 check(f"{table.name}.{col.name}: no empty values", (values != "").all() or df.empty, int((values == "").sum()))
             if col.allowed and col.name not in ("allowed_products", "open_days"):
                 bad = sorted(set(values[values != ""]) - set(col.allowed))
@@ -53,7 +58,8 @@ def check_template(t: dict[str, pd.DataFrame], check: Checks) -> None:
     check("file IDs are unique", files["file_id"].is_unique)
     check("every file's outlet exists", files["outlet_id"].isin(outlets["outlet_id"]).all())
     check("every outlet's agent exists", outlets["agent_id"].isin(agents["agent_id"]).all())
-    check("national IDs have 14 digits", files["national_id"].str.fullmatch(r"\d{14}").all())
+    ids = files["national_id"][files["national_id"] != ""] if gaps_expected else files["national_id"]
+    check("national IDs have 14 digits", ids.str.fullmatch(r"\d{14}").all())
     for name in ("verifications", "documents"):
         check(f"every {name} row points to a file", t[name]["file_id"].isin(files["file_id"]).all())
 
@@ -146,8 +152,9 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=SYNTHETIC_DIR)
     args = parser.parse_args()
     tables, check = load(args.data), Checks()
-    check_template(tables, check)
-    if "truth" in tables:
+    messy = "truth" in tables and "mess" in tables["truth"]
+    check_template(tables, check, gaps_expected=messy)
+    if "truth" in tables and not messy:
         check_scenarios(tables, check)
     print("ALL CHECKS PASSED" if not check.failed else f"{check.failed} CHECK(S) FAILED")
     sys.exit(1 if check.failed else 0)
