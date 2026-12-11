@@ -1,0 +1,781 @@
+file_id,check,detail,points,clause,title,title_ar
+F-000452,outside_hours,"Wed 22:37; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-000453,outside_hours,"Wed 22:39; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-000454,outside_hours,"Wed 23:06; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-000455,outside_hours,"Wed 23:44; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-000456,outside_hours,"Thu 00:38; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-000457,outside_hours,"Thu 00:40; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001013,outside_hours,"Tue 22:52; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001014,outside_hours,"Tue 23:00; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001015,outside_hours,"Tue 23:49; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001016,outside_hours,"Wed 00:03; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001017,outside_hours,"Wed 00:24; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001018,outside_hours,"Wed 00:43; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001119,outside_hours,"Wed 22:30; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001121,outside_hours,"Wed 23:06; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001122,outside_hours,"Wed 23:58; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001123,outside_hours,"Thu 00:08; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-001124,outside_hours,"Thu 00:14; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-004984,outside_hours,"Tue 23:04; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-004985,outside_hours,"Tue 23:59; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-004986,outside_hours,"Wed 00:02; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-004987,outside_hours,"Wed 00:33; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-004988,outside_hours,"Wed 00:36; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-007235,outside_hours,"Sat 22:23; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-007238,outside_hours,"Sat 22:59; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-007239,outside_hours,"Sat 23:00; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-007240,outside_hours,"Sat 23:33; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-007241,outside_hours,"Sat 23:36; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-007242,outside_hours,"Sun 00:07; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-007243,outside_hours,"Sun 00:13; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-007244,outside_hours,"Sun 00:13; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010049,outside_hours,"Mon 22:18; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010050,outside_hours,"Mon 23:05; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010051,outside_hours,"Mon 23:47; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010052,outside_hours,"Mon 23:59; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010169,outside_hours,"Tue 22:23; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010170,outside_hours,"Tue 22:34; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010172,outside_hours,"Tue 23:20; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010173,outside_hours,"Tue 23:50; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010174,outside_hours,"Tue 23:52; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-010175,outside_hours,"Wed 00:38; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011277,outside_hours,"Sun 23:09; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011278,outside_hours,"Sun 23:44; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011279,outside_hours,"Mon 00:03; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011280,outside_hours,"Mon 00:22; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011816,outside_hours,"Sat 22:29; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011817,outside_hours,"Sat 22:37; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011819,outside_hours,"Sat 23:16; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011820,outside_hours,"Sat 23:19; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011821,outside_hours,"Sat 23:53; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-011822,outside_hours,"Sat 23:54; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-013735,outside_hours,"Thu 22:34; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-013736,outside_hours,"Thu 23:08; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-013737,outside_hours,"Fri 00:01; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-013738,outside_hours,"Fri 00:03; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-013739,outside_hours,"Fri 00:05; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-013740,outside_hours,"Fri 00:31; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-013741,outside_hours,"Fri 00:41; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015247,outside_hours,"Sun 22:31; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015248,outside_hours,"Sun 22:43; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015249,outside_hours,"Sun 22:53; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015250,outside_hours,"Sun 23:30; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015251,outside_hours,"Mon 00:41; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015872,outside_hours,"Sun 22:18; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015873,outside_hours,"Sun 23:00; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015874,outside_hours,"Sun 23:08; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-015875,outside_hours,"Sun 23:49; contract Sun, Mon, Tue, Wed, Thu, Sat 10:00-22:00",3,10-16,Submitted outside the contract's days or hours,قُدِّم الملف خارج أيام أو ساعات العمل المحددة في العقد
+F-000118,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-000443,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-000488,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-000809,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-001868,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-002622,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-003337,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-004409,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-007109,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-008410,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-009052,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-009554,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-010974,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-014598,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-015417,product_not_allowed,"loan_application; allowed: inclusion_account, wallet, card_delivery",3,7-4,A product this agent is not allowed to handle,خدمة غير مصرَّح للوكيل بتقديمها
+F-001706,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-001904,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-002965,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-003456,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-009864,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-010474,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-014621,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-014670,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-016609,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-016723,proxy,presented by a proxy,4,"6-2-4, 10-20","Presented by a proxy, not the account holder",قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه
+F-000243,id_mismatch,"ID says 2003-03-02, M; file says 2018-03-02, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-001952,id_mismatch,"ID says 1992-01-20, F; file says 2001-01-20, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-003791,id_mismatch,"ID says 1995-01-13, F; file says 1991-01-13, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-005182,id_mismatch,"ID says 1992-08-13, M; file says 1992-08-13, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-006380,id_mismatch,"ID says 1992-01-10, F; file says 2002-01-10, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-007025,id_mismatch,"ID says 1996-01-09, M; file says 2002-01-09, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-007879,id_mismatch,"ID says 1988-01-01, F; file says 1988-01-01, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-008124,id_mismatch,"ID says 2002-01-20, M; file says 2002-01-20, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-009501,id_mismatch,"ID says 1996-09-24, F; file says 1996-09-24, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-009701,id_mismatch,"ID says 2000-11-14, F; file says 1996-11-14, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-011036,id_mismatch,"ID says 1963-03-22, F; file says 1963-03-22, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-011272,id_mismatch,"ID says 1993-02-07, F; file says 2005-02-07, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-011968,id_mismatch,"ID says 1962-08-16, F; file says 1956-08-16, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-012385,id_mismatch,"ID says 1963-08-11, F; file says 1963-08-11, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-013033,id_mismatch,"ID says 1996-04-04, M; file says 1996-04-04, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-013409,id_mismatch,"ID says 2002-02-16, M; file says 2002-02-16, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-014537,id_mismatch,"ID says 1990-05-13, M; file says 1990-05-13, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-014538,id_mismatch,"ID says 1988-06-23, M; file says 1992-06-23, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-014545,id_mismatch,"ID says 1992-10-24, M; file says 2002-10-24, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-015231,id_mismatch,"ID says 1995-01-06, M; file says 1995-01-06, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-015836,id_mismatch,"ID says 1999-11-11, M; file says 2003-11-11, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-016071,id_mismatch,"ID says 1995-11-18, M; file says 1995-11-18, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-016123,id_mismatch,"ID says 1992-12-04, F; file says 1982-12-04, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-016213,id_mismatch,"ID says 1993-11-03, F; file says 1993-11-03, M",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-016514,id_mismatch,"ID says 1961-12-20, M; file says 1961-12-20, F",3,"4-1, 7-3",National ID digits do not match the birth date or gender in the file,الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين
+F-000034,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-000409,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-000501,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-000520,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-000556,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-000634,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-000856,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-000866,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001008,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001156,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001293,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001417,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001446,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001562,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001631,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001819,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001947,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-001990,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002000,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002320,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002321,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002400,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002417,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002442,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002494,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002648,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002654,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002718,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-002910,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003083,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003099,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003320,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003362,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003510,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003635,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003646,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003677,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-003922,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-004064,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-004123,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-004315,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-004441,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-004558,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-004637,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005080,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005087,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005106,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005270,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005508,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005522,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005552,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005726,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005976,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-005985,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006051,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006236,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006304,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006314,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006327,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006636,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006699,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006735,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006749,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006804,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-006940,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-007186,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-007358,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-007478,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-007484,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-007489,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-007493,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-007548,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-007824,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008034,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008138,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008321,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008427,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008453,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008480,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008544,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008569,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008710,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008812,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008838,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008921,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-008973,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009132,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009159,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009410,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009437,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009551,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009591,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009674,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009806,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-009874,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010078,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010254,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010302,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010361,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010391,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010617,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010703,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010724,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010823,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010827,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010931,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010933,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-010998,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011116,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011118,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011178,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011241,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011367,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011432,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011472,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011646,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011665,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-011885,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-012011,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-012072,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-012101,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-012275,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-012371,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-012460,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-012487,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-012580,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013131,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013147,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013157,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013239,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013305,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013387,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013405,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013493,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013557,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013598,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013655,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013838,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-013931,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014051,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014329,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014343,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014477,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014561,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014574,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014733,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014847,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014865,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-014879,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015072,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015080,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015178,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015192,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015247,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015432,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015450,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015561,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015687,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015787,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-015833,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-016043,identity_not_verified,identity check result: failed; route: haweya_at_agent,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-016247,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-016348,identity_not_verified,identity check result: failed; route: referred_from_haweya,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-016662,identity_not_verified,identity check result: failed; route: agent_in_person,3,"4-1, 7-3",The customer's identity was not verified,لم يتم التحقق من هوية العميل
+F-000027,document_overdue,national_id_copy not received after 128 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000330,document_overdue,national_id_copy not received after 126 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000343,document_overdue,national_id_copy not received after 126 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000355,document_overdue,national_id_copy not received after 125 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000357,document_overdue,national_id_copy not received after 125 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000449,document_overdue,national_id_copy not received after 125 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000499,document_overdue,national_id_copy not received after 124 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000500,document_overdue,income_proof not received after 124 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000651,document_overdue,national_id_copy not received after 124 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000680,document_overdue,national_id_copy not received after 123 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000681,document_overdue,national_id_copy not received after 123 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000846,document_overdue,national_id_copy not received after 122 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000900,document_overdue,address_proof not received after 121 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000912,document_overdue,national_id_copy not received after 121 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000965,document_overdue,national_id_copy not received after 121 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-001187,document_overdue,national_id_copy not received after 119 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-001273,document_overdue,national_id_copy not received after 119 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-001436,document_overdue,national_id_copy not received after 118 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-001484,document_overdue,national_id_copy not received after 117 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-001495,document_overdue,national_id_copy not received after 117 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-001573,document_overdue,national_id_copy not received after 116 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-001806,document_overdue,national_id_copy not received after 114 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002096,document_overdue,national_id_copy not received after 112 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002287,document_overdue,national_id_copy not received after 111 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002308,document_overdue,national_id_copy not received after 111 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002345,document_overdue,national_id_copy not received after 110 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002346,document_overdue,national_id_copy not received after 110 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002383,document_overdue,national_id_copy not received after 110 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002494,document_overdue,national_id_copy not received after 109 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002683,document_overdue,national_id_copy not received after 108 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002685,document_overdue,income_proof not received after 108 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-002710,document_overdue,national_id_copy not received after 108 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-003138,document_overdue,national_id_copy not received after 104 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-003177,document_overdue,national_id_copy not received after 104 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-003340,document_overdue,national_id_copy not received after 103 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-003440,document_overdue,national_id_copy not received after 102 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-003460,document_overdue,national_id_copy not received after 102 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-003501,document_overdue,national_id_copy not received after 102 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-003661,document_overdue,national_id_copy not received after 100 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-003888,document_overdue,national_id_copy not received after 99 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004031,document_overdue,national_id_copy not received after 98 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004112,document_overdue,national_id_copy not received after 97 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004131,document_overdue,income_proof not received after 97 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004146,document_overdue,national_id_copy not received after 97 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004160,document_overdue,national_id_copy not received after 97 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004195,document_overdue,national_id_copy not received after 97 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004210,document_overdue,national_id_copy not received after 96 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004221,document_overdue,national_id_copy not received after 96 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004355,document_overdue,national_id_copy not received after 95 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004381,document_overdue,income_proof not received after 95 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004391,document_overdue,national_id_copy not received after 95 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004476,document_overdue,national_id_copy not received after 94 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004551,document_overdue,national_id_copy not received after 94 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004651,document_overdue,national_id_copy not received after 93 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004682,document_overdue,national_id_copy not received after 93 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004730,document_overdue,national_id_copy not received after 93 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004814,document_overdue,national_id_copy not received after 92 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004846,document_overdue,national_id_copy not received after 92 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004874,document_overdue,national_id_copy not received after 92 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-004934,document_overdue,national_id_copy not received after 91 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005067,document_overdue,national_id_copy not received after 90 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005144,document_overdue,national_id_copy not received after 89 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005181,document_overdue,national_id_copy not received after 89 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005242,document_overdue,national_id_copy not received after 89 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005401,document_overdue,national_id_copy not received after 88 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005582,document_overdue,national_id_copy not received after 86 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005645,document_overdue,national_id_copy not received after 85 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005682,document_overdue,national_id_copy not received after 85 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005695,document_overdue,address_proof not received after 85 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005785,document_overdue,national_id_copy not received after 84 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005912,document_overdue,national_id_copy not received after 84 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005930,document_overdue,national_id_copy not received after 84 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-005932,document_overdue,national_id_copy not received after 84 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006046,document_overdue,national_id_copy not received after 83 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006049,document_overdue,national_id_copy not received after 83 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006106,document_overdue,national_id_copy not received after 82 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006156,document_overdue,national_id_copy not received after 82 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006175,document_overdue,national_id_copy not received after 82 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006282,document_overdue,national_id_copy not received after 81 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006317,document_overdue,national_id_copy not received after 80 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006381,document_overdue,national_id_copy not received after 80 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006416,document_overdue,national_id_copy not received after 79 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006468,document_overdue,address_proof not received after 79 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006503,document_overdue,national_id_copy not received after 79 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006592,document_overdue,national_id_copy not received after 79 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006601,document_overdue,national_id_copy not received after 79 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-006999,document_overdue,national_id_copy not received after 75 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007212,document_overdue,national_id_copy not received after 74 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007215,document_overdue,national_id_copy not received after 74 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007265,document_overdue,national_id_copy not received after 73 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007411,document_overdue,national_id_copy not received after 72 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007498,document_overdue,national_id_copy not received after 71 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007617,document_overdue,national_id_copy not received after 70 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007745,document_overdue,national_id_copy not received after 69 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007760,document_overdue,national_id_copy not received after 69 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007914,document_overdue,national_id_copy not received after 68 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007932,document_overdue,national_id_copy not received after 68 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-007988,document_overdue,national_id_copy not received after 68 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008054,document_overdue,national_id_copy not received after 67 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008224,document_overdue,national_id_copy not received after 66 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008261,document_overdue,national_id_copy not received after 65 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008322,document_overdue,national_id_copy not received after 65 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008334,document_overdue,national_id_copy not received after 65 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008379,document_overdue,national_id_copy not received after 64 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008384,document_overdue,national_id_copy not received after 64 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008389,document_overdue,national_id_copy not received after 64 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008434,document_overdue,national_id_copy not received after 64 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008518,document_overdue,national_id_copy not received after 64 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008699,document_overdue,national_id_copy not received after 62 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008810,document_overdue,national_id_copy not received after 61 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-008812,document_overdue,national_id_copy not received after 61 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009078,document_overdue,national_id_copy not received after 59 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009113,document_overdue,national_id_copy not received after 59 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009120,document_overdue,national_id_copy not received after 59 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009177,document_overdue,national_id_copy not received after 58 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009188,document_overdue,national_id_copy not received after 58 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009331,document_overdue,national_id_copy not received after 57 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009347,document_overdue,national_id_copy not received after 57 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009422,document_overdue,national_id_copy not received after 56 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009428,document_overdue,national_id_copy not received after 56 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009459,document_overdue,national_id_copy not received after 56 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009463,document_overdue,national_id_copy not received after 56 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009506,document_overdue,address_proof not received after 55 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009637,document_overdue,national_id_copy not received after 54 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009657,document_overdue,address_proof not received after 54 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009812,document_overdue,national_id_copy not received after 54 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009857,document_overdue,national_id_copy not received after 53 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-009968,document_overdue,national_id_copy not received after 52 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010006,document_overdue,address_proof not received after 52 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010013,document_overdue,national_id_copy not received after 52 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010075,document_overdue,national_id_copy not received after 51 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010095,document_overdue,national_id_copy not received after 51 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010129,document_overdue,national_id_copy not received after 51 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010156,document_overdue,national_id_copy not received after 51 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010233,document_overdue,national_id_copy not received after 50 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010264,document_overdue,income_proof not received after 50 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010267,document_overdue,national_id_copy not received after 50 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010329,document_overdue,national_id_copy not received after 49 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010334,document_overdue,national_id_copy not received after 49 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010339,document_overdue,national_id_copy not received after 49 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010349,document_overdue,national_id_copy not received after 49 working days; address_proof not received after 49 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010383,document_overdue,national_id_copy not received after 49 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010477,document_overdue,address_proof not received after 48 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010488,document_overdue,national_id_copy not received after 48 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010499,document_overdue,national_id_copy not received after 48 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010511,document_overdue,national_id_copy not received after 48 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010552,document_overdue,national_id_copy not received after 48 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010615,document_overdue,national_id_copy not received after 47 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010622,document_overdue,national_id_copy not received after 47 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010631,document_overdue,national_id_copy not received after 47 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010874,document_overdue,national_id_copy not received after 45 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-010979,document_overdue,national_id_copy not received after 44 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011183,document_overdue,national_id_copy not received after 43 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011222,document_overdue,national_id_copy not received after 43 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011313,document_overdue,national_id_copy not received after 42 working days; income_proof not received after 42 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011336,document_overdue,national_id_copy not received after 42 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011395,document_overdue,national_id_copy not received after 41 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011450,document_overdue,national_id_copy not received after 41 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011517,document_overdue,national_id_copy not received after 40 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011519,document_overdue,national_id_copy not received after 40 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011560,document_overdue,national_id_copy not received after 40 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011709,document_overdue,national_id_copy not received after 39 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011715,document_overdue,national_id_copy not received after 39 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011737,document_overdue,national_id_copy not received after 39 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011791,document_overdue,national_id_copy not received after 39 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011835,document_overdue,national_id_copy not received after 38 working days; address_proof not received after 38 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011841,document_overdue,address_proof not received after 38 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011914,document_overdue,national_id_copy not received after 38 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-011925,document_overdue,national_id_copy not received after 37 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012018,document_overdue,national_id_copy not received after 37 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012042,document_overdue,national_id_copy not received after 36 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012112,document_overdue,national_id_copy not received after 36 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012114,document_overdue,national_id_copy not received after 36 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012136,document_overdue,national_id_copy not received after 36 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012141,document_overdue,national_id_copy not received after 36 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012150,document_overdue,national_id_copy not received after 35 working days; income_proof not received after 35 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012159,document_overdue,address_proof not received after 35 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012167,document_overdue,national_id_copy not received after 35 working days; address_proof not received after 35 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012188,document_overdue,national_id_copy not received after 35 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012197,document_overdue,national_id_copy not received after 35 working days; income_proof not received after 35 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012225,document_overdue,national_id_copy not received after 35 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012266,document_overdue,national_id_copy not received after 34 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012288,document_overdue,national_id_copy not received after 34 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012455,document_overdue,national_id_copy not received after 33 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012476,document_overdue,address_proof not received after 33 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012497,document_overdue,national_id_copy not received after 33 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012534,document_overdue,national_id_copy not received after 33 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012543,document_overdue,national_id_copy not received after 33 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012545,document_overdue,national_id_copy not received after 33 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012581,document_overdue,national_id_copy not received after 32 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012602,document_overdue,national_id_copy not received after 32 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012640,document_overdue,national_id_copy not received after 32 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012662,document_overdue,national_id_copy not received after 32 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012685,document_overdue,national_id_copy not received after 32 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012724,document_overdue,national_id_copy not received after 31 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012752,document_overdue,national_id_copy not received after 31 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012776,document_overdue,national_id_copy not received after 31 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-012779,document_overdue,national_id_copy not received after 31 working days,3,"10-11, 7-3",A required document has not reached the bank after 30 working days,مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل
+F-000011,document_late,national_id_copy received after 57 working days; address_proof received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000019,document_late,national_id_copy received after 51 working days; income_proof received after 35 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000064,document_late,national_id_copy received after 36 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000082,document_late,national_id_copy received after 45 working days; income_proof received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000092,document_late,national_id_copy received after 43 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000110,document_late,national_id_copy received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000130,document_late,national_id_copy received after 43 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000167,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000234,document_late,national_id_copy received after 55 working days; address_proof received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000251,document_late,national_id_copy received after 47 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000272,document_late,national_id_copy received after 47 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000655,document_late,national_id_copy received after 58 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000803,document_late,national_id_copy received after 42 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000828,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000852,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000917,document_late,national_id_copy received after 60 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000936,document_late,national_id_copy received after 47 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000946,document_late,national_id_copy received after 45 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001063,document_late,national_id_copy received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001069,document_late,national_id_copy received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001079,document_late,national_id_copy received after 56 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001201,document_late,national_id_copy received after 40 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001235,document_late,national_id_copy received after 37 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001272,document_late,national_id_copy received after 51 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001289,document_late,national_id_copy received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001305,document_late,national_id_copy received after 41 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001371,document_late,national_id_copy received after 37 working days; income_proof received after 58 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001537,document_late,national_id_copy received after 60 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001615,document_late,national_id_copy received after 41 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001727,document_late,national_id_copy received after 35 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001748,document_late,national_id_copy received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-001785,document_late,national_id_copy received after 31 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002059,document_late,national_id_copy received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002064,document_late,national_id_copy received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002078,document_late,national_id_copy received after 40 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002099,document_late,national_id_copy received after 60 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002114,document_late,national_id_copy received after 57 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002240,document_late,national_id_copy received after 56 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002254,document_late,national_id_copy received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002279,document_late,national_id_copy received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002316,document_late,national_id_copy received after 55 working days; address_proof received after 37 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002360,document_late,national_id_copy received after 47 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002461,document_late,national_id_copy received after 43 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002542,document_late,national_id_copy received after 37 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002633,document_late,national_id_copy received after 60 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002651,document_late,national_id_copy received after 48 working days; address_proof received after 56 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002766,document_late,national_id_copy received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002827,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002864,document_late,national_id_copy received after 40 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002866,document_late,national_id_copy received after 45 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002870,document_late,national_id_copy received after 56 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002892,document_late,national_id_copy received after 47 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002935,document_late,national_id_copy received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-002963,document_late,national_id_copy received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003002,document_late,national_id_copy received after 39 working days; income_proof received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003136,document_late,national_id_copy received after 56 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003175,document_late,national_id_copy received after 52 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003237,document_late,national_id_copy received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003253,document_late,national_id_copy received after 57 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003411,document_late,national_id_copy received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003549,document_late,national_id_copy received after 34 working days; address_proof received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003583,document_late,national_id_copy received after 45 working days; address_proof received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003632,document_late,national_id_copy received after 48 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003644,document_late,national_id_copy received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003711,document_late,national_id_copy received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003838,document_late,national_id_copy received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-003973,document_late,national_id_copy received after 41 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004030,document_late,national_id_copy received after 45 working days; address_proof received after 52 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004108,document_late,national_id_copy received after 53 working days; address_proof received after 43 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004207,document_late,national_id_copy received after 38 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004238,document_late,national_id_copy received after 32 working days; address_proof received after 45 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004310,document_late,national_id_copy received after 37 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004351,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004352,document_late,national_id_copy received after 44 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004386,document_late,national_id_copy received after 48 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004455,document_late,national_id_copy received after 44 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004549,document_late,national_id_copy received after 52 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004610,document_late,national_id_copy received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004637,document_late,national_id_copy received after 42 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004757,document_late,national_id_copy received after 43 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004782,document_late,national_id_copy received after 35 working days; address_proof received after 36 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004790,document_late,national_id_copy received after 54 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004798,document_late,national_id_copy received after 58 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004805,document_late,national_id_copy received after 45 working days; income_proof received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004815,document_late,national_id_copy received after 36 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004831,document_late,national_id_copy received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004863,document_late,national_id_copy received after 42 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-004884,document_late,national_id_copy received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005012,document_late,national_id_copy received after 44 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005043,document_late,national_id_copy received after 40 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005070,document_late,national_id_copy received after 47 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005097,document_late,national_id_copy received after 43 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005178,document_late,national_id_copy received after 48 working days; income_proof received after 45 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005276,document_late,national_id_copy received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005278,document_late,national_id_copy received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005355,document_late,national_id_copy received after 52 working days; address_proof received after 51 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005423,document_late,national_id_copy received after 58 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005477,document_late,national_id_copy received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005481,document_late,national_id_copy received after 35 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005513,document_late,national_id_copy received after 54 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005571,document_late,national_id_copy received after 52 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005583,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005638,document_late,national_id_copy received after 41 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005641,document_late,national_id_copy received after 41 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005672,document_late,national_id_copy received after 55 working days; address_proof received after 54 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005698,document_late,national_id_copy received after 32 working days; income_proof received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005798,document_late,national_id_copy received after 46 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005807,document_late,national_id_copy received after 48 working days; address_proof received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005822,document_late,national_id_copy received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005889,document_late,national_id_copy received after 51 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005945,document_late,national_id_copy received after 54 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005966,document_late,national_id_copy received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-005989,document_late,national_id_copy received after 58 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006076,document_late,national_id_copy received after 59 working days; address_proof received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006163,document_late,national_id_copy received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006182,document_late,national_id_copy received after 31 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006217,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006244,document_late,national_id_copy received after 46 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006261,document_late,national_id_copy received after 37 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006379,document_late,national_id_copy received after 38 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006490,document_late,national_id_copy received after 40 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006556,document_late,national_id_copy received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006623,document_late,national_id_copy received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006817,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006820,document_late,national_id_copy received after 56 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006821,document_late,national_id_copy received after 44 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006844,document_late,national_id_copy received after 60 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006928,document_late,national_id_copy received after 51 working days; address_proof received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-006940,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007211,document_late,national_id_copy received after 36 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007217,document_late,national_id_copy received after 58 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007222,document_late,national_id_copy received after 51 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007282,document_late,national_id_copy received after 45 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007470,document_late,national_id_copy received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007489,document_late,national_id_copy received after 42 working days; income_proof received after 36 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007558,document_late,national_id_copy received after 53 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007580,document_late,national_id_copy received after 58 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007631,document_late,national_id_copy received after 48 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007683,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007713,document_late,national_id_copy received after 36 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007766,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007782,document_late,national_id_copy received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007849,document_late,national_id_copy received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007884,document_late,national_id_copy received after 47 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007891,document_late,national_id_copy received after 36 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007941,document_late,national_id_copy received after 40 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-007956,document_late,national_id_copy received after 44 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008040,document_late,national_id_copy received after 46 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008044,document_late,national_id_copy received after 41 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008146,document_late,national_id_copy received after 60 working days; address_proof received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008190,document_late,national_id_copy received after 49 working days; address_proof received after 54 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008387,document_late,national_id_copy received after 46 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008436,document_late,national_id_copy received after 40 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008440,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008563,document_late,national_id_copy received after 47 working days; income_proof received after 44 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008587,document_late,national_id_copy received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008630,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008775,document_late,national_id_copy received after 31 working days; income_proof received after 42 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008803,document_late,national_id_copy received after 41 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008876,document_late,national_id_copy received after 45 working days; address_proof received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008885,document_late,national_id_copy received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008945,document_late,national_id_copy received after 59 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-008955,document_late,national_id_copy received after 55 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009082,document_late,national_id_copy received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009089,document_late,national_id_copy received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009106,document_late,national_id_copy received after 50 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009165,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009260,document_late,national_id_copy received after 38 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009303,document_late,national_id_copy received after 44 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009445,document_late,national_id_copy received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009454,document_late,national_id_copy received after 54 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009466,document_late,national_id_copy received after 35 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009506,document_late,national_id_copy received after 37 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009574,document_late,national_id_copy received after 35 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009657,document_late,national_id_copy received after 45 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009700,document_late,national_id_copy received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009735,document_late,national_id_copy received after 47 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009776,document_late,national_id_copy received after 51 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009891,document_late,national_id_copy received after 34 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-009957,document_late,national_id_copy received after 34 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010006,document_late,national_id_copy received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010056,document_late,national_id_copy received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010121,document_late,national_id_copy received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010271,document_late,national_id_copy received after 41 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010292,document_late,national_id_copy received after 40 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010340,document_late,national_id_copy received after 31 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010343,document_late,national_id_copy received after 49 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010369,document_late,national_id_copy received after 45 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010485,document_late,national_id_copy received after 39 working days; address_proof received after 33 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010600,document_late,national_id_copy received after 46 working days; income_proof received after 44 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010622,document_late,income_proof received after 31 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010728,document_late,national_id_copy received after 45 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-010998,document_late,national_id_copy received after 39 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-011283,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-011290,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-011841,document_late,national_id_copy received after 31 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-012476,document_late,national_id_copy received after 32 working days,1,10-11,A required document reached the bank after more than 30 working days,مستند وصل إلى البنك بعد أكثر من 30 يوم عمل
+F-000657,shared_phone,PH-0016845 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-000845,shared_phone,PH-0016845 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-000978,shared_phone,PH-0016845 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-001150,shared_phone,PH-0016845 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-001196,shared_phone,PH-0016845 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-001324,shared_phone,PH-0016825 is on 5 files of 5 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-001396,shared_phone,PH-0016825 is on 5 files of 5 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-001701,shared_phone,PH-0016845 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-001745,shared_phone,PH-0016825 is on 5 files of 5 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-002412,shared_phone,PH-0016831 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-002574,shared_phone,PH-0016825 is on 5 files of 5 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-002650,shared_phone,PH-0016831 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-002728,shared_phone,PH-0016825 is on 5 files of 5 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-003125,shared_phone,PH-0016831 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-003398,shared_phone,PH-0016831 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-004062,shared_phone,PH-0016831 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-004152,shared_phone,PH-0016831 is on 6 files of 6 families at 1 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-004492,shared_phone,PH-0016852 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-005046,shared_phone,PH-0016853 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-005649,shared_phone,PH-0016852 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-006467,shared_phone,PH-0016853 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-006990,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-007201,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-007289,shared_phone,PH-0016852 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-007539,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-007705,shared_phone,PH-0016853 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-007815,shared_phone,PH-0016820 is on 6 files of 6 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-008113,shared_phone,PH-0016852 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-008174,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-008454,shared_phone,PH-0016820 is on 6 files of 6 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-008462,shared_phone,PH-0016820 is on 6 files of 6 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-008465,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-008640,shared_phone,PH-0016853 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-008795,shared_phone,PH-0016820 is on 6 files of 6 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-008907,shared_phone,PH-0016838 is on 8 files of 8 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-009661,shared_phone,PH-0016852 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-009963,shared_phone,PH-0016838 is on 8 files of 8 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-010116,shared_phone,PH-0016838 is on 8 files of 8 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-010201,shared_phone,PH-0016838 is on 8 files of 8 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-010321,shared_phone,PH-0016853 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-010375,shared_phone,PH-0016838 is on 8 files of 8 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-010734,shared_phone,PH-0016838 is on 8 files of 8 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-010741,shared_phone,PH-0016852 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-011337,shared_phone,PH-0016853 is on 6 files of 6 families at 2 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-013852,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-013955,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-014476,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-015284,shared_phone,PH-0016814 is on 9 files of 9 families at 5 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-015363,shared_phone,PH-0016820 is on 6 files of 6 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-015715,shared_phone,PH-0016820 is on 6 files of 6 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-015985,shared_phone,PH-0016838 is on 8 files of 8 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-016800,shared_phone,PH-0016838 is on 8 files of 8 families at 3 agent(s),4,"7-3, 7-7",Customer phone also used by unrelated customers,رقم هاتف العميل مستخدم لعملاء لا تربطهم صلة عائلية
+F-004492,shared_phone_agents,PH-0016852 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-005046,shared_phone_agents,PH-0016853 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-005649,shared_phone_agents,PH-0016852 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-006467,shared_phone_agents,PH-0016853 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-006990,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-007201,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-007289,shared_phone_agents,PH-0016852 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-007539,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-007705,shared_phone_agents,PH-0016853 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-007815,shared_phone_agents,PH-0016820 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-008113,shared_phone_agents,PH-0016852 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-008174,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-008454,shared_phone_agents,PH-0016820 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-008462,shared_phone_agents,PH-0016820 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-008465,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-008640,shared_phone_agents,PH-0016853 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-008795,shared_phone_agents,PH-0016820 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-008907,shared_phone_agents,PH-0016838 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-009661,shared_phone_agents,PH-0016852 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-009963,shared_phone_agents,PH-0016838 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-010116,shared_phone_agents,PH-0016838 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-010201,shared_phone_agents,PH-0016838 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-010321,shared_phone_agents,PH-0016853 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-010375,shared_phone_agents,PH-0016838 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-010734,shared_phone_agents,PH-0016838 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-010741,shared_phone_agents,PH-0016852 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-011337,shared_phone_agents,PH-0016853 at 2 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-013852,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-013955,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-014476,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-015284,shared_phone_agents,PH-0016814 at 5 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-015363,shared_phone_agents,PH-0016820 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-015715,shared_phone_agents,PH-0016820 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-015985,shared_phone_agents,PH-0016838 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-016800,shared_phone_agents,PH-0016838 at 3 agents,1,7-7,That shared phone appears at more than one agent,رقم الهاتف نفسه ظاهر لدى أكثر من وكيل
+F-013955,fraud_link_recent,"phone matches account F-008465, confirmed as fraud 0 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-014476,fraud_link_recent,"phone matches account F-008465, confirmed as fraud 5 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-009661,fraud_link_recent,"phone matches account F-004492, confirmed as fraud 6 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-015985,fraud_link_recent,"phone matches account F-010734, confirmed as fraud 12 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-015284,fraud_link_recent,"phone matches account F-008465, confirmed as fraud 14 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-010321,fraud_link_recent,"phone matches account F-006467, confirmed as fraud 14 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-010741,fraud_link_recent,"phone matches account F-004492, confirmed as fraud 18 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-015363,fraud_link_recent,"phone matches account F-008454, confirmed as fraud 18 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-016800,fraud_link_recent,"phone matches account F-010734, confirmed as fraud 20 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-015715,fraud_link_recent,"phone matches account F-008454, confirmed as fraud 22 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-011337,fraud_link_recent,"phone matches account F-006467, confirmed as fraud 25 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-013852,fraud_link_recent,"phone matches account F-008174, confirmed as fraud 31 days earlier",4,7-7,"Phone, ID or address of an account confirmed as fraud in the last 180 days",مرتبط بحساب ثبت احتياله خلال آخر 180 يومًا
+F-010300,fraud_link_old,"phone matches account BR-2026-0004, confirmed as fraud 311 days earlier",1,7-7,"Phone, ID or address of an account confirmed as fraud over 180 days earlier; the number may have been reassigned",مرتبط بحساب ثبت احتياله قبل أكثر من 180 يومًا، وقد يكون الرقم أُعيد تخصيصه
+F-011689,fraud_link_old,"phone matches account BR-2026-0006, confirmed as fraud 324 days earlier",1,7-7,"Phone, ID or address of an account confirmed as fraud over 180 days earlier; the number may have been reassigned",مرتبط بحساب ثبت احتياله قبل أكثر من 180 يومًا، وقد يكون الرقم أُعيد تخصيصه
+F-008310,fraud_link_old,"phone matches account BR-2026-0005, confirmed as fraud 330 days earlier",1,7-7,"Phone, ID or address of an account confirmed as fraud over 180 days earlier; the number may have been reassigned",مرتبط بحساب ثبت احتياله قبل أكثر من 180 يومًا، وقد يكون الرقم أُعيد تخصيصه
+F-006216,fraud_link_old,"phone matches account BR-2026-0002, confirmed as fraud 358 days earlier",1,7-7,"Phone, ID or address of an account confirmed as fraud over 180 days earlier; the number may have been reassigned",مرتبط بحساب ثبت احتياله قبل أكثر من 180 يومًا، وقد يكون الرقم أُعيد تخصيصه
+F-011157,fraud_link_old,"phone matches account BR-2026-0003, confirmed as fraud 372 days earlier",1,7-7,"Phone, ID or address of an account confirmed as fraud over 180 days earlier; the number may have been reassigned",مرتبط بحساب ثبت احتياله قبل أكثر من 180 يومًا، وقد يكون الرقم أُعيد تخصيصه
+F-008767,fraud_link_old,"phone matches account BR-2026-0001, confirmed as fraud 384 days earlier",1,7-7,"Phone, ID or address of an account confirmed as fraud over 180 days earlier; the number may have been reassigned",مرتبط بحساب ثبت احتياله قبل أكثر من 180 يومًا، وقد يكون الرقم أُعيد تخصيصه

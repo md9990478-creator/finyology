@@ -109,7 +109,7 @@ finyology/
 ├── requirements.txt
 ├── data/
 │   ├── raw/                 # downloads (git-ignored)
-│   ├── synthetic/           # generated agents and customer files (git-ignored)
+│   ├── synthetic/           # generated agents and customer files (committed, synthetic)
 │   └── processed/
 ├── docs/                    # design, research, presentation
 ├── notebooks/               # 01_data, 02_files, 03_agents, 04_evaluation

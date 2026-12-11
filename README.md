@@ -84,7 +84,7 @@ Compares four ways of choosing 25 files a week for review (random review, rules 
 .\.venv\Scripts\python.exe -m src.app.serve
 ```
 
-The second command writes the four sample batches for the upload screen (`data/samples/`, with Excel copies and an answer key). The first command turns the platform's results (checks, links, agent scores, the weekly plans, the simulated reviews and the clause texts) into `src/app/web/data/data.js`, in about fifteen seconds. It is git-ignored, like all generated data. The second command serves the site on this computer only and opens http://127.0.0.1:8765. Nothing comes from the internet: the fonts and data are in the folder, so the demo runs offline on the day.
+The second command writes the four sample batches for the upload screen (`data/samples/`, with Excel copies and an answer key). The first command turns the platform's results (checks, links, agent scores, the weekly plans, the simulated reviews and the clause texts) into `src/app/web/data/data.js`, in about fifteen seconds. The synthetic data, the sample batches and this file are committed, so the site runs straight after cloning; rerun the commands only after changing the code. The second command serves the site on this computer only and opens http://127.0.0.1:8765. Nothing comes from the internet: the fonts and data are in the folder, so the demo runs offline on the day.
 
 Eight screens, each labelled as a synthetic demonstration:
 
@@ -111,6 +111,7 @@ Run the commands above in order: generate the data, check it, score the files, s
 |---|---|
 | `src/` | Project code (`src/config.py` holds the paths and the random seed) |
 | `notebooks/` | Data exploration and evaluation notebooks |
-| `data/`, `models/` | Generated data and model files (git-ignored) |
+| `data/` | Synthetic demonstration data, check outputs and sample batches (committed; `data/raw` and `data/synthetic_messy` are ignored) |
+| `models/` | Model files (git-ignored) |
 | `reports/` | Tables and figures for the presentation |
 | `docs/` | Design, research checks, presentation |
