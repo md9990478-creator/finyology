@@ -91,6 +91,7 @@ The four tasks marked ★ are the ones that make the project complete for the co
 - [x] Upload a batch (8 Dec 2026): a CSV or Excel batch in the [batch template](docs/data-template/upload_batch.md) is checked by the platform's own engine (`src/app/analyze.py`) with the bank's files and fraud list; four sample batches (`python -m src.app.samples`). On all four the platform flags every planted problem and no sound or look-alike file
 - [x] Redesign (8 Dec 2026): Midnight & Gold, drawn first on a Claude Design canvas
 - [x] Redesign (11 Dec 2026): "the audit dossier", a light editorial look (paper and ink, folder tabs, ledger tables, a rubber stamp for risk), with a new front page (the week's finding as a headline, every agent against its peers as one chart) and the front end rewritten (`core.js`, `charts.js`, `screen-*.js`, `app.js`). Same data and features
+- [x] Redesign (11 Dec 2026): "Graphite & Gold", replacing the audit dossier after feedback that it looked too basic: a dark graphite theme with gold (and a light theme), a side menu, live search suggestions, an engraved rosette, gauges, sparklines and hover notes on every chart, the top three agents on the agents page and a side column on the link group page. GSAP 3 (motion) and the fonts are kept in `src/app/web/vendor/` and `src/app/web/fonts/` so the demo still runs offline. Same data and features
 - [ ] The team goes through every screen, rehearses the demo path and lists fixes **[TODO]**
 - [x] ★ README: how to install, generate the data, run the demo and reproduce the results
 

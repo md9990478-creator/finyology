@@ -36,7 +36,7 @@
         .map(([v, t]) => `<a href="${link(v)}" class="${v === action ? "on" : ""}">${t}</a>`).join("")}</div>
       <span class="small muted">الحالات مبنية على قرارات مراجعين محاكاة. ما تفعله هنا يُحفظ في هذا المتصفح فقط.</span>
     </div>
-    <div class="board">${lane("open", 10)}${lane("second_review", 10, "second")}${lane("closed", 8)}</div>`;
+    <div class="board">${lane("open", 10)}${lane("second_review", 10, "second")}${lane("closed", 8, "done")}</div>`;
   };
 
   V.case = (id) => {

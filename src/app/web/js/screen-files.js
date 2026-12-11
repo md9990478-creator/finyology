@@ -2,7 +2,7 @@
    weekly audit plan (screen 04). */
 (function () {
   const AW = window.AW, D = AW.D, esc = AW.esc, V = AW.views;
-  const DOC = { ok: ["وصل في الموعد", "var(--ok)"], late: ["وصل متأخرًا", "var(--risk)"], overdue: ["لم يصل وتجاوز الموعد", "var(--risk)"], waiting: ["لم يصل، والموعد لم يحن", "var(--ink-3)"] };
+  const DOC = { ok: ["وصل في الموعد", "var(--ok)"], late: ["وصل متأخرًا", "var(--risk)"], overdue: ["لم يصل وتجاوز الموعد", "var(--risk)"], waiting: ["لم يصل، والموعد لم يحن", "var(--text-3)"] };
   const reasons = (alerts) => alerts.length ? `<ol class="charges">${alerts.map((x) => `<li>${AW.pts(x.points, "big")}
       <div><div class="t">${esc(x.title)}</div><div class="d">${AW.linkIds(esc(x.detail))}</div></div>${AW.clauses(x.clause)}</li>`).join("")}</ol>`
     : '<p class="muted">لم تجد الفحوص شيئًا. وصل هذا الملف إلى خطة المراجعة عبر التغطية أو الاختيار العشوائي.</p>';
@@ -14,13 +14,13 @@
     const a = AW.agents[f.agent] || { group: "" }, g = f.group ? AW.links[f.group] : null;
     const c = AW.allCases().find((x) => x.file === id);
     const docs = f.docs.map((d) => {
-      const max = Math.max(d.days, 30) * 1.2, [label, tone] = DOC[d.status] || ["", "var(--ink-3)"];
-      return `<div class="doc"><span class="name">${esc(d.type)}</span><span class="small" style="color:${tone};font-weight:600">${label}</span>
+      const max = Math.max(d.days, 30) * 1.2, [label, tone] = DOC[d.status] || ["", "var(--text-3)"];
+      return `<div class="doc"><span class="name">${esc(d.type)}</span><span class="small" style="color:${tone === "var(--risk)" ? "var(--risk-text)" : tone};font-weight:600">${label}</span>
         <div class="bar"><span style="width:${(d.days / max) * 100}%;background:${tone}"></span><em style="right:${(30 / max) * 100}%"></em></div>
         <span class="small muted">${d.received ? `وصل ${AW.date(d.received)} بعد ${AW.count(d.days, AW.W.workday)}` : `${AW.count(d.days, AW.W.workday)} حتى ${AW.date(D.meta.dataDate)}`}</span><span class="small muted">الموعد ${AW.date(d.due)}</span></div>`;
     }).join("");
     const hi = f.score >= 4;
-    const score = `<div class="scorebox ${hi ? "hi" : ""}">${hi ? AW.stamp("أولوية", "") : ""}<div class="v" data-count="${f.score}">${f.score}</div><div class="l">${AW.noun(f.score || 3, AW.W.point)} أدلة</div></div>`;
+    const score = `<div class="scorebox">${hi ? AW.stamp("أولوية", "") : ""}${AW.gauge(f.score, 8, { label: `${AW.noun(f.score || 3, AW.W.point)} أدلة`, tone: hi ? "var(--risk)" : f.score >= 2 ? "var(--warn)" : "var(--gold)" })}</div>`;
     return `
     ${AW.ph({ crumbs: [["الوكلاء", "#/agents"], [f.agent, `#/agent/${f.agent}`], [id]], sec: "F",
       kicker: `ملف عميل · ${esc(f.product)}${f.batch ? `<span class="dot"></span><span class="mute">من الدفعة <span class="ltr">${esc(f.batch)}</span></span>` : ""}`,
@@ -60,14 +60,34 @@
     const fraud = g.nodes.some((n) => n.kind === "fraud" || n.fraud);
     return `
     ${AW.ph({ crumbs: [["نظرة عامة", "#/"], [id.replace("B:", "")]], sec: "G", kicker: "روابط بين الملفات · بند 7-7",
-      title: `المجموعة <span class="id" style="font-size:32px;color:var(--ink)">${esc(id.replace("B:", ""))}</span>`,
+      title: `المجموعة <span class="id gold-text" style="font-size:30px">${esc(id.replace("B:", ""))}</span>`,
       lede: `${AW.count(g.files, AW.W.file)} لـ${AW.count(g.families, AW.W.family)} لا صلة بينها، يجمعها هاتف أو عنوان أو رقم قومي مشترك، لدى ${g.agents.length === 1 ? "وكيل واحد" : AW.count(g.agents.length, AW.W.agent)}. الروابط داخل العائلة الواحدة مستبعدة، وجهاز الوكيل نفسه ليس علامة خطر.`,
       aside: fraud ? AW.stamp("احتيال مؤكد", "", "في المجموعة") : "" })}
-    ${AW.panel("رسم الروابط", AW.chart.graph(g, null))}
-    ${AW.panel("ملفات المجموعة", `<div class="scroll-x"><table><thead><tr><th>الملف</th><th>الوكيل</th><th>العائلة</th><th>النقاط</th><th>السبب الأول</th></tr></thead>
-      <tbody>${files.map((n) => { const f = D.files[n.id]; return `<tr class="row-link" data-href="#/file/${n.id}"><td>${AW.fileLink(n.id)}${n.fraud ? ' <span class="tag risk">احتيال</span>' : ""}</td><td>${AW.agentLink(n.agent)}</td><td class="id">${esc(n.family)}</td>
-        <td>${AW.pts(n.score)}</td><td>${f && f.alerts[0] ? esc(f.alerts[0].title) : "—"}</td></tr>`; }).join("")}</tbody></table></div>`, { flush: true, n: AW.count(files.length, AW.W.file) })}`;
+    <div class="split">
+      <div class="main">
+        ${AW.panel("رسم الروابط", AW.chart.graph(g, null))}
+        ${AW.panel("ملفات المجموعة", `<div class="scroll-x"><table><thead><tr><th>الملف</th><th>الوكيل</th><th>العائلة</th><th>النقاط</th><th>السبب الأول</th></tr></thead>
+          <tbody>${files.map((n) => { const f = D.files[n.id]; return `<tr class="row-link" data-href="#/file/${n.id}"><td>${AW.fileLink(n.id)}${n.fraud ? ' <span class="tag risk">احتيال</span>' : ""}</td><td>${AW.agentLink(n.agent)}</td><td class="id">${esc(n.family)}</td>
+            <td>${AW.pts(n.score)}</td><td>${f && f.alerts[0] ? esc(f.alerts[0].title) : "—"}</td></tr>`; }).join("")}</tbody></table></div>`, { flush: true, n: AW.count(files.length, AW.W.file) })}
+      </div>
+      <div class="side">${groupSide(g, files)}</div>
+    </div>`;
   };
+
+  /* The group's side column: what joins the files, and which were later confirmed as fraud */
+  function groupSide(g, files) {
+    const shared = g.nodes.filter((n) => n.kind !== "file" && n.kind !== "fraud");
+    const later = files.filter((n) => n.fraud).sort((a, b) => (a.fraud < b.fraud ? -1 : 1));
+    return `${AW.panel("ملخص المجموعة", `<dl class="facts">
+        <dt>الملفات</dt><dd class="num">${g.files}</dd><dt>العائلات</dt><dd class="num">${g.families}</dd>
+        <dt>${g.agents.length === 1 ? "الوكيل" : "الوكلاء"}</dt><dd>${g.agents.map((a) => AW.agentLink(a)).join("، ")}</dd>
+        <dt>ثبت احتيالها لاحقًا</dt><dd class="num" style="${later.length ? "color:var(--risk-text);font-weight:700" : ""}">${later.length} من ${files.length}</dd></dl>`, { aside: AW.clauses("7-7") })}
+      ${AW.panel("ما يجمع الملفات", `<div class="stack" style="gap:8px">${shared.map((n) => `<div class="spread"><span class="small">${esc(n.label)}</span>
+          <span class="small muted">${AW.count(g.edges.filter((e) => e.from === n.id || e.to === n.id).length, AW.W.file)}</span></div>`).join("")}</div>
+        <p class="small muted" style="margin-top:12px">الروابط داخل العائلة الواحدة مستبعدة. جهاز الوكيل نفسه لا يُحسب رابطًا.</p>`)}
+      ${later.length ? AW.panel("ثبت احتيالها لاحقًا", `<div class="timeline risk">${later.map((n) => `<div class="tl"><div class="t">${AW.fileLink(n.id)} <span class="small soft">لدى ${esc(n.agent)}</span></div>
+          <div class="small muted">${AW.date(n.fraud)}</div></div>`).join("")}</div>`, { cls: "risk" }) : ""}`;
+  }
 
   V.plan = (week) => {
     const w = Math.min(Math.max(+week || AW.lastWeek, 1), AW.lastWeek);
@@ -79,16 +99,16 @@
         <select data-week aria-label="اختر الأسبوع">${D.plans.map((p) => `<option value="${p.week}" ${p.week === w ? "selected" : ""}>الأسبوع ${p.week} · ${AW.dayMonth(p.end)}</option>`).join("")}</select>
         <a class="icon-btn" href="#/plan/${w + 1}" aria-label="الأسبوع التالي" ${w >= AW.lastWeek ? 'style="visibility:hidden"' : ""}>${AW.icon("next")}</a>
         <button class="btn ghost" type="button" data-action="csv" data-week="${w}">${AW.icon("download", 16)} تنزيل CSV</button></div>`;
-    const route = (r, title, text, colour, n) => `<div style="padding:18px 22px;display:flex;flex-direction:column;gap:6px;border-top:3px solid ${colour}">
-        <div class="spread"><span style="font-weight:600">${title}</span><span class="num" style="font-size:30px;font-weight:700;line-height:1">${n}</span></div><p class="small muted">${text}</p></div>`;
+    const route = (r, title, text, colour, n) => `<div style="padding:20px 22px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 3px 0 ${colour}">
+        <div class="spread"><span style="font-weight:600;display:inline-flex;align-items:center;gap:8px"><i style="width:9px;height:9px;border-radius:3px;background:${colour}"></i>${title}</span><span style="font-family:var(--f-display);font-size:30px;font-weight:600;line-height:1.2">${n}</span></div><p class="small muted">${text}</p></div>`;
     return `
     ${AW.ph({ sec: "04", kicker: `خطة المراجعة الأسبوعية<span class="dot"></span><span class="mute">${D.meta.slots} خانة كل أسبوع</span>`,
       title: `الأسبوع ${w} · ${AW.weekRange(plan.end)}`,
       lede: `من ${AW.count(plan.files, AW.W.file)} وصلت هذا الأسبوع، اختارت المنصة ${plan.rows.length} للمراجعة. وجد المراجعون (محاكاة) <span class="hl">مشكلة في ${found}</span> منها.`, aside: nav })}
     <section class="panel" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden">
-      ${route("ranked", "مرتّبة بالأدلة", "الملفات صاحبة أكثر النقاط من آخر ثمانية أسابيع ولم تُراجَع بعد. الأوزان يتفق عليها البنك.", "var(--navy-2)", by("ranked").length)}
-      <div style="border-inline-start:1px solid var(--rule-2)">${route("coverage", "تغطية منفذ", "ملف من كل منفذ لم يراجعه أحد منذ أربعة أسابيع، حتى لا يبقى منفذ بلا نظر.", "var(--violet)", by("coverage").length)}</div>
-      <div style="border-inline-start:1px solid var(--rule-2)">${route("random", "عشوائية", `تُسحب من ملفات الأسبوع كلها، فتعطي تقديرًا منصفًا لنسبة المشكلات وتكشف ما يفوته الترتيب.${by("spare").length ? ` منها ${by("spare").length} خانات إضافية لم تكفها الملفات المرتّبة.` : ""}`, "#B3AA96", by("random").length + by("spare").length)}</div>
+      ${route("ranked", "مرتّبة بالأدلة", "الملفات صاحبة أكثر النقاط من آخر ثمانية أسابيع ولم تُراجَع بعد. الأوزان يتفق عليها البنك.", "var(--r-ranked)", by("ranked").length)}
+      <div style="border-inline-start:1px solid var(--line)">${route("coverage", "تغطية منفذ", "ملف من كل منفذ لم يراجعه أحد منذ أربعة أسابيع، حتى لا يبقى منفذ بلا نظر.", "var(--r-coverage)", by("coverage").length)}</div>
+      <div style="border-inline-start:1px solid var(--line)">${route("random", "عشوائية", `تُسحب من ملفات الأسبوع كلها، فتعطي تقديرًا منصفًا لنسبة المشكلات وتكشف ما يفوته الترتيب.${by("spare").length ? ` منها ${by("spare").length} خانات إضافية لم تكفها الملفات المرتّبة.` : ""}`, "var(--r-random)", by("random").length + by("spare").length)}</div>
     </section>
     ${AW.panel("", `<div class="scroll-x"><table><thead><tr><th>#</th><th>المسار</th><th>الملف</th><th>الوكيل</th><th>السبب</th><th>النقاط</th><th>قرار المراجِع <span class="muted">(محاكاة)</span></th></tr></thead>
       <tbody>${plan.rows.map((r, i) => `

@@ -1,5 +1,6 @@
-/* Core: data lookups, Arabic formatting, icons, the small components every screen uses, the session store,
-   and the page motion (staggered entry, counting figures, lines that draw themselves). */
+/* Core: data lookups, Arabic formatting, icons, the engraved rosette, the small components every screen uses,
+   the session store, and the page motion (GSAP: staggered entry, counting figures, charts that wait for the
+   reader to scroll to them). */
 (function () {
   const D = window.AW_DATA;
   const AW = (window.AW = { D });
@@ -22,7 +23,8 @@
     week: ["أسبوع", "أسبوعان", "أسابيع", "أسبوعًا"], case: ["حالة", "حالتان", "حالات", "حالة"], complaint: ["شكوى", "شكويان", "شكاوى", "شكوى"],
     event: ["حدث", "حدثان", "أحداث", "حدثًا"], year: ["سنة", "سنتان", "سنوات", "سنة"], problem: ["مشكلة", "مشكلتان", "مشكلات", "مشكلة"],
     day: ["يوم", "يومان", "أيام", "يومًا"], workday: ["يوم عمل", "يوما عمل", "أيام عمل", "يوم عمل"], point: ["نقطة", "نقطتان", "نقاط", "نقطة"],
-    hour: ["ساعة", "ساعتان", "ساعات", "ساعة"] };
+    hour: ["ساعة", "ساعتان", "ساعات", "ساعة"], check: ["فحص", "فحصان", "فحوص", "فحصًا"], group: ["مجموعة", "مجموعتان", "مجموعات", "مجموعة"],
+    slot: ["خانة", "خانتان", "خانات", "خانة"] };
   AW.noun = (n, f) => { const k = n % 100; if (n <= 2) return f[n === 2 ? 1 : 0]; if (n < 100) return n <= 10 ? f[2] : f[3];
     return k <= 2 ? f[0] : k <= 10 ? f[2] : f[3]; };
   AW.count = (n, f) => (n === 2 ? f[1] : `${AW.n(n)} ${AW.noun(n, f)}`);
@@ -37,10 +39,13 @@
       : `${s.getDate()} ${MONTHS[s.getMonth()]} – ${e.getDate()} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`;
   };
   AW.ratio = (a) => a.estimate / Math.max(a.peerRate, 0.002);
+  /* A hover note for the shared tooltip: the first line is the value, the rest the label. The tooltip
+     puts it on screen with textContent, never as HTML. */
+  AW.tip = (text) => `data-tip="${AW.esc(text)}"`;
 
   /* ---------- icons: one line weight, drawn for this demo ---------- */
   const I = {
-    overview: '<path d="M4 5h16M4 12h10M4 19h16"/><circle cx="18" cy="12" r="2"/>',
+    overview: '<rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/>',
     agents: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3M18 14.8c1.7.7 2.7 2.4 3 5.2"/>',
     plan: '<path d="M8 4h8M9 2.8h6a1 1 0 0 1 1 1V5H8V3.8a1 1 0 0 1 1-1z"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="M8 12l2.5 2.5L16 9"/>',
     cases: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
@@ -59,16 +64,70 @@
     link: '<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.4 10.8l7.2-3.6M8.4 13.2l7.2 3.6"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    shield: '<path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6z"/><path d="M9 12l2 2 4-4"/>',
+    group: '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.8 7.1L6.2 15.9M13.2 7.1l4.6 8.8M7.4 18h9.2"/>',
   };
   AW.icon = (name, size = 18, sw = 1.7) =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || ""}</svg>`;
 
-  /* The mark: a dossier with a folded corner and a watching eye whose pupil is the stamp red */
-  AW.mark = (size = 46) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
-    <path d="M6 4h26l10 10v30H6z" fill="#F3EFE6"/><path d="M32 4v10h10z" fill="#C9C0AC"/>
-    <path d="M12 27c3.4-5.4 7.4-8 12-8s8.6 2.6 12 8c-3.4 5.4-7.4 8-12 8s-8.6-2.6-12-8z" fill="none" stroke="#11223F" stroke-width="2.6" stroke-linejoin="round"/>
-    <circle cx="24" cy="27" r="4.6" fill="#D2452A"/><circle cx="25.6" cy="25.4" r="1.3" fill="#FFFDF8"/>
-    <path d="M12 40h24" stroke="#11223F" stroke-width="2" stroke-linecap="round" opacity=".35"/></svg>`;
+  /* ---------- the rosette: guilloché lines like the security printing on a banknote or a cheque ----------
+     Each band is a ring whose radius waves k times around; many copies, each shifted a little, weave the mesh.
+     [radius, wave, waves, copies, opacity, slow wave, its size], on a -100..100 square. It is painted on a
+     canvas (thousands of fine lines would be heavy as SVG) in the element's CSS colour, so it follows the theme. */
+  const ROSETTES = {
+    hero: { lw: 0.6, rings: [[88, 5.5, 36, 12, 0.5, 0, 0], [70, 7.5, 24, 12, 0.5, 0, 0], [51, 8.5, 16, 12, 0.55, 0, 0], [31, 8, 10, 10, 0.6, 0, 0], [13, 5.5, 6, 8, 0.65, 0, 0]], rims: [97, 95.5, 79.5, 60.5, 41] },
+    small: { lw: 0.6, rings: [[80, 10, 12, 8, 0.6, 0, 0], [50, 10, 8, 6, 0.7, 0, 0]], rims: [94] },
+  };
+  AW.rosette = (kind = "hero") => `<canvas class="rosette" data-rosette="${kind}" aria-hidden="true"></canvas>`;
+  AW.paintRosettes = (root = document, again = false) => root.querySelectorAll("canvas[data-rosette]").forEach((cv) => {
+    if (cv.dataset.painted && !again) return;
+    const spec = ROSETTES[cv.dataset.rosette], size = cv.clientWidth;
+    if (!spec || !size) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), px = Math.round(size * dpr), u = px / 200;
+    cv.width = cv.height = px;
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(u, 0, 0, u, px / 2, px / 2);
+    ctx.strokeStyle = getComputedStyle(cv).color;
+    ctx.lineWidth = (spec.lw * dpr) / u;
+    spec.rings.forEach(([R, A, k, n, op, k2, B]) => {
+      const steps = Math.max(240, k * 24);
+      ctx.globalAlpha = op;
+      for (let j = 0; j < n; j++) {
+        const ph = (j * 2 * Math.PI) / n;
+        ctx.beginPath();
+        for (let s = 0; s <= steps; s++) {
+          const t = (s / steps) * 2 * Math.PI, r = R + A * Math.sin(k * t + ph) + (B ? B * Math.sin(k2 * t + j * 0.02) : 0);
+          s ? ctx.lineTo(r * Math.cos(t), r * Math.sin(t)) : ctx.moveTo(r * Math.cos(t), r * Math.sin(t));
+        }
+        ctx.stroke();
+      }
+    });
+    ctx.globalAlpha = 0.45;
+    spec.rims.forEach((r) => { ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI); ctx.stroke(); });
+    cv.dataset.painted = "1";
+  });
+
+  /* The mark: a gold-rimmed seal with a ring of guilloché and a watching eye */
+  let mk = 0;
+  AW.mark = (size = 46) => {
+    const id = "mk" + mk++;
+    let ring = "";
+    for (let j = 0; j < 4; j++) {
+      let d = "";
+      for (let s = 0; s <= 120; s++) { const t = (s / 120) * 2 * Math.PI, r = 19 + 1.6 * Math.sin(12 * t + (j * Math.PI) / 24);
+        d += (s ? "L" : "M") + (24 + r * Math.cos(t)).toFixed(2) + " " + (24 + r * Math.sin(t)).toFixed(2); }
+      ring += `<path d="${d}Z" fill="none" stroke="url(#${id})" stroke-width=".45" opacity=".8"/>`;
+    }
+    return `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E5B5"/><stop offset=".5" stop-color="#D6B46A"/><stop offset="1" stop-color="#8E6A2C"/></linearGradient></defs>
+      <circle cx="24" cy="24" r="23" fill="#16171B"/><circle cx="24" cy="24" r="22.2" fill="none" stroke="url(#${id})" stroke-width="1.3"/>${ring}
+      <path d="M11.5 24c3.3-5.2 7.5-7.8 12.5-7.8s9.2 2.6 12.5 7.8c-3.3 5.2-7.5 7.8-12.5 7.8s-9.2-2.6-12.5-7.8z" fill="#16171B" stroke="url(#${id})" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="24" cy="24" r="4.6" fill="url(#${id})"/><circle cx="25.6" cy="22.5" r="1.2" fill="#FFF8E6"/></svg>`;
+  };
 
   /* ---------- small components ---------- */
   const esc = AW.esc;
@@ -89,7 +148,7 @@
   AW.redact = (nid) => { const s = String(nid); const shown = s.replace(/\*/g, ""); const hidden = s.length - shown.length;
     return `<span class="redact" title="لا يُعرض الرقم القومي كاملًا">${'<span class="x">0</span>'.repeat(Math.min(hidden, 10))}${esc(shown)}</span>`; };
 
-  /* Page header: kicker with a section number, the headline, the lede, and actions on the side */
+  /* Page header: crumbs, a kicker with the section number, the headline, the lede, and actions on the side */
   AW.ph = ({ sec, kicker, title, lede, aside = "", crumbs }) => `
     ${crumbs ? `<nav class="crumbs" aria-label="المسار">${crumbs.map((c, i) => (i ? '<span class="sep">/</span>' : "") + (c[1] ? `<a href="${c[1]}">${c[0]}</a>` : `<span>${c[0]}</span>`)).join("")}</nav>` : ""}
     <header class="ph"><div class="ph-main">
@@ -99,23 +158,55 @@
   AW.panel = (title, body, { aside = "", cls = "", flush = false, foot = "", n = "" } = {}) => `
     <section class="panel ${cls}">${title ? `<header class="panel-head"><h3>${title}${n ? ` <span class="n">${n}</span>` : ""}</h3>${aside}</header>` : ""}
       ${flush ? body : `<div class="panel-body">${body}</div>`}${foot ? `<div class="panel-foot">${foot}</div>` : ""}</section>`;
-  /* A figure in the ledger strip; a number in data-count counts up when the page opens */
-  AW.fig = (label, value, note, { tone = "", suffix = "", extra = "" } = {}) => {
+
+  /* A small trend line under a figure: the series in grey, the latest complete week in gold. The last
+     `fresh` weeks are dashed: they are not complete yet (document checks wait 30 working days). */
+  AW.spark = (values, { fresh = 0, label = "" } = {}) => {
+    const W = 200, H = 34, n = values.length, max = Math.max(...values) * 1.08 || 1;
+    const x = (i) => (W - 4) - (i / (n - 1)) * (W - 8), y = (v) => 3 + (H - 6) * (1 - v / max); // right to left, like the page
+    const pts = values.map((v, i) => [x(i), y(v)]);
+    const cut = n - fresh;
+    const line = (a) => a.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+    const solid = pts.slice(0, cut), dashed = pts.slice(Math.max(cut - 1, 0));
+    const area = line(solid) + `L${solid[solid.length - 1][0].toFixed(1)} ${H}L${solid[0][0].toFixed(1)} ${H}Z`;
+    const last = pts[cut - 1], peak = Math.max(...values.slice(0, cut));
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}" ${AW.tip(`${AW.n(values[cut - 1])} في آخر أسبوع مكتمل\n${label}. أعلى أسبوع: ${AW.n(peak)}`)}>
+      <path d="${area}" style="fill:var(--gold);opacity:.09"/>
+      <path d="${line(solid)}" fill="none" style="stroke:var(--text-3)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+      ${fresh ? `<path d="${line(dashed)}" fill="none" style="stroke:var(--text-4)" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>` : ""}
+      <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" style="fill:var(--gold)"/></svg>`;
+  };
+  /* A figure tile; a number in data-count counts up when the page opens */
+  AW.fig = (label, value, note, { tone = "", suffix = "", extra = "", spark = "" } = {}) => {
     const plain = typeof value === "number";
-    return `<div class="fig ${tone}">${tone === "risk" ? '<i class="tick"></i>' : ""}<div class="fig-label">${label}</div>
-      <div class="fig-value">${plain ? `<span data-count="${value}" data-suffix="${esc(suffix)}">${AW.n(value)}${suffix}</span>` : value}${extra}</div>
-      <div class="fig-note">${note}</div></div>`;
+    return `<div class="fig glow ${tone}"><div class="fig-label">${label}</div>
+      <div class="fig-value">${plain ? `<span data-count="${value}" data-suffix="${esc(suffix)}">${AW.n(value)}${suffix}</span>` : `<span>${value}</span>`}${extra}</div>
+      <div class="fig-note">${note}</div>${spark}</div>`;
   };
   AW.ledger = (figs) => `<section class="ledger" style="--n:${figs.length}">${figs.join("")}</section>`;
 
-  /* Peer comparison: dot = estimate, band = 90% range, black mark = similar agents' rate */
+  /* A ring gauge with a ring of fine ticks, for a file's score and a batch's share */
+  AW.gauge = (value, max, { label = "", tone = "var(--gold)", text } = {}) => {
+    const r = 50, C = 2 * Math.PI * r, f = Math.max(0, Math.min(1, value / max));
+    let ticks = "";
+    for (let i = 0; i < 60; i++) { const a = (i / 60) * 2 * Math.PI - Math.PI / 2, r1 = 57, r2 = i % 5 ? 59 : 60.5;
+      ticks += `<line x1="${(60 + r1 * Math.cos(a)).toFixed(1)}" y1="${(60 + r1 * Math.sin(a)).toFixed(1)}" x2="${(60 + r2 * Math.cos(a)).toFixed(1)}" y2="${(60 + r2 * Math.sin(a)).toFixed(1)}" style="stroke:var(--line-3)" stroke-width="1"/>`; }
+    return `<div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true">${ticks}
+      <circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--s3)" stroke-width="8"/>
+      ${f > 0 ? `<circle class="arc" cx="60" cy="60" r="${r}" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)"
+        style="stroke:${tone};stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C * (1 - f)).toFixed(1)};--full:${C.toFixed(1)}"/>` : ""}</svg>
+      <div class="val"><b>${text ?? value}</b><span>${label}</span></div></div>`;
+  };
+
+  /* Peer comparison: dot = estimate, band = 90% range, bright mark = similar agents' rate */
   AW.maxRate = Math.max(...D.agents.map((a) => a.high)) * 1.05;
   AW.peerBar = (a, max = AW.maxRate, big = false) => {
     const p = (v) => Math.min(100, (v / max) * 100).toFixed(2) + "%";
     const calm = a.needsReview ? "" : " calm";
-    const labels = big ? `<span class="lbl" style="right:${p(a.estimate)};color:${a.needsReview ? "var(--risk)" : "var(--navy-2)"}">الوكيل ${AW.pct(a.estimate)}</span>
+    const labels = big ? `<span class="lbl" style="right:${p(a.estimate)};color:${a.needsReview ? "var(--risk-text)" : "var(--text)"}">الوكيل ${AW.pct(a.estimate)}</span>
       <span class="lbl down" style="right:${p(a.peerRate)}">المماثلون ${AW.pct(a.peerRate)}</span>` : "";
-    return `<div class="peer${big ? " big" : ""}" role="img" aria-label="تقدير ${AW.pct(a.estimate)} ونطاقه ${AW.pct(a.low)} إلى ${AW.pct(a.high)}، والمماثلون ${AW.pct(a.peerRate)}">
+    return `<div class="peer${big ? " big" : ""}" role="img" aria-label="تقدير ${AW.pct(a.estimate)} ونطاقه ${AW.pct(a.low)} إلى ${AW.pct(a.high)}، والمماثلون ${AW.pct(a.peerRate)}"
+      ${AW.tip(`${AW.pct(a.estimate)} نسبة التنبيهات عند ${a.id}\nنطاق الثقة 90%: ${AW.pct(a.low)} إلى ${AW.pct(a.high)}\nالمماثلون: ${AW.pct(a.peerRate)}`)}>
       <div class="track"></div><div class="span${calm}" style="right:${p(a.low)};width:calc(${p(a.high)} - ${p(a.low)})"></div>
       <div class="mark" style="right:${p(a.peerRate)}"></div><div class="dot${calm}" style="right:${p(a.estimate)}"></div>${labels}</div>`;
   };
@@ -143,7 +234,7 @@
     const examples = (r.examples || []).map((f) => AW.fileLink(f)).join("، ");
     return AW.panel("هل اتصلّح؟", `
       <p>${bad ? "<span class=\"hl red\">المخالفة نفسها تكررت بعد الإجراء.</span>" : "رجعت المخالفة لمستوى الوكلاء المماثلين."} بعد فتح الحالة قدّم الوكيل ${AW.count(r.after, AW.W.file)}، في ${AW.count(r.repeats, AW.W.file)} منها «${title}».</p>
-      ${rateBars([["بعد الإجراء", r.rate, bad ? "var(--risk)" : "var(--ok)"], ["الوكلاء المماثلون", r.peer, "var(--ink-3)"]])}
+      ${rateBars([["بعد الإجراء", r.rate, bad ? "var(--risk)" : "var(--ok)"], ["الوكلاء المماثلون", r.peer, "var(--steel)"]])}
       ${bad && examples ? `<p class="small muted">أمثلة: ${examples}</p>` : ""}
       ${bad ? `<p class="small"><b>يُقترح التصعيد:</b> المخالفات المتكررة يجب منعها ${AW.clauses("7-11")}. القرار للمراجع.</p>
         ${c.status === "open" && c.action !== "escalation" ? `<div><button class="btn risk sm" type="button" data-action="escalate" data-case="${c.id}">تصعيد الحالة</button></div>` : ""}` : ""}`,
@@ -156,7 +247,7 @@
     const verdict = x.after == null ? '<span class="tag plain">بدري نحكم</span>' : worse ? '<span class="tag risk">لسه أعلى من المماثلين</span>' : '<span class="tag ok">رجع لمستوى المماثلين</span>';
     return AW.panel("قبل الإجراءات وبعدها", `
       <p class="small soft">«${esc(AW.checks[x.check].title)}»، أكثر مخالفة في حالاته (${AW.count(x.cases, AW.W.case)}). أول إجراء ${AW.date(x.first)}.</p>
-      ${rateBars([["قبل أول إجراء", x.before, "var(--amber-2)", AW.count(x.beforeFiles, AW.W.file)], ["بعده", x.after, worse ? "var(--risk)" : "var(--ok)", AW.count(x.afterFiles, AW.W.file)], ["الوكلاء المماثلون", x.peer, "var(--ink-3)"]])}
+      ${rateBars([["قبل أول إجراء", x.before, "var(--warn)", AW.count(x.beforeFiles, AW.W.file)], ["بعده", x.after, worse ? "var(--risk)" : "var(--ok)", AW.count(x.afterFiles, AW.W.file)], ["الوكلاء المماثلون", x.peer, "var(--steel)"]])}
       ${worse ? `<p class="small"><b>المخالفة مستمرة رغم الإجراءات:</b> يُقترح التصعيد ${AW.clauses("7-11")}. القرار للمراجع.</p>` : ""}`,
       { aside: verdict, cls: worse ? "tint-risk" : "" });
   };
@@ -186,21 +277,41 @@
     clearTimeout(AW._t); AW._t = setTimeout(() => t.classList.remove("show"), 2800);
   };
 
-  /* ---------- motion ---------- */
+  /* ---------- motion (GSAP) ----------
+     On a new screen, what is in view rises in a short stagger; what is further down waits, and its charts
+     start drawing when the reader scrolls to it. A quiet render (after a decision on the page) moves nothing. */
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  AW.animate = (root, quiet = false) => {
-    if (!quiet) [...root.children].forEach((el, i) => { el.classList.add("enter"); el.style.setProperty("--i", Math.min(i, 9)); });
-    root.querySelectorAll("path.draw").forEach((p) => { const len = Math.ceil(p.getTotalLength()); p.style.strokeDasharray = len; p.style.setProperty("--len", len); });
-    if (still || quiet) return;
+  const G = window.gsap, ST = window.ScrollTrigger;
+  if (G && ST) G.registerPlugin(ST);
+  AW.countUp = (root) => {
+    if (!G || still) return;
     root.querySelectorAll("[data-count]").forEach((el) => {
-      const to = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now(), dur = 1100;
+      const to = +el.dataset.count, suffix = el.dataset.suffix || "";
       if (!isFinite(to) || to < 10) return;
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-        el.textContent = AW.n(Math.round(to * e)) + suffix;
-        if (k < 1 && el.isConnected) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+      const o = { v: 0 };
+      G.to(o, { v: to, duration: 1.5, ease: "power3.out", delay: 0.15, onUpdate: () => { if (el.isConnected) el.textContent = AW.n(Math.round(o.v)) + suffix; } });
     });
   };
+  AW.drawLines = (root) => root.querySelectorAll("path.draw").forEach((p) => { const len = Math.ceil(p.getTotalLength()); p.style.strokeDasharray = len; p.style.setProperty("--len", len); });
+  AW.animate = (root, quiet = false) => {
+    AW.drawLines(root);
+    if (ST && root.id === "page") ST.getAll().forEach((t) => t.kill());
+    if (quiet || still || !G) return;
+    const kids = [...root.children], fold = window.innerHeight * 0.92;
+    const near = kids.filter((el) => el.getBoundingClientRect().top < fold), far = kids.filter((el) => !near.includes(el));
+    G.fromTo(near, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.07, clearProps: "transform,opacity" });
+    AW.countUp(root);
+    far.forEach((el) => {
+      if (!ST) return;
+      el.classList.add("wait-view");
+      G.set(el, { opacity: 0, y: 34 });
+      ST.create({ trigger: el, start: "top 92%", once: true, onEnter: () => {
+        el.classList.remove("wait-view");
+        G.to(el, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out", clearProps: "transform,opacity" });
+      } });
+    });
+  };
+  /* everything visible at once, for print and for a full-page capture */
+  AW.revealAll = () => document.querySelectorAll(".wait-view").forEach((el) => { el.classList.remove("wait-view"); el.style.opacity = ""; el.style.transform = ""; });
+  window.addEventListener("beforeprint", () => AW.revealAll());
 })();
