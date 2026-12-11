@@ -112,6 +112,9 @@ def ar_detail(check: str, detail: str) -> str:
     if check == "id_mismatch" and (m := re.match(r"ID says (\S+), (\S); file says (\S+), (\S)", detail)):
         g = {"M": "ذكر", "F": "أنثى", "?": "غير معروف"}
         return f"الرقم القومي يشير إلى ميلاد {m[1]} ({g[m[2]]})، والملف يسجّل {m[3]} ({g[m[4]]})."
+    if check == "identity_not_verified" and (m := re.match(r"identity check result: (.+); route: (.+)", detail)):
+        result = "لم تصل نتيجة التحقق إلى البنك" if m[1] == "missing" else f"نتيجة التحقق من الهوية: {RESULT_AR.get(m[1], m[1])}"
+        return f"{result}. طريقة التحقق: {ROUTE_AR.get(m[2], 'غير معروفة')}."
     if check in ("document_overdue", "document_late"):
         parts = []
         for part in detail.split("; "):

@@ -19,7 +19,9 @@ IGNORED_FOR_RATE = {"fraud_link_old"}  # weak signal: the number may have been r
 # Clause 7-11: the bank must prevent "material or repeated violations". A violation known at submission that
 # happens this many times at one agent raises the agent to the top, however large the agent is.
 REPEATED = 3
-NOT_REPEATABLE = IGNORED_FOR_RATE | {"document_overdue", "document_late"}  # these already count in the rate
+# These count in the rate only. Documents and failed identity checks also go wrong now and then at a sound agent, so
+# a busy one reaches three by volume alone; what matters is a rate above its peers'.
+NOT_REPEATABLE = IGNORED_FOR_RATE | {"document_overdue", "document_late", "identity_not_verified"}
 SURE_WORSE = 0.95  # how sure we must be that an agent's rate is above its peers' to ask for a review
 
 
@@ -59,7 +61,8 @@ def agent_scores(tables: dict[str, pd.DataFrame], found: pd.DataFrame, compare_w
     per["complaints"] = tables["complaints"]["outlet_id"].map(outlet_agent).value_counts()
     counts = reasons[~reasons["check"].isin(NOT_REPEATABLE)].groupby(["agent_id", "check"]).size()
     counts = counts[counts >= REPEATED].reset_index(name="n").sort_values("n", ascending=False)
-    per["repeated"] = counts.groupby("agent_id").apply(lambda g: "; ".join(f"{c} ({n})" for c, n in zip(g["check"], g["n"])))
+    counts["text"] = counts["check"] + " (" + counts["n"].astype(str) + ")"
+    per["repeated"] = counts.groupby("agent_id")["text"].agg("; ".join)  # empty when no agent repeats a violation
     per = per.fillna({"main_reasons": "", "repeated": "", "later_fraud_accounts": 0, "complaints": 0}).astype(
         {"later_fraud_accounts": int, "complaints": int})
     # Needs review: clearly worse than peers, or a repeated violation (clause 7-11). A person decides what follows.

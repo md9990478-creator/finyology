@@ -33,6 +33,8 @@ CHECKS: dict[str, Check] = {c.code: c for c in (
           "قُدِّم الملف بتوكيل، لا من صاحب الحساب نفسه", "at submission"),
     Check("id_mismatch", "4-1, 7-3", 3, "National ID digits do not match the birth date or gender in the file",
           "الرقم القومي لا يطابق تاريخ الميلاد أو النوع المسجَّلين", "at submission"),
+    Check("identity_not_verified", "4-1, 7-3", 3, "The customer's identity was not verified",
+          "لم يتم التحقق من هوية العميل", "at submission"),
     Check("document_overdue", "10-11, 7-3", 3, "A required document has not reached the bank after 30 working days",
           "مستند مطلوب لم يصل إلى البنك بعد 30 يوم عمل", "later"),
     Check("document_late", "10-11", 1, "A required document reached the bank after more than 30 working days",
@@ -87,6 +89,13 @@ def id_check(files: pd.DataFrame) -> pd.DataFrame:
     return _alerts(files, ~ok, "id_mismatch", detail)
 
 
+def identity_check(files: pd.DataFrame) -> pd.DataFrame:
+    """Any file without a "verified" identity check: it failed, or no result reached the bank (clauses 4-1, 7-3)."""
+    result = files["result"].fillna("").replace("", "missing")
+    detail = "identity check result: " + result + "; route: " + files["route"].fillna("").replace("", "unknown")
+    return _alerts(files, result != "verified", "identity_not_verified", detail)
+
+
 def document_checks(files: pd.DataFrame, documents: pd.DataFrame, as_of: pd.Timestamp) -> list[pd.DataFrame]:
     """Every document the file's product needs, against the 30-working-day deadline (clause 10-11)."""
     needed = pd.DataFrame([(f, d) for f, p in zip(files["file_id"], files["product"]) for d in schema.REQUIRED_DOCS[p]],
@@ -111,5 +120,5 @@ def file_checks(tables: dict[str, pd.DataFrame], as_of: pd.Timestamp | None = No
     """All checks on single files. Returns one row per file and failed check."""
     files = file_frame(tables)
     as_of = as_of if as_of is not None else as_of_date(tables)
-    parts = contract_checks(files) + [id_check(files)] + document_checks(files, tables["documents"], as_of)
+    parts = contract_checks(files) + [id_check(files), identity_check(files)] + document_checks(files, tables["documents"], as_of)
     return pd.concat(parts, ignore_index=True)[ALERT_COLUMNS]

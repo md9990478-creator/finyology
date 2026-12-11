@@ -92,6 +92,9 @@ def check_scenarios(t: dict[str, pd.DataFrame], check: Checks) -> None:
           (~pd.Series(allowed, index=files.index) == has("service_not_allowed")).all())
     check("only planted files were presented by a proxy", ((files["presented_by"] == "proxy") == has("proxy_used")).all())
 
+    result = files["file_id"].map(t["verifications"].set_index("file_id")["result"])
+    check("failed identity checks are labelled as problems", ((result == "failed") == has("background_identity_failed")).all())
+
     # shared phones: rings join unrelated people; households share only within a family and address
     by_phone = files.groupby("phone").agg(families=("family_name", "nunique"), addresses=("address_id", "nunique"))
     ring = files[has("shared_phone_ring")]["phone"].unique()
@@ -133,7 +136,7 @@ def check_scenarios(t: dict[str, pd.DataFrame], check: Checks) -> None:
     check("is_problem is set only for problems", (files["is_problem"] == "true").equals(
           files["scenario"].isin(["after_hours_bulk", "shared_phone_ring", "cross_agent_spread", "fraud_linked", "id_mismatch",
                                   "service_not_allowed", "proxy_used", "missing_after_referral", "late_documents",
-                                  "background_missing_doc", "background_late_doc"])))
+                                  "background_identity_failed", "background_missing_doc", "background_late_doc"])))
     check("all files fall in the simulated period", files["when"].min() >= pd.Timestamp("2027-01-03")
           and files["when"].max() < pd.Timestamp("2027-07-01"))
 

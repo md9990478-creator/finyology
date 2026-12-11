@@ -38,7 +38,7 @@ SYNONYMS = {
     "gender": {"ذكر": "M", "أنثى": "F", "انثى": "F", "m": "M", "f": "F"},
     "presented_by": {"صاحب الحساب": "account_holder", "توكيل": "proxy", "وكيل بتوكيل": "proxy"},
     "verification_route": {v: k for k, v in ROUTE_AR.items()},
-    "verification_result": {"تم التحقق": "verified", "لم يتم التحقق": "failed"},
+    "verification_result": {"تم التحقق": "verified", "لم يتم التحقق": "failed", "verified": "verified", "failed": "failed"},
 }
 LEVELS = [("clean", "سليمة", 0, 0), ("low", "منخفضة", 1, 1), ("mid", "متوسطة", 2, 3), ("high", "عالية", 4, 99)]
 
