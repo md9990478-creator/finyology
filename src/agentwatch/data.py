@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from src.agentwatch import schema
+from src.agentwatch.clean import clean
 
 # Sunday to Thursday, as in src/agentwatch/egypt.py (numpy writes the week from Monday).
 WEEKMASK = "Mon Tue Wed Thu Sun"
@@ -15,8 +16,8 @@ DOC_DEADLINE = 30  # working days (clause 10-11)
 
 
 def load(data_dir: Path) -> dict[str, pd.DataFrame]:
-    """Read every template table as text; add truth/files.csv when it exists (synthetic data only)."""
-    tables = {t.name: pd.read_csv(data_dir / f"{t.name}.csv", dtype=str, keep_default_na=False) for t in schema.TABLES}
+    """Read every template table as text, with its values cleaned (clean.py); add truth/files.csv when it exists (synthetic data only)."""
+    tables = {t.name: clean(pd.read_csv(data_dir / f"{t.name}.csv", dtype=str, keep_default_na=False)) for t in schema.TABLES}
     truth = data_dir / "truth" / "files.csv"
     if truth.exists():
         tables["truth"] = pd.read_csv(truth, dtype=str, keep_default_na=False)

@@ -24,9 +24,15 @@ def alerts(tables: dict[str, pd.DataFrame], as_of: pd.Timestamp | None = None) -
     return out.merge(meta[["check", "points", "clause", "title", "title_ar"]], on="check", how="left")
 
 
+def strongest_first(found: pd.DataFrame) -> pd.DataFrame:
+    """Each file's reasons by points; with the same points, a link to an account confirmed as fraud comes first."""
+    order = found.assign(fraud=found["check"].eq("fraud_link_recent"))
+    return order.sort_values(["file_id", "points", "fraud"], ascending=[True, False, False]).drop(columns="fraud")
+
+
 def file_scores(tables: dict[str, pd.DataFrame], found: pd.DataFrame) -> pd.DataFrame:
     """Every file, with its score (0 if nothing was found) and its reasons, strongest first."""
-    ranked = found.sort_values(["file_id", "points"], ascending=[True, False])
+    ranked = strongest_first(found)
     per_file = ranked.groupby("file_id").agg(score=("points", "sum"), checks=("check", ";".join), reasons=("title", " | ".join))
     scores = tables["files"][["file_id", "agent_id", "outlet_id", "submitted_at"]].join(per_file, on="file_id")
     scores = scores.fillna({"score": 0, "checks": "", "reasons": ""}).astype({"score": int})

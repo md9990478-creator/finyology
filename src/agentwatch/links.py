@@ -3,6 +3,7 @@
 A shared customer phone is harmless inside one family (same family name and address) and a warning sign
 between unrelated customers. The agent's own tablet is not in the data at all: every customer at an outlet
 uses it. Links to old fraud accounts get few points, because phone numbers are reassigned over time.
+An empty phone, address or ID never links two files.
 """
 
 from __future__ import annotations
@@ -13,15 +14,25 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 from src.agentwatch.checks import ALERT_COLUMNS
+from src.agentwatch.clean import count_families
 from src.agentwatch.data import file_frame
 
 RECENT_FRAUD_DAYS = 180
 
 
+def shared_by_families(files: pd.DataFrame, field: str) -> pd.DataFrame:
+    """The values of a field that appear on files of two or more families, with the number of files and families."""
+    files = files[files[field] != ""]
+    groups = files.groupby(field).agg(n_files=("file_id", "size"), families=("family_name", "nunique"), agents=("agent_id", "nunique"))
+    groups = groups[groups["families"] >= 2].copy()
+    rows = files[files[field].isin(groups.index)]
+    for value, g in rows.groupby(field):
+        groups.loc[value, "families"] = count_families(g["family_name"], g["address_id"])
+    return groups[groups["families"] >= 2]
+
+
 def shared_phone_alerts(files: pd.DataFrame) -> list[pd.DataFrame]:
-    groups = files.groupby("phone").agg(n_files=("file_id", "size"), families=("family_name", "nunique"),
-                                        agents=("agent_id", "nunique"))
-    unrelated = groups[groups["families"] >= 2]
+    unrelated = shared_by_families(files, "phone")
     hit = files[files["phone"].isin(unrelated.index)].join(unrelated, on="phone")
     detail = (hit["phone"] + " is on " + hit["n_files"].astype(str) + " files of " + hit["families"].astype(str)
               + " families at " + hit["agents"].astype(str) + " agent(s)")
@@ -33,7 +44,9 @@ def shared_phone_alerts(files: pd.DataFrame) -> list[pd.DataFrame]:
 
 
 def duplicate_id_alerts(files: pd.DataFrame) -> pd.DataFrame:
-    people = files.groupby("national_id")["customer_name"].nunique()
+    """The same ID under two names. A customer who comes back, or a file sent twice, keeps its name or its customer ID."""
+    known = files[files["national_id"] != ""].groupby("national_id")
+    people = np.minimum(known["customer_name"].nunique(), known["customer_id"].nunique())
     hit = files[files["national_id"].map(people) >= 2]
     return pd.DataFrame({"file_id": hit["file_id"], "check": "duplicate_id",
                          "detail": "this national ID is on files of " + hit["national_id"].map(people).astype(str) + " customers"})
@@ -44,7 +57,7 @@ def fraud_link_alerts(files: pd.DataFrame, fraud: pd.DataFrame) -> pd.DataFrame:
     fraud = fraud.assign(confirmed=pd.to_datetime(fraud["confirmed_at"]))
     matches = []
     for field in ("phone", "national_id", "address_id"):
-        m = files[["file_id", "when", field]].merge(fraud[["account_ref", "confirmed", field]], on=field)
+        m = files.loc[files[field] != "", ["file_id", "when", field]].merge(fraud[["account_ref", "confirmed", field]], on=field)
         matches.append(m.assign(field=field))
     m = pd.concat(matches, ignore_index=True)
     m = m[(m["account_ref"] != m["file_id"]) & (m["confirmed"] < m["when"])]
@@ -68,9 +81,9 @@ def link_groups(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     edges = []
     for field in ("phone", "address_id", "national_id"):
         idx = files.groupby(field).indices
-        for rows in idx.values():
-            if len(rows) > 1 and files.loc[rows, "family_name"].nunique() > 1:
-                edges += [(rows[0], r) for r in rows[1:]]
+        for value in shared_by_families(files, field).index:
+            rows = idx[value]
+            edges += [(rows[0], r) for r in rows[1:]]
     if not edges:
         return pd.DataFrame(columns=["file_id", "group", "group_files", "group_families", "group_agents"])
     a, b = np.array(edges).T

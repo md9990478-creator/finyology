@@ -113,7 +113,7 @@
         <div class="panel"><h3>أربع طرق، الميزانية نفسها</h3>${AW.chart.methods(ev.methods)}
           <p class="tiny muted">القواعد والروابط وحدها تجد أكثر، لكنها لا تمر على كل منفذ ولا تعطي تقديرًا منصفًا لما يفوتها.</p></div>
         ${saved ? `<div class="panel gilt"><span class="small soft">ساعات مراجعة موفّرة في ستة أشهر</span>
-          <div class="pull">≈<span class="gold-text" data-count="${Math.round(saved["hours saved"] / 100) * 100}">${AW.n(Math.round(saved["hours saved"] / 100) * 100)}</span> <small>${AW.noun(2600, AW.W.hour)}</small></div>
+          <div class="pull">≈<span class="gold-text" data-count="${Math.round(saved["hours saved"] / 100) * 100}">${AW.n(Math.round(saved["hours saved"] / 100) * 100)}</span> <small>${AW.noun(Math.round(saved["hours saved"] / 100) * 100, AW.W.hour)}</small></div>
           <p class="small muted">مقارنة بالمراجعة العشوائية لإيجاد العدد نفسه من المشكلات. <b>تقدير</b> بفرض 20 دقيقة للمراجعة الواحدة.</p></div>` : ""}
       </div>
     </section>` : "";

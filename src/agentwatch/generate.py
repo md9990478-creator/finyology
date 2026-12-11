@@ -43,7 +43,8 @@ DOC_DEADLINE = 30  # working days (clause 10-11)
 # would flag. When a file has several labels, the first in this order wins.
 PROBLEMS = ("after_hours_bulk", "shared_phone_ring", "cross_agent_spread", "fraud_linked", "id_mismatch",
             "service_not_allowed", "proxy_used", "missing_after_referral", "late_documents",
-            "background_missing_doc", "background_late_doc")
+            "background_identity_failed", "background_missing_doc", "background_late_doc")
+N_BACKGROUND = 3  # the last three: ordinary defects that happen at any agent
 LOOK_ALIKES = ("later_mule_clean_onboarding", "recycled_number", "family_shared_phone", "evening_campaign",
                "market_day_peak", "inclusion_fewer_docs")
 PRIORITY = {name: i for i, name in enumerate(PROBLEMS + LOOK_ALIKES + ("normal",))}
@@ -359,8 +360,14 @@ class World:
         return rows
 
     def verifications(self) -> list[dict]:
-        return [{"file_id": f["file_id"], "route": f["_route"], "result": "failed" if self.rng.random() < 0.01 else "verified",
-                 "verified_at": f["submitted_at"] + timedelta(minutes=int(self.rng.integers(2, 15)))} for f in self.files]
+        rows = []
+        for f in self.files:
+            failed = self.rng.random() < 0.01
+            if failed:  # the application was sent in although the customer's identity was not verified
+                f["_labels"].add("background_identity_failed")
+            rows.append({"file_id": f["file_id"], "route": f["_route"], "result": "failed" if failed else "verified",
+                         "verified_at": f["submitted_at"] + timedelta(minutes=int(self.rng.integers(2, 15)))})
+        return rows
 
     def truth(self) -> list[dict]:
         """One label per file (the most important), plus all its labels. "inclusion_fewer_docs" is a property of
@@ -368,7 +375,7 @@ class World:
         rows = []
         for f in self.files:
             label = min((f["_labels"] - {"inclusion_fewer_docs"}) or {"normal"}, key=PRIORITY.__getitem__)
-            kind = "planted_problem" if label in PROBLEMS[:-2] else "background_defect" if label in PROBLEMS else \
+            kind = "planted_problem" if label in PROBLEMS[:-N_BACKGROUND] else "background_defect" if label in PROBLEMS else \
                 "look_alike" if label in LOOK_ALIKES else "normal"
             rows.append({"file_id": f["file_id"], "agent_id": f["agent_id"], "scenario": label, "is_problem": label in PROBLEMS,
                          "kind": kind, "all_labels": ";".join(sorted(f["_labels"] - {"normal"}))})

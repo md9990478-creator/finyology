@@ -43,7 +43,7 @@
           { cls: f.review && f.review.code === "fraud_suspected" ? "tint-risk" : "" })}
         ${AW.panel("العميل", `<dl class="facts">
           <dt>رقم العميل</dt><dd class="id">${f.customer}</dd><dt>الرقم القومي</dt><dd>${AW.redact(f.nid)}</dd>
-          <dt>النوع والعمر</dt><dd>${f.gender} · ${AW.count(f.age, AW.W.year)}</dd><dt>الهاتف</dt><dd class="ltr">${f.phone}</dd>
+          <dt>النوع والعمر</dt><dd>${f.gender} · ${f.age ? AW.count(f.age, AW.W.year) : "العمر غير معروف"}</dd><dt>الهاتف</dt><dd class="ltr">${f.phone}</dd>
           <dt>من قدّم الملف</dt><dd>${f.proxy ? '<span class="tag risk">وكيل بتوكيل</span>' : "صاحب الحساب"}</dd></dl>`,
           { foot: "بيانات اصطناعية. لا يُعرض الرقم القومي كاملًا أبدًا." })}
         ${AW.panel("التحقق من الهوية", `<dl class="facts"><dt>الطريقة</dt><dd>${esc(f.route)}</dd><dt>النتيجة</dt><dd>${esc(f.result)}</dd></dl>`)}
@@ -86,7 +86,7 @@
           <span class="small muted">${AW.count(g.edges.filter((e) => e.from === n.id || e.to === n.id).length, AW.W.file)}</span></div>`).join("")}</div>
         <p class="small muted" style="margin-top:12px">الروابط داخل العائلة الواحدة مستبعدة. جهاز الوكيل نفسه لا يُحسب رابطًا.</p>`)}
       ${later.length ? AW.panel("ثبت احتيالها لاحقًا", `<div class="timeline risk">${later.map((n) => `<div class="tl"><div class="t">${AW.fileLink(n.id)} <span class="small soft">لدى ${esc(n.agent)}</span></div>
-          <div class="small muted">${AW.date(n.fraud)}</div></div>`).join("")}</div>`, { cls: "risk" }) : ""}`;
+          <div class="small muted">${AW.date(n.fraud)}</div></div>`).join("")}</div>`, { cls: "tint-risk" }) : ""}`;
   }
 
   V.plan = (week) => {

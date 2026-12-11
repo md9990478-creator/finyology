@@ -67,6 +67,7 @@
         <button class="btn" type="button" data-action="batch-csv" style="margin-top:14px">${AW.icon("download", 17)} تنزيل تقرير الدفعة</button>
         <button class="btn ghost" type="button" data-action="batch-new">رفع ملف آخر</button></div>
     </section>
+    ${(res.notes || []).length ? AW.panel("ملاحظات على قراءة الملف", `<ul class="small soft" style="margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px">${res.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`, { cls: "tint-amber" }) : ""}
     ${flagged.length ? `<div class="split wide-side" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
       <div class="main">${AW.panel("الملفات المعلَّمة", `<div class="scroll-x"><table><thead><tr><th>النقاط</th><th>الملف</th><th>السبب الأول</th><th>البند</th></tr></thead><tbody>
         ${flagged.map((r) => `<tr class="row-link" data-href="#/file/${r.id}"><td>${AW.pts(r.score)}</td>
